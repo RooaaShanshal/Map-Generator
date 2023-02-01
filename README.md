@@ -1,7 +1,7 @@
 # Assignment A2: Mesh Generator
 
   - Author #1: Rooaa Shanshal [shanshar@mcmaster.ca]
-  - Author #2 [email@mcmaster.ca]
+  - Author #2: Graziela Cardoso Braga [cardosog@mcmaster.ca]
   - Author #3 [email@mcmaster.ca]
 
 ## How to run the product

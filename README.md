@@ -65,6 +65,7 @@ When you develop features and enrich the product, remember that you have first t
 
 | Id | Feature title | Who? | Start | End | Status |
 |:--:|---------------|------|-------|-----|--------|
-|    |               |      |       |     |        |
-
-
+|  F01  |       Draw a segment        |      |       |     |        |
+|  F02  |       Draw a segment connecting two vertices       |      |       |     |        |
+|  F03  |       Segment with colour       |      |       |     |        |
+|  F04  |       Colour is average of vertices        |      |       |     |        |

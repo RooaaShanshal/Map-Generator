@@ -3,12 +3,14 @@ package ca.mcmaster.cas.se2aa4.a2.visualizer;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
+import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
 
 import java.awt.Graphics2D;
 import java.awt.Stroke;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.geom.Ellipse2D;
+import java.awt.geom.Rectangle2D;
 import java.util.List;
 
 public class GraphicRenderer {
@@ -26,6 +28,15 @@ public class GraphicRenderer {
             Ellipse2D point = new Ellipse2D.Double(centre_x, centre_y, THICKNESS, THICKNESS);
             canvas.fill(point);
             canvas.setColor(old);
+        }
+        for (Segment s: aMesh.getSegmentsList()) {
+            int centre_1ID = s.getV1Idx() - (THICKNESS/2);
+            int centre_2ID = s.getV2Idx() - (THICKNESS/2);
+            Color old_2 = canvas.getColor();
+            canvas.setColor(extractColor(s.getPropertiesList()));
+            Rectangle2D rectangle = new Rectangle2D.Double(centre_1ID, centre_2ID, THICKNESS, THICKNESS);
+            canvas.fill(rectangle);
+            canvas.setColor(old_2);
         }
     }
 

@@ -1,9 +1,7 @@
 package ca.mcmaster.cas.se2aa4.a2.generator;
 
 import java.io.IOException;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.Random;
+import java.util.*;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
@@ -18,6 +16,7 @@ public class DotGen {
 
     public Mesh generate() {
         Set<Vertex> vertices = new HashSet<>();
+
         // Create all the vertices
         for(int x = 0; x < width; x += square_size) {
             for(int y = 0; y < height; y += square_size) {
@@ -39,15 +38,12 @@ public class DotGen {
             Vertex colored = Vertex.newBuilder(v).addProperties(color).build();
             verticesWithColors.add(colored);
         }
+
         Set<Segment> segments = new HashSet<>();
-        for(int x = 0; x < width; x += square_size) {
-            for(int y = 0; y < height; y += square_size) {
-                segments.add(Segment.newBuilder().setV1Idx(x).setV2Idx(y).build());
-                segments.add(Segment.newBuilder().setV1Idx(x+square_size).setV2Idx(y).build());
-                segments.add(Segment.newBuilder().setV1Idx(x).setV2Idx(y+square_size).build());
-                segments.add(Segment.newBuilder().setV1Idx(x+square_size).setV2Idx(y+square_size).build());
-            }
+        for(int i = 0; i < vertices.size()-1; i+=2) {
+            segments.add(Segment.newBuilder().setV1Idx(i).setV2Idx(i+1).build());
         }
+
         Set<Segment> segmentsWithColors = new HashSet<>();
         for(Segment s: segments){
             int red = bag.nextInt(255);
@@ -55,8 +51,8 @@ public class DotGen {
             int blue = bag.nextInt(255);
             String colorCode = red + "," + green + "," + blue;
             Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
-            Segment colored = Segment.newBuilder(s).addProperties(color).build();
-            segmentsWithColors.add(colored);
+            Segment colored_s = Segment.newBuilder(s).addProperties(color).build();
+            segmentsWithColors.add(colored_s);
         }
 
         return Mesh.newBuilder().addAllVertices(verticesWithColors).addAllSegments(segmentsWithColors).build();

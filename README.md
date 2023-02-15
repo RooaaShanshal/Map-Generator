@@ -41,7 +41,7 @@ mosser@azrael A2 % cd visualizer
 mosser@azrael visualizer % java -jar visualizer.jar ../generator/sample.mesh sample.svg
 
 ... (lots of debug information printed to stdout) ...
-
+cd
 mosser@azrael visualizer % ls -lh sample.svg
 -rw-r--r--  1 mosser  staff    56K 29 Jan 10:53 sample.svg
 mosser@azrael visualizer %

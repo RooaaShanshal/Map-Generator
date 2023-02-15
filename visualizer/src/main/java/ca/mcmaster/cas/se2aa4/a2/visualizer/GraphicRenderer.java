@@ -1,5 +1,6 @@
 package ca.mcmaster.cas.se2aa4.a2.visualizer;
 
+import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
@@ -10,7 +11,10 @@ import java.awt.Stroke;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.geom.Ellipse2D;
-import java.awt.geom.Rectangle2D;
+import java.awt.geom.Line2D;
+import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 public class GraphicRenderer {
@@ -29,15 +33,21 @@ public class GraphicRenderer {
             canvas.fill(point);
             canvas.setColor(old);
         }
-        for (Segment s: aMesh.getSegmentsList()) {
-            int centre_1ID = s.getV1Idx() - (THICKNESS/2);
-            int centre_2ID = s.getV2Idx() - (THICKNESS/2);
-            Color old_2 = canvas.getColor();
+
+        for(Segment s : aMesh.getSegmentsList()) {
+            int V1 = s.getV1Idx();
+            int V2 = s.getV2Idx();
+            double V1_x = aMesh.getVertices(V1).getX();
+            double V1_y = aMesh.getVertices(V1).getY();
+            double V2_x = aMesh.getVertices(V2).getX();
+            double V2_y = aMesh.getVertices(V2).getY();
+            Color old = canvas.getColor();
             canvas.setColor(extractColor(s.getPropertiesList()));
-            Rectangle2D rectangle = new Rectangle2D.Double(centre_1ID, centre_2ID, THICKNESS, THICKNESS);
-            canvas.fill(rectangle);
-            canvas.setColor(old_2);
+            Line2D line = new Line2D.Double(V1_x, V1_y, V2_x, V2_y);
+            canvas.draw(line);
+            canvas.setColor(old);
         }
+
     }
 
     private Color extractColor(List<Property> properties) {

@@ -22,4 +22,9 @@ public class Mesh {
         }
     }
 
+    public void makeSegments(){
+
+        segments.add(new Segment(vertices[0], vertices[1]));
+    }
+
 }

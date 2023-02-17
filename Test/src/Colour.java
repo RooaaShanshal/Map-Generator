@@ -6,6 +6,8 @@ public class Colour {
     int blue;
     int alpha;
 
+    Color c = new Color(this.red, this.green, this.blue, this.alpha);
+
     public void setRed(int red) {
         this.red = red;
     }
@@ -25,4 +27,6 @@ public class Colour {
     public int[] getColours(){
         return new int[]{this.red, this.green, this.blue, this.alpha};
     }
+
+
 }

@@ -23,8 +23,24 @@ public class Mesh {
     }
 
     public void makeSegments(){
-
-        segments.add(new Segment(vertices[0], vertices[1]));
+        int index = 0;
+        int horizontal_points = width/square_size, vertical_points = length/square_size;
+        for(int i=0; i<=horizontal_points; i++) {
+            if(i != horizontal_points) {
+                for (int j = 0; j < vertical_points; j++) {
+                    segments.add(new Segment(vertices[index], vertices[index + 1]));
+                    segments.add(new Segment(vertices[index], vertices[index + vertical_points + 1]));
+                    index++;
+                }
+                segments.add(new Segment(vertices[index], vertices[index + 1 + vertical_points]));
+                index++;
+            }
+            else{
+                for(int j=0; i<vertical_points; j++){
+                    segments.add(new Segment(vertices[index], vertices[index + 1]));
+                }
+            }
+        }
     }
-
 }
+

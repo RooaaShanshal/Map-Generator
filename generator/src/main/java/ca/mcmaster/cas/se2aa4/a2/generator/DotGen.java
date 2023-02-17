@@ -57,5 +57,4 @@ public class DotGen {
 
         return Mesh.newBuilder().addAllVertices(verticesWithColors).addAllSegments(segmentsWithColors).build();
     }
-
 }

@@ -1,7 +1,9 @@
 package ca.mcmaster.cas.se2aa4.a2.generator;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.*;
+import java.util.List;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
@@ -48,9 +50,13 @@ public class DotGen {
 
         ArrayList<Segment> segmentsWithColors = new ArrayList<>();
         for(Segment s: segments){
-            int red = bag.nextInt(255);
-            int green = bag.nextInt(255);
-            int blue = bag.nextInt(255);
+            int i = s.getV1Idx();
+            int j = s.getV2Idx();
+            Color c1 = extractColor(verticesWithColors.get(i).getPropertiesList());
+            Color c2 = extractColor(verticesWithColors.get(j).getPropertiesList());
+            int red = (c1.getRed()+c2.getRed())/2;
+            int green = (c1.getGreen() + c2.getGreen())/2;
+            int blue = (c1.getBlue() + c2.getBlue())/2;
             String colorCode = red + "," + green + "," + blue;
             Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
             Segment colored_s = Segment.newBuilder(s).addProperties(color).build();
@@ -58,5 +64,22 @@ public class DotGen {
         }
 
         return Mesh.newBuilder().addAllVertices(verticesWithColors).addAllSegments(segmentsWithColors).build();
+    }
+
+    private Color extractColor(List<Property> properties) {
+        String val = null;
+        for(Property p: properties) {
+            if (p.getKey().equals("rgb_color")) {
+                System.out.println(p.getValue());
+                val = p.getValue();
+            }
+        }
+        if (val == null)
+            return Color.BLACK;
+        String[] raw = val.split(",");
+        int red = Integer.parseInt(raw[0]);
+        int green = Integer.parseInt(raw[1]);
+        int blue = Integer.parseInt(raw[2]);
+        return new Color(red, green, blue);
     }
 }

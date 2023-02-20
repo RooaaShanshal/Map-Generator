@@ -36,7 +36,7 @@ public class Mesh {
                 index++;
             }
             else{
-                for(int j=0; i<vertical_points; j++){
+                for(int j=0; j<vertical_points; j++){  //this line used to say i<vertical points, changed to j
                     segments.add(new Segment(vertices[index], vertices[index + 1]));
                 }
             }

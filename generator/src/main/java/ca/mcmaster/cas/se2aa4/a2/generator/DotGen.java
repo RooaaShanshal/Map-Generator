@@ -15,19 +15,16 @@ public class DotGen {
     private final int square_size = 20;
 
     public Mesh generate() {
-        Set<Vertex> vertices = new HashSet<>();
+        ArrayList<Vertex> vertices = new ArrayList<>();
 
         // Create all the vertices
         for(int x = 0; x < width; x += square_size) {
             for(int y = 0; y < height; y += square_size) {
                 vertices.add(Vertex.newBuilder().setX((double) x).setY((double) y).build());
-                vertices.add(Vertex.newBuilder().setX((double) x+square_size).setY((double) y).build());
-                vertices.add(Vertex.newBuilder().setX((double) x).setY((double) y+square_size).build());
-                vertices.add(Vertex.newBuilder().setX((double) x+square_size).setY((double) y+square_size).build());
             }
         }
         // Distribute colors randomly. Vertices are immutable, need to enrich them
-        Set<Vertex> verticesWithColors = new HashSet<>();
+        ArrayList<Vertex> verticesWithColors = new ArrayList<>();
         Random bag = new Random();
         for(Vertex v: vertices){
             int red = bag.nextInt(255);
@@ -39,12 +36,17 @@ public class DotGen {
             verticesWithColors.add(colored);
         }
 
-        Set<Segment> segments = new HashSet<>();
-        for(int i = 0; i < vertices.size()-1; i+=2) {
-            segments.add(Segment.newBuilder().setV1Idx(i).setV2Idx(i+1).build());
+        ArrayList<Segment> segments = new ArrayList<>();
+        int horizontal_points = width/square_size, vertical_points = height/square_size;
+        for(int i=0; i<vertices.size()-1; i++){
+            if(i%vertical_points != vertical_points-1)
+                segments.add(Segment.newBuilder().setV1Idx(i).setV2Idx(i + 1).build());
+            if(i+vertical_points < vertices.size())
+                segments.add(Segment.newBuilder().setV1Idx(i).setV2Idx(i+vertical_points).build());
         }
 
-        Set<Segment> segmentsWithColors = new HashSet<>();
+
+        ArrayList<Segment> segmentsWithColors = new ArrayList<>();
         for(Segment s: segments){
             int red = bag.nextInt(255);
             int green = bag.nextInt(255);

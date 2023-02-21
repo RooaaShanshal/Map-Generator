@@ -1,10 +1,11 @@
 package ca.mcmaster.cas.se2aa4.a2.visualizer;
 
-import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.io.Structs.Polygon;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
+import org.apache.batik.ext.awt.geom.Polygon2D;
 
 import java.awt.Graphics2D;
 import java.awt.Stroke;
@@ -46,6 +47,14 @@ public class GraphicRenderer {
             canvas.setColor(extractColor(s.getPropertiesList()));
             Line2D line = new Line2D.Double(V1_x, V1_y, V2_x, V2_y);
             canvas.draw(line);
+            canvas.setColor(old);
+        }
+
+        for(Polygon p: aMesh.getPolygonsList()) {
+            Color old = canvas.getColor();
+            canvas.setColor(extractColor(p.getPropertiesList()));
+            Polygon2D polygon = new Polygon2D();
+            canvas.fill(polygon);
             canvas.setColor(old);
         }
 

@@ -23,6 +23,7 @@ public class GridBased implements MeshADT{
         generateSegments();
         segments = generateSegmentsColors();
         generatePolygons();
+
         return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
     }
 
@@ -70,21 +71,18 @@ public class GridBased implements MeshADT{
     public void generatePolygons(){
         int seg=0;
         int jump = height/square_size + 1;
-        int num_polygon = height*width/(square_size*square_size);
-        for(int i=0; i<num_polygon; i++) {
+        for(int i=0; seg+jump<=segments.size(); i++) {
             System.out.print(seg + " ");
             System.out.print(seg+1 + " ");
             System.out.print(seg+jump + " ");
             System.out.println(seg+3 + " ");
-            System.out.println(segments.size());
+            //System.out.println(segments.size());
             polygons.add(Polygon.newBuilder()
-                    .setSegmentIdxs(0, seg)
-                    .setSegmentIdxs(1, seg + 1)
-                    .setSegmentIdxs(2, seg + jump)
-                    .setSegmentIdxs(3, seg + 3)
+                    .addSegmentIdxs(seg)
+                    .addSegmentIdxs(seg + 1)
+                    .addSegmentIdxs(seg + jump)
+                    .addSegmentIdxs(seg + 3)
                     .build());
-
-
             if((i+1)%(jump-1)==0){
                 seg += 3;
             }
@@ -93,6 +91,7 @@ public class GridBased implements MeshADT{
             }
         }
     }
+
 
     public Color extractColor(List<Property> properties){
         String val = null;

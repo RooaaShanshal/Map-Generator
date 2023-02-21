@@ -21,7 +21,7 @@ public class GridBased implements MeshADT{
     public Mesh generateMesh(){
         generateVertices();
         generateSegments();
-        segments = generateSegmentsColors();
+        generateSegmentsColors();
         generatePolygons();
 
         return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
@@ -49,7 +49,7 @@ public class GridBased implements MeshADT{
                 segments.add(Segment.newBuilder().setV1Idx(i).setV2Idx(i+vertical_points).build());
         }
     }
-    public ArrayList<Segment> generateSegmentsColors(){
+    public void generateSegmentsColors(){
         ArrayList<Segment> segmentsWithColors = new ArrayList<>();
         for(Segment s: segments){
             int i = s.getV1Idx();
@@ -60,23 +60,17 @@ public class GridBased implements MeshADT{
             int green = (c1.getGreen() + c2.getGreen())/2;
             int blue = (c1.getBlue() + c2.getBlue())/2;
             String colorCode = red + "," + green + "," + blue;
-            //System.out.println("("+colorCode+")");
             Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
             Segment colored_s = Segment.newBuilder(s).addProperties(color).build();
             segmentsWithColors.add(colored_s);
         }
-        return segmentsWithColors;
+        segments = segmentsWithColors;
     }
 
     public void generatePolygons(){
         int seg=0;
         int jump = height/square_size + 1;
         for(int i=0; seg+jump<=segments.size(); i++) {
-            System.out.print(seg + " ");
-            System.out.print(seg+1 + " ");
-            System.out.print(seg+jump + " ");
-            System.out.println(seg+3 + " ");
-            //System.out.println(segments.size());
             polygons.add(Polygon.newBuilder()
                     .addSegmentIdxs(seg)
                     .addSegmentIdxs(seg + 1)
@@ -93,11 +87,12 @@ public class GridBased implements MeshADT{
     }
 
 
+
+
     public Color extractColor(List<Property> properties){
         String val = null;
         for(Property p: properties) {
             if (p.getKey().equals("rgb_color")) {
-                //System.out.print( "["+ p.getValue() + "] ");
                 val = p.getValue();
             }
         }

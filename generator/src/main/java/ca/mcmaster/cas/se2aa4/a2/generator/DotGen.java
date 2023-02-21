@@ -58,7 +58,7 @@ public class DotGen {
             int green = (c1.getGreen() + c2.getGreen())/2;
             int blue = (c1.getBlue() + c2.getBlue())/2;
             String colorCode = red + "," + green + "," + blue;
-            System.out.println("("+colorCode+")");
+            System.out.println(colorCode);
             Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
             Segment colored_s = Segment.newBuilder(s).addProperties(color).build();
             segmentsWithColors.add(colored_s);
@@ -71,7 +71,7 @@ public class DotGen {
         String val = null;
         for(Property p: properties) {
             if (p.getKey().equals("rgb_color")) {
-                System.out.print( "["+ p.getValue() + "] ");
+                System.out.print( "[" + p.getValue() + "] ");
                 val = p.getValue();
             }
         }

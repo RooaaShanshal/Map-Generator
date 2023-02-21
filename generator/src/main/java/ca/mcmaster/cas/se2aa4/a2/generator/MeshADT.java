@@ -23,4 +23,5 @@ public interface MeshADT {
     void generateSegmentsColors();
     Color extractColor(List<Property> properties);
     void generatePolygons();
+    void getPolygonsNeighbors();
 }

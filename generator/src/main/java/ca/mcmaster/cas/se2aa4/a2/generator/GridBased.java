@@ -86,7 +86,9 @@ public class GridBased implements MeshADT{
         }
     }
 
+    public void getPolygonsNeighbors(){
 
+    }
 
 
     public Color extractColor(List<Property> properties){

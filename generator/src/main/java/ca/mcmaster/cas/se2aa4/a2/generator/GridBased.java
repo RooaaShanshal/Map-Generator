@@ -78,10 +78,10 @@ public class GridBased implements MeshADT{
             System.out.println(seg+3 + " ");
             System.out.println(segments.size());
             polygons.add(Polygon.newBuilder()
-                    .setSegmentIdxs(0, seg)
-                    .setSegmentIdxs(1, seg + 1)
-                    .setSegmentIdxs(2, seg + jump)
-                    .setSegmentIdxs(3, seg + 3)
+                    .setSegmentIdxs(1, seg)
+                    .setSegmentIdxs(2, seg + 1)
+                    .setSegmentIdxs(3, seg + jump)
+                    .setSegmentIdxs(4, seg + 3)
                     .build());
 
 
@@ -92,6 +92,19 @@ public class GridBased implements MeshADT{
                 seg += 2;
             }
         }
+    }
+    public void getCentroid(Polygon p) {
+        List<Integer> segs = p.getSegmentIdxsList();
+        double x = 0;
+        double y = 0;
+        for(Integer idx: segs) {
+            Segment s = segments.get(idx);
+            double V_x = vertices.get(s.getV1Idx()).getX();
+            double V_y = vertices.get(s.getV1Idx()).getY();
+            x += V_x;
+            y += V_y;
+        }
+        vertices.add(Vertex.newBuilder().setX(x/segs.size()).setY(y/segs.size()).build());
     }
 
     public Color extractColor(List<Property> properties){

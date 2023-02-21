@@ -19,4 +19,6 @@ public interface MeshADT {
     ArrayList<Segment> generateSegmentsColors();
     Color extractColor(List<Property> properties);
     void generatePolygons();
+
+    void getCentroid(Polygon p);
 }

@@ -6,6 +6,7 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Polygon;
+import org.apache.batik.ext.awt.geom.Polygon2D;
 
 import java.awt.Graphics2D;
 import java.awt.Stroke;
@@ -51,7 +52,10 @@ public class GraphicRenderer {
         }
 
         for(Polygon p: aMesh.getPolygonsList()){
-
+            Color old = canvas.getColor();
+            canvas.setColor(extractColor(p.getPropertiesList()));
+            canvas.drawPolygon();
+            canvas.setColor(old);
         }
 
 

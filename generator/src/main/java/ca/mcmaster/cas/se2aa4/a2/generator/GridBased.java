@@ -24,7 +24,6 @@ public class GridBased implements MeshADT{
         generateSegmentsColors();
         generatePolygons();
         getCentroids();
-
         return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
     }
 

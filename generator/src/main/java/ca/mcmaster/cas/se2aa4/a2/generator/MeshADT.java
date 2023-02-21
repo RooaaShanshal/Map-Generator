@@ -24,5 +24,5 @@ public interface MeshADT {
     Color extractColor(List<Property> properties);
     void generatePolygons();
     void getPolygonsNeighbors();
-    void getCentroid(Polygon p);
+    int getCentroid(Polygon p);
 }

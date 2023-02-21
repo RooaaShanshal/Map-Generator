@@ -23,6 +23,7 @@ public class GridBased implements MeshADT{
         generateSegments();
         generateSegmentsColors();
         generatePolygons();
+        getCentroids();
 
         return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
     }
@@ -90,7 +91,15 @@ public class GridBased implements MeshADT{
 
     }
 
-    public void getCentroid(Polygon p) {
+    public void getCentroids(){
+        ArrayList<Polygon> pol = new ArrayList<>();
+        for(Polygon p : polygons){
+            pol.add(Polygon.newBuilder(p).setCentroidIdx(getCentroid(p)).build());
+        }
+        polygons = pol;
+    }
+
+    public int getCentroid(Polygon p) {
         List<Integer> segs = p.getSegmentIdxsList();
         double x = 0;
         double y = 0;
@@ -102,6 +111,7 @@ public class GridBased implements MeshADT{
             y += V_y;
         }
         vertices.add(Vertex.newBuilder().setX(x/segs.size()).setY(y/segs.size()).build());
+        return vertices.size()-1;
     }
 
 

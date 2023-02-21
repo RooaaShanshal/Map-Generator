@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.List;
 
+import ca.mcmaster.cas.se2aa4.a2.io.Structs.Polygon;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
@@ -64,7 +65,23 @@ public class DotGen {
             segmentsWithColors.add(colored_s);
         }
 
-        return Mesh.newBuilder().addAllVertices(verticesWithColors).addAllSegments(segmentsWithColors).build();
+        ArrayList<Polygon> polygons = new ArrayList<>();
+        for (int i = 0; i < segments.size(); i+=4) {
+            polygons.add(Polygon.newBuilder().setCentroidIdx(i).build());
+        }
+
+        ArrayList<Polygon> polygonsWithColors = new ArrayList<>();
+        for(Polygon p: polygons){
+            int red = bag.nextInt(255);
+            int green = bag.nextInt(255);
+            int blue = bag.nextInt(255);
+            String colorCode = red + "," + green + "," + blue;
+            Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
+            Polygon colored = Polygon.newBuilder(p).addProperties(color).build();
+            polygonsWithColors.add(colored);
+        }
+
+        return Mesh.newBuilder().addAllVertices(verticesWithColors).addAllSegments(segmentsWithColors).addAllPolygons(polygonsWithColors).build();
     }
 
     private Color extractColor(List<Property> properties) {

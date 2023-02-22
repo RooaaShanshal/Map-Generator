@@ -55,7 +55,8 @@ public class GridBasedTest {
 
 
 
-    public boolean getPolygonsNeighbors(){
+    public void getPolygonsNeighbors(){
+
         System.out.println("Testing getPolygonsNeighbours");
         MeshADT generator = new GridBased();
         Mesh myMesh = generator.generateMesh();
@@ -71,19 +72,19 @@ public class GridBasedTest {
                 double dify =  coord[0][1] - myPoly[0][1];
                 if((difx != 0 && difx != 20 && difx != -20)&&(dify != 0 && dify != 20  && dify != -20)){
                     System.out.println("not a  neighbor");
-                    return false;
+                    fail();
                 }
                 for(int j = 1; j<=3; j++) {
                     if(difx != (coord[j][0] - myPoly[j][0]) || (dify !=  (coord[j][1] - myPoly[j][1]))) {
                         System.out.println("not a  neighbor");
-                        return false;
+                        fail();
                     }
                 }
 
             }
         }
         System.out.println("is a neighbour");
-        return true;
+        assertTrue(true);
     }
 
 

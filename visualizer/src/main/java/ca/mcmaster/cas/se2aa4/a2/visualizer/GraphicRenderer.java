@@ -52,9 +52,24 @@ public class GraphicRenderer {
         }
 
         for(Polygon p: aMesh.getPolygonsList()){
+            int size = p.getSegmentIdxsCount();
+            int[] x_points = new int[size];
+            int[] y_points = new int[size];
+            int i = 0;
+            int j = 0;
+            List<Integer> segsIdxs = p.getSegmentIdxsList();
+            for(Integer idx: segsIdxs) {
+                Segment s = aMesh.getSegments(idx);
+                int V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
+                int V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
+                x_points[i] = V_x;
+                y_points[j] = V_y;
+                i++;
+                j++;
+            }
             Color old = canvas.getColor();
             canvas.setColor(extractColor(p.getPropertiesList()));
-            canvas.drawPolygon();
+            canvas.fillPolygon(x_points,y_points,size);
             canvas.setColor(old);
         }
 

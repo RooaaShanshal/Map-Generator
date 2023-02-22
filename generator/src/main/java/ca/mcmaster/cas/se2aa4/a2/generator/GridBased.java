@@ -24,19 +24,21 @@ public class GridBased implements MeshADT{
         generateSegmentsColors();
         generatePolygons();
         getCentroids();
+        generatePolygonsWithColors();
         return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
     }
 
     public void generateVertices(){
         Random bag = new Random();
-        for(int x = 0; x < width; x += square_size) {
-            for(int y = 0; y < height; y += square_size) {
+        for(int x = 0; x <= width; x += square_size) {
+            for(int y = 0; y <= height; y += square_size) {
                 int red = bag.nextInt(255);
                 int green = bag.nextInt(255);
                 int blue = bag.nextInt(255);
-                String colorCode = red + "," + green + "," + blue;
+                int alpha = bag.nextInt(255);
+                String colorCode = red + "," + green + "," + blue + "," + alpha;
                 Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
-                vertices.add(Vertex.newBuilder().setX((double) x).setY((double) y).addProperties(color).build());
+                vertices.add(Vertex.newBuilder().setX(x).setY(y).addProperties(color).build());
             }
         }
     }
@@ -59,7 +61,8 @@ public class GridBased implements MeshADT{
             int red = (c1.getRed()+c2.getRed())/2;
             int green = (c1.getGreen() + c2.getGreen())/2;
             int blue = (c1.getBlue() + c2.getBlue())/2;
-            String colorCode = red + "," + green + "," + blue;
+            int alpha = (c1.getAlpha() + c2.getAlpha())/2;
+            String colorCode = red + "," + green + "," + blue + "," + alpha;
             Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
             Segment colored_s = Segment.newBuilder(s).addProperties(color).build();
             segmentsWithColors.add(colored_s);
@@ -84,6 +87,22 @@ public class GridBased implements MeshADT{
                 seg += 2;
             }
         }
+    }
+
+    public void generatePolygonsWithColors() {
+        Random bag = new Random();
+        ArrayList<Polygon> polygonsWithColors = new ArrayList<>();
+        for (Polygon p: polygons) {
+            int red = bag.nextInt(255);
+            int green = bag.nextInt(255);
+            int blue = bag.nextInt(255);
+            int alpha = bag.nextInt(255);
+            String colorCode = red + "," + green + "," + blue + "," + alpha;
+            Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
+            Polygon colored_p = Polygon.newBuilder(p).addProperties(color).build();
+            polygonsWithColors.add(colored_p);
+        }
+        polygons = polygonsWithColors;
     }
 
     public void getPolygonsNeighbors(){
@@ -128,6 +147,7 @@ public class GridBased implements MeshADT{
         int red = Integer.parseInt(raw[0]);
         int green = Integer.parseInt(raw[1]);
         int blue = Integer.parseInt(raw[2]);
-        return new Color(red, green, blue);
+        int alpha = Integer.parseInt(raw[3]);
+        return new Color(red, green, blue, alpha);
     }
 }

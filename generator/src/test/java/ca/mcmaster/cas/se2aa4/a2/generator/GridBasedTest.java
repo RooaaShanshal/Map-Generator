@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class GridBasedTest {
@@ -22,8 +22,25 @@ public class GridBasedTest {
 
     @Test
     public void testPolygon(){
-        getPolygonsNeighbors();
-
+        MeshADT mesh = new GridBased();
+        Structs.Mesh aMesh = mesh.generateMesh();
+        for(Polygon p : aMesh.getPolygonsList()){
+            double[][] coordinates = getCoordinates(p, aMesh);
+            double x1 = coordinates[0][0];
+            double y1 = coordinates[0][1];
+            double x2 = coordinates[1][0];
+            double y2 = coordinates[1][1];
+            double x3 = coordinates[2][0];
+            double y3 = coordinates[2][1];
+            double x4 = coordinates[3][0];
+            double y4 = coordinates[3][1];
+            if(x1-x2 != 0 || y1-y2 != 20)
+                fail();
+            if(x3-x2 != 20 || y3-y2 != 0)
+                fail();
+            if(x4-x3!=0 || y4-y3 != 20)
+                fail();
+        }
     }
 
     @Test
@@ -39,7 +56,6 @@ public class GridBasedTest {
 
 
     public boolean getPolygonsNeighbors(){
-
         System.out.println("Testing getPolygonsNeighbours");
         MeshADT generator = new GridBased();
         Mesh myMesh = generator.generateMesh();

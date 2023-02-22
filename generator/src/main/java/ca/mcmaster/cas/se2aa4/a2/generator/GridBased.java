@@ -88,14 +88,32 @@ public class GridBased implements MeshADT{
     }
 
     public int contains(Segment segment){
+        int idx1 = segment.getV1Idx();
+        int idx2 = segment.getV2Idx();
         for(int i=0; i < segments.size(); i++){
-            int idx1 = segment.getV1Idx();
-            int idx2 = segment.getV2Idx();
             int idx3 = segments.get(i).getV1Idx();
             int idx4 = segments.get(i).getV2Idx();
             if(idx1 == idx3)
                 if(idx2==idx4)
                     return i;
+        }
+        return -1;
+    }
+
+    public int contains(Polygon p){
+        List<Integer> s1 = p.getSegmentIdxsList();
+        for(int i=0; i<polygons.size();i++){
+            List<Integer> s2 = polygons.get(i).getSegmentIdxsList();
+            int count=0;
+            for(Integer seg1 : s1){
+                for(Integer seg2 : s2){
+                    if(seg1.equals(seg2)){
+                        count++;
+                    }
+                }
+            }
+            if(count == s1.size())
+                return i;
         }
         return -1;
     }
@@ -108,6 +126,10 @@ public class GridBased implements MeshADT{
             System.out.println(i + " V1: " + v1.getX() + " " + v1.getY() + " V2: " + v2.getX() + " " + v2.getY());
             i++;
         }
+    }
+
+    public int getSquareSize(){
+        return square_size;
     }
 
     public void generatePolygons(){
@@ -265,10 +287,6 @@ public class GridBased implements MeshADT{
         int blue = Integer.parseInt(raw[2]);
         int alpha = Integer.parseInt(raw[3]);
         return new Color(red, green, blue, alpha);
-    }
-
-    public ArrayList<Polygon> getPolygons(){
-        return polygons;
     }
 
 }

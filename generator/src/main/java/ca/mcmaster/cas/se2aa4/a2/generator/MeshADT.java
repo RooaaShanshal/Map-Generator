@@ -16,7 +16,7 @@ public interface MeshADT {
     DecimalFormat two_decimal = new DecimalFormat("0.00");
     int width = 500;
     int height = 500;
-    int square_size = 20;
+    public int square_size = 20;
     Mesh generateMesh();
     void generateVertices();
     void generateSegments();

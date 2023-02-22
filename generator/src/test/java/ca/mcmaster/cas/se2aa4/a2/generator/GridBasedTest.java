@@ -21,8 +21,26 @@ public class GridBasedTest {
     }
 
     @Test
-    public void generateVertices(){
-
+    public void testPolygon(){
+        MeshADT mesh = new GridBased();
+        Structs.Mesh aMesh = mesh.generateMesh();
+        for(Polygon p : aMesh.getPolygonsList()){
+            double[][] coordinates = getCoordinates(p, aMesh);
+            double x1 = coordinates[0][0];
+            double y1 = coordinates[0][1];
+            double x2 = coordinates[1][0];
+            double y2 = coordinates[1][1];
+            double x3 = coordinates[2][0];
+            double y3 = coordinates[2][1];
+            double x4 = coordinates[3][0];
+            double y4 = coordinates[3][1];
+            if(x1-x2 != 0 || y1-y2 != 20)
+                fail();
+            if(x3-x2 != 20 || y3-y2 != 0)
+                fail();
+            if(x4-x3!=0 || y4-y3 != 20)
+                fail();
+        }
     }
 
     @Test
@@ -35,27 +53,8 @@ public class GridBasedTest {
 
     }
 
-    @Test
-    public void containsVertix(){
 
-    }
 
-    @Test
-    public void containsSegment(){
-
-    }
-
-    @Test
-    public void generatePolygons(){
-
-    }
-
-    @Test
-    public void generatePolygonsWithColors(){
-
-    }
-
-    @Test
     public void getPolygonsNeighbors(){
 
         System.out.println("Testing getPolygonsNeighbours");
@@ -86,21 +85,6 @@ public class GridBasedTest {
         }
         System.out.println("is a neighbour");
         assertTrue(true);
-    }
-
-    @Test
-    public void getCentroids(){
-
-    }
-
-    @Test
-    public void getCentroid(){
-
-    }
-
-    @Test
-    public void make2Decimal(){
-
     }
 
 

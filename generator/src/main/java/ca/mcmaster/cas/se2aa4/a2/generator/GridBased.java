@@ -99,6 +99,24 @@ public class GridBased implements MeshADT{
         return -1;
     }
 
+    public int contains(Polygon p){
+        List<Integer> s1 = p.getSegmentIdxsList();
+        for(int i=0; i<polygons.size();i++){
+            List<Integer> s2 = polygons.get(i).getSegmentIdxsList();
+            int count=0;
+            for(Integer seg1 : s1){
+                for(Integer seg2 : s2){
+                    if(seg1.equals(seg2)){
+                        count++;
+                    }
+                }
+            }
+            if(count == s1.size())
+                return i;
+        }
+        return -1;
+    }
+
     public void printSeg(){
         int i = 0;
         for(Segment s : segments){
@@ -107,6 +125,10 @@ public class GridBased implements MeshADT{
             System.out.println(i + " V1: " + v1.getX() + " " + v1.getY() + " V2: " + v2.getX() + " " + v2.getY());
             i++;
         }
+    }
+
+    public int getSquareSize(){
+        return square_size;
     }
 
     public void generatePolygons(){

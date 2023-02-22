@@ -16,6 +16,7 @@ public class GridBased implements MeshADT{
     ArrayList<Vertex> vertices = new ArrayList<>();
     ArrayList<Segment> segments = new ArrayList<>();
     ArrayList<Polygon> polygons = new ArrayList<>();
+    ArrayList<Polygon> neighbors = new ArrayList<>();
 
 
     public Mesh generateMesh(){
@@ -177,6 +178,24 @@ public class GridBased implements MeshADT{
 
     public void getPolygonsNeighbors(){
 
+        int right = (height/square_size);
+        for(int i = 0; i<polygons.size(); i++){
+
+            if(((i+1)%(right))!= 0){
+                polygons.set(i, Polygon.newBuilder(polygons.get(i)).addNeighborIdxs(i+1).build());
+                polygons.set(i+1, Polygon.newBuilder(polygons.get(i+1)).addNeighborIdxs(i).build());
+            }
+
+            if((i+right)<polygons.size()){
+                polygons.set(i, Polygon.newBuilder(polygons.get(i)).addNeighborIdxs(i+right).build());
+                polygons.set(i+right, Polygon.newBuilder(polygons.get(i+right)).addNeighborIdxs(i).build());
+            }
+        }
+    }
+
+    public List<Integer> getSegments(Polygon p){
+        List<Integer> segs = p.getSegmentIdxsList();
+        return segs;
     }
 
     public void getCentroids(){
@@ -247,4 +266,9 @@ public class GridBased implements MeshADT{
         int alpha = Integer.parseInt(raw[3]);
         return new Color(red, green, blue, alpha);
     }
+
+    public ArrayList<Polygon> getPolygons(){
+        return polygons;
+    }
+
 }

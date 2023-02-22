@@ -86,11 +86,12 @@ public class GridBased implements MeshADT{
         int jump = height/square_size*2 + 1;
         int count = jump - 1;
         int jump1 = 0;
+        int last_collumn_1index =(width/square_size-1)*(jump);
         for(int i=0; jump1+2<segments.size(); i++) {
-            if(seg == 1224){
+            if(seg == last_collumn_1index){
                 jump1 = seg+jump;
             }
-            if(seg>1224){
+            if(seg>last_collumn_1index){
                 jump1++;
                 polygons.add(Polygon.newBuilder()
                         .addSegmentIdxs(seg)

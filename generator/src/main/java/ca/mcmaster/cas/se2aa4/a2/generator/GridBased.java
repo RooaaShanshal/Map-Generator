@@ -16,7 +16,6 @@ public class GridBased implements MeshADT{
     ArrayList<Vertex> vertices = new ArrayList<>();
     ArrayList<Segment> segments = new ArrayList<>();
     ArrayList<Polygon> polygons = new ArrayList<>();
-    ArrayList<Polygon> neighbors = new ArrayList<>();
 
 
     public Mesh generateMesh(){

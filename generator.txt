@@ -1,0 +1,22 @@
+@startuml
+interface MeshADT{
+    width : int
+    height : int
+    square_size : int
+
+    Mesh generateMesh()
+    void generateVertices()
+    void generateSegments()
+    void generateSegmentsColors()
+    Color extractColor(List<Property> properties)
+    void generatePolygons()
+    void generatePolygonsWithColors()
+    void getPolygonsNeighbors()
+    int getCentroid(Polygon p)
+    void getCentroids()
+    int contains(Vertex vertex)
+    int contains(Segement segment)
+    double make2Decimal(double variable)
+}
+
+@enduml

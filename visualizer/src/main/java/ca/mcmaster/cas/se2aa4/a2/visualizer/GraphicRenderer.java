@@ -77,8 +77,6 @@ public class GraphicRenderer {
             canvas.setColor(old);
         }
 
-
-
     }
 
     private Color extractColor(List<Property> properties) {

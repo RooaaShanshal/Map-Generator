@@ -23,6 +23,13 @@ public interface MeshADT {
     void generateSegmentsColors();
     Color extractColor(List<Property> properties);
     void generatePolygons();
+    void generatePolygonsWithColors();
     void getPolygonsNeighbors();
     int getCentroid(Polygon p);
+    void getCentroids();
+    int contains(Vertex vertex);
+    int contains(Segment segment);
+    double make2Decimal(double variable);
+
+
 }

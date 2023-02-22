@@ -21,11 +21,8 @@ public class GridBased implements MeshADT{
     public Mesh generateMesh(){
         generateVertices();
         generateSegments();
-        generateSegmentsColors();
         generatePolygons();
-        getCentroids();
-        generatePolygonsWithColors();
-        printSeg();
+        //printSeg();
         return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
     }
 
@@ -39,18 +36,23 @@ public class GridBased implements MeshADT{
                 int alpha = bag.nextInt(255);
                 String colorCode = red + "," + green + "," + blue + "," + alpha;
                 Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
-                vertices.add(Vertex.newBuilder().setX(x).setY(y).addProperties(color).build());
+                Vertex vertex = Vertex.newBuilder().setX(x).setY(y).addProperties(color).build();
+                if(contains(vertex)==-1)
+                    vertices.add(vertex);
             }
         }
     }
     public void generateSegments(){
         int horizontal_points = width/square_size, vertical_points = height/square_size;
         for(int i=0; i<vertices.size()-1; i++){
-            if(vertices.get(i).getY() < vertices.get(i+1).getY()) //if(i%vertical_points != vertical_points-1)
-                segments.add(Segment.newBuilder().setV1Idx(i).setV2Idx(i + 1).build());
-            if(i+vertical_points+1 < vertices.size())
-                segments.add(Segment.newBuilder().setV1Idx(i).setV2Idx(i+vertical_points+1).build());
+            Segment seg1 = Segment.newBuilder().setV1Idx(i).setV2Idx(i + 1).build();
+            Segment seg2 = Segment.newBuilder().setV1Idx(i).setV2Idx(i+vertical_points+1).build();
+            if(vertices.get(i).getY() < vertices.get(i+1).getY() && contains(seg1) == -1)
+                segments.add(seg1);
+            if(i+vertical_points+1 < vertices.size() && contains(seg2) == -1)
+                segments.add(seg2);
         }
+        generateSegmentsColors();
     }
     public void generateSegmentsColors(){
         ArrayList<Segment> segmentsWithColors = new ArrayList<>();
@@ -69,6 +71,32 @@ public class GridBased implements MeshADT{
             segmentsWithColors.add(colored_s);
         }
         segments = segmentsWithColors;
+    }
+
+    public int contains(Vertex vertex){
+        for(int i = 0; i<vertices.size(); i++){
+            double x1 = vertex.getX();
+            double y1 = vertex.getY();
+            double x2 = vertices.get(i).getX();
+            double y2 = vertices.get(i).getY();
+            if(x1 == x2)
+                if(y1==y2)
+                    return i;
+        }
+        return -1;
+    }
+
+    public int contains(Segment segment){
+        for(int i=0; i < segments.size(); i++){
+            int idx1 = segment.getV1Idx();
+            int idx2 = segment.getV2Idx();
+            int idx3 = segments.get(i).getV1Idx();
+            int idx4 = segments.get(i).getV2Idx();
+            if(idx1 == idx3)
+                if(idx2==idx4)
+                    return i;
+        }
+        return -1;
     }
 
     public void printSeg(){
@@ -126,6 +154,9 @@ public class GridBased implements MeshADT{
                 .addSegmentIdxs(seg+1)
                 .addSegmentIdxs(jump1+1)
                 .addSegmentIdxs(seg + 2).build());
+        getCentroids();
+        generatePolygonsWithColors();
+        getPolygonsNeighbors();
     }
 
     public void generatePolygonsWithColors() {
@@ -167,31 +198,37 @@ public class GridBased implements MeshADT{
             if(i==0 || i==3){
                  V_x = vertices.get(s.getV2Idx()).getX();
                  V_y = vertices.get(s.getV2Idx()).getY();
-                System.out.println(idx + " " + V_x + " " + V_y + " V2");
+                //System.out.println(idx + " " + V_x + " " + V_y + " V2");
             }
             else {
                  V_x = vertices.get(s.getV1Idx()).getX();
                  V_y = vertices.get(s.getV1Idx()).getY();
-                System.out.println(idx + " " + V_x + " " + V_y + " V1");
+                //System.out.println(idx + " " + V_x + " " + V_y + " V1");
             }
             x += V_x;
             y += V_y;
             i++;
         }
+        //System.out.println();
 
-        System.out.println();
-        x = x/segs.size();
-        y = y/segs.size();
-        String sx = two_decimal.format(x);
-        String sy = two_decimal.format(y);
-        x = Double.parseDouble(sx);
-        y = Double.parseDouble(sy);
+        x = make2Decimal(x/segs.size());
+        y = make2Decimal(y/segs.size());
+
         String colorCode = 254 + "," + 0 + "," + 0;
         Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
-        vertices.add(Vertex.newBuilder().setX(x).setY(y).addProperties(color).build());
+        Vertex vertex = Vertex.newBuilder().setX(x).setY(y).addProperties(color).build();
+        int index = contains(vertex);
+        if(index != -1)
+            return index;
+        vertices.add(vertex);
         return vertices.size()-1;
     }
 
+    public double make2Decimal(double variable){
+        String str_variable = two_decimal.format(variable);
+        variable = Double.parseDouble(str_variable);
+        return variable;
+    }
 
 
     public Color extractColor(List<Property> properties){

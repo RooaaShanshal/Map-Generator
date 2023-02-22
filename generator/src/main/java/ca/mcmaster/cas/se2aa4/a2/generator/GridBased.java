@@ -233,7 +233,7 @@ public class GridBased implements MeshADT{
         x = make2Decimal(x/segs.size());
         y = make2Decimal(y/segs.size());
 
-        String colorCode = 254 + "," + 0 + "," + 0;
+        String colorCode = 254 + "," + 0 + "," + 0 + "," + 255;
         Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
         Vertex vertex = Vertex.newBuilder().setX(x).setY(y).addProperties(color).build();
         int index = contains(vertex);

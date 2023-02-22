@@ -87,9 +87,9 @@ public class GridBased implements MeshADT{
     }
 
     public int contains(Segment segment){
+        int idx1 = segment.getV1Idx();
+        int idx2 = segment.getV2Idx();
         for(int i=0; i < segments.size(); i++){
-            int idx1 = segment.getV1Idx();
-            int idx2 = segment.getV2Idx();
             int idx3 = segments.get(i).getV1Idx();
             int idx4 = segments.get(i).getV2Idx();
             if(idx1 == idx3)

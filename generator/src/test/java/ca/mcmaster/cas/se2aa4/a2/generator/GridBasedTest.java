@@ -21,8 +21,7 @@ public class GridBasedTest {
     }
 
     @Test
-    public void testPolygon(){
-        getPolygonsNeighbors();
+    public void generateVertices(){
 
     }
 
@@ -36,8 +35,27 @@ public class GridBasedTest {
 
     }
 
+    @Test
+    public void containsVertix(){
 
+    }
 
+    @Test
+    public void containsSegment(){
+
+    }
+
+    @Test
+    public void generatePolygons(){
+
+    }
+
+    @Test
+    public void generatePolygonsWithColors(){
+
+    }
+
+    @Test
     public void getPolygonsNeighbors(){
 
         System.out.println("Testing getPolygonsNeighbours");
@@ -68,6 +86,21 @@ public class GridBasedTest {
         }
         System.out.println("is a neighbour");
         assertTrue(true);
+    }
+
+    @Test
+    public void getCentroids(){
+
+    }
+
+    @Test
+    public void getCentroid(){
+
+    }
+
+    @Test
+    public void make2Decimal(){
+
     }
 
 

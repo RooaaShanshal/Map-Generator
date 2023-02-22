@@ -25,7 +25,7 @@ public class GridBased implements MeshADT{
         generatePolygons();
         getCentroids();
         generatePolygonsWithColors();
-        //printSeg();
+        printSeg();
         return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
     }
 
@@ -85,8 +85,22 @@ public class GridBased implements MeshADT{
         int seg=0;
         int jump = height/square_size*2 + 1;
         int count = jump - 1;
-        for(int i=0; seg+jump<segments.size(); i++) {
-            if((seg+2)%count!=0) {
+        int jump1 = 0;
+        for(int i=0; jump1+2<segments.size(); i++) {
+            if(seg == 1224){
+                jump1 = seg+jump;
+            }
+            if(seg>1224){
+                jump1++;
+                polygons.add(Polygon.newBuilder()
+                        .addSegmentIdxs(seg)
+                        .addSegmentIdxs(seg + 1)
+                        .addSegmentIdxs(jump1)
+                        .addSegmentIdxs(seg + 3)
+                        .build());
+                seg+=2;
+            }
+            else if((seg+2)%count!=0) {
                 polygons.add(Polygon.newBuilder()
                         .addSegmentIdxs(seg)
                         .addSegmentIdxs(seg + 1)
@@ -106,6 +120,11 @@ public class GridBased implements MeshADT{
                 count+=51;
             }
         }
+        polygons.add(Polygon.newBuilder()
+                .addSegmentIdxs(seg)
+                .addSegmentIdxs(seg+1)
+                .addSegmentIdxs(jump1+1)
+                .addSegmentIdxs(seg + 2).build());
     }
 
     public void generatePolygonsWithColors() {
@@ -147,19 +166,19 @@ public class GridBased implements MeshADT{
             if(i==0 || i==3){
                  V_x = vertices.get(s.getV2Idx()).getX();
                  V_y = vertices.get(s.getV2Idx()).getY();
-                //System.out.println(idx + " " + V_x + " " + V_y + " V2");
+                System.out.println(idx + " " + V_x + " " + V_y + " V2");
             }
             else {
                  V_x = vertices.get(s.getV1Idx()).getX();
                  V_y = vertices.get(s.getV1Idx()).getY();
-                //System.out.println(idx + " " + V_x + " " + V_y + " V1");
+                System.out.println(idx + " " + V_x + " " + V_y + " V1");
             }
             x += V_x;
             y += V_y;
             i++;
         }
 
-        //System.out.println();
+        System.out.println();
         x = x/segs.size();
         y = y/segs.size();
         String sx = two_decimal.format(x);

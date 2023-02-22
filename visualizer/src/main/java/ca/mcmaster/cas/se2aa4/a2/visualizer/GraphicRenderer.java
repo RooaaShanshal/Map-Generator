@@ -56,16 +56,20 @@ public class GraphicRenderer {
             int[] x_points = new int[size];
             int[] y_points = new int[size];
             int i = 0;
-            int j = 0;
+            int V_x, V_y;
             List<Integer> segsIdxs = p.getSegmentIdxsList();
             for(Integer idx: segsIdxs) {
                 Segment s = aMesh.getSegments(idx);
-                int V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
-                int V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
+                if(i==0 || i==3){
+                    V_x = (int) aMesh.getVertices(s.getV2Idx()).getX();
+                    V_y = (int) aMesh.getVertices(s.getV2Idx()).getY();
+                }else {
+                    V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
+                    V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
+                }
                 x_points[i] = V_x;
-                y_points[j] = V_y;
+                y_points[i] = V_y;
                 i++;
-                j++;
             }
             Color old = canvas.getColor();
             canvas.setColor(extractColor(p.getPropertiesList()));

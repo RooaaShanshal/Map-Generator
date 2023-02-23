@@ -44,8 +44,8 @@ public abstract class MeshGen implements MeshADT {
         for(int i=0; i < segments.size(); i++){
             int idx3 = segments.get(i).getV1Idx();
             int idx4 = segments.get(i).getV2Idx();
-            if(idx1 == idx3 || idx2 == idx3)
-                if(idx2==idx4 || idx1 == idx4)
+            if(idx1 == idx3)
+                if(idx2==idx4)
                     return i;
         }
         return -1;

@@ -44,6 +44,8 @@ public class IrregularMesh{
         return -1;
     }
 
+    //Used the following source to determine how to use voronoi builder.
+    //https://www.smartycoder.com/2021/04/delaunay-triangulation-voronoi-diagram-jts.html
     public ArrayList<Coordinate[]> getVoronoi(){
         VoronoiDiagramBuilder voronoi = new VoronoiDiagramBuilder();
         GeometryFactory g = new GeometryFactory();
@@ -53,8 +55,7 @@ public class IrregularMesh{
 
         ArrayList<Coordinate[]> cor = new ArrayList<>();
         List<Polygon> producedPolygons = new ArrayList<>();
-        if(polygonCollection instanceof GeometryCollection){
-            GeometryCollection geometryCollection = (GeometryCollection) polygonCollection;
+        if(polygonCollection instanceof GeometryCollection geometryCollection){
             for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
                 Polygon polygon = (Polygon) geometryCollection.getGeometryN(i);
                 producedPolygons.add(polygon);

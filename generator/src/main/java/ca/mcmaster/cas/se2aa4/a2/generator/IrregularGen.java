@@ -7,6 +7,10 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Point;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.Triangle;
+import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -158,4 +162,14 @@ public class IrregularGen extends MeshGen{
         }
     }
 
+    private void getPolygonsNeighbors(){
+        IrregularMesh h = new IrregularMesh();
+        ArrayList<Polygon> polyNeighbors = new ArrayList<>();
+        DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
+        ArrayList<Coordinate[]> coord = h.getVoronoi();
+        GeometryFactory geom = new GeometryFactory();
+        builder.setSites(coord);
+        Geometry tri = builder.getTriangles(geom);
+
+    }
 }

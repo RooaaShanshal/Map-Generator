@@ -1,0 +1,76 @@
+@startuml
+
+package generator{
+
+interface MeshADT{
+    two_decimal : DecimalFormat
+
+    Mesh generateMesh()
+    void generateSegmentsColors()
+    Color extractColor(List<Property> properties)
+    void generatePolygonsWithColors()
+    int contains(Vertex vertex)
+    int contains(Segment segment)
+    int contains(Polygon polygon)
+    double make2Decimal(double variable)
+}
+
+class GridGen extends MeshGen {
+    + Mesh generateMesh()
+    - void generateVertices()
+    - void generateSegments()
+    - void printSeg()
+    - void generatePolygons()
+    - void getPolygonsNeighbors()
+    - void getCentroids()
+    - int getCentroid()
+
+}
+
+class IrregularGen extends MeshGen{
+    + Mesh generateMesh()
+    - void setPolygons(ArrayList<Coordinate[]> c)
+    - void setSegments(Coordinate[] coordinates)
+    - void makePoly(ArrayList<Integer> segmentsIdx)
+    - double makeLimit(double i)
+}
+
+class IrregularMesh{
+    polygonCollection : Geometry
+    coord : ArrayList<Coordinate>
+
+    + void generate(int width, int height)
+    + int contains(Coordinate coordinate, ArrayList<Coordinate> coordinates)
+    + ArrayList<Coordinate[]> getVoronoi()
+}
+
+abstract class MeshGen implements MeshADT{
+    width = 500 : int
+    height = 500 : int
+    square_size = 20 : int
+
+    polygons : ArrayList<Polygon>
+    segments : ArrayList<Segment>
+    vertices : ArrayList<Vertex>
+
+    + double make2Decimal(double variable)
+    + int contains(Vertex vertex)
+    + int contains(Segment segment)
+    + int contains(Polygon p)
+    + Color extractColor(List<Property> properties)
+    + void generateSegmentsColors()
+    + void generatePolygonsWithColors()
+    + void generateVerticesColors()
+    + {abstract} Mesh generateMesh()
+}
+
+}
+
+
+
+package visualizer{
+
+
+}
+
+@enduml

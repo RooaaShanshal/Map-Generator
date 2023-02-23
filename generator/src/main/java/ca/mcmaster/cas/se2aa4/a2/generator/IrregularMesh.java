@@ -16,12 +16,12 @@ public class IrregularMesh{
     Geometry polygonCollection;
     ArrayList<Coordinate> coord;
 
-    public void generate(int width, int height){
+    public void generate(int width, int height, int num){
         Random bag = new Random();
         ArrayList<Coordinate> coordinates = new ArrayList<>();
         int i = 0;
         double x,y;
-        while(i <= 30){
+        while(i<num){
             x = bag.nextDouble(width);
             y = bag.nextDouble(height);
             Coordinate coordinate = new CoordinateXY(x, y);

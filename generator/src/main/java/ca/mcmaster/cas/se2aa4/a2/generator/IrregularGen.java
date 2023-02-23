@@ -18,24 +18,31 @@ import java.util.List;
 
 public class IrregularGen extends MeshGen{
 
+    int num_polygons;
+    public IrregularGen(){
+        num_polygons = 30;
+    }
+    public IrregularGen(int num_polygons){
+        this.num_polygons = num_polygons;
+    }
+
     public Mesh generateMesh(){
         IrregularMesh i = new IrregularMesh();
-        i.generate(width, height);
+        i.generate(width, height, num_polygons);
         ArrayList<Coordinate[]> c = i.getVoronoi();
         ArrayList<Point> centroids = i.getCentroids();
         setPolygons(c);
-        //getCentroids();
+        addCentroids(centroids);
         generateVerticesColors();
         generateSegmentsColors();
         generatePolygonsWithColors();
-        //printPolygons();
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
     private void setPolygons(ArrayList<Coordinate[]> c){
         int i = 0;
         for(Coordinate[] coordinates : c){
-            System.out.println("P"+1);
+            System.out.println("P"+i);
             setSegments(coordinates);
             i++;
         }
@@ -90,49 +97,13 @@ public class IrregularGen extends MeshGen{
     }
 
     private double makeLimit(double i){
-        if(i<0){
-            return 0;
-        }
-        else if(i>500){
-            return 500;
-        }
+//        if(i<0){
+//            return 0;
+//        }
+//        else if(i>500){
+//            return 500;
+//        }
         return make2Decimal(i);
-    }
-    private void getCentroids(){
-        ArrayList<Polygon> pol = new ArrayList<>();
-        for(Polygon p : polygons){
-            pol.add(Polygon.newBuilder(p).setCentroidIdx(getCentroid(p)).build());
-        }
-        polygons = pol;
-    }
-
-    private int getCentroid(Polygon p) {
-        List<Integer> segs = p.getSegmentIdxsList();
-        double x = 0;
-        double y = 0;
-        int i = 0;
-        double V_x, V_y;
-        for(Integer idx: segs) {
-            Segment s = segments.get(idx);
-            V_x = vertices.get(s.getV1Idx()).getX();
-            V_y = vertices.get(s.getV1Idx()).getY();
-
-            x += V_x;
-            y += V_y;
-
-            i++;
-        }
-        x = make2Decimal(x/segs.size());
-        y = make2Decimal(y/segs.size());
-
-        String colorCode = 254 + "," + 0 + "," + 0 + "," + 255;
-        Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
-        Vertex vertex = Vertex.newBuilder().setX(x).setY(y).addProperties(color).build();
-        int index = contains(vertex);
-        if(index != -1)
-            return index;
-        vertices.add(vertex);
-        return vertices.size()-1;
     }
 
     public void printPolygons(){

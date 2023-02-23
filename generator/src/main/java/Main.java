@@ -16,6 +16,6 @@ public class Main {
         MeshFactory factory = new MeshFactory();
         IrregularMesh ireg = new IrregularMesh();
         ireg.getVoronoi();
-        factory.write(myMesh, args[0]);
+        //factory.write(myMesh, args[0]);
     }
 }

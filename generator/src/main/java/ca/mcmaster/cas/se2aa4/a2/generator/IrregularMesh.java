@@ -14,9 +14,9 @@ import java.util.Random;
 public class IrregularMesh {
     int height = 500;
     int width = 500;
-    public IrregularMesh(int numOfPolygons){
-
-    }
+//    public IrregularMesh(int numOfPolygons){
+//
+//    }
     public ArrayList<Vertex> generate(){
         Random bag = new Random();
         ArrayList<Vertex> vertices = new ArrayList<>();
@@ -54,6 +54,7 @@ public class IrregularMesh {
         List<Polygon> producedPolygons = new ArrayList<>();
         if(polygonCollection instanceof GeometryCollection){
             GeometryCollection geometryCollection = (GeometryCollection) polygonCollection;
+            System.out.println("Produced polygon count: "+geometryCollection.getNumGeometries());
             for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
                 Polygon polygon = (Polygon) geometryCollection.getGeometryN(i);
                 producedPolygons.add(polygon);

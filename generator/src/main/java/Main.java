@@ -3,6 +3,7 @@ import ca.mcmaster.cas.se2aa4.a2.generator.GridBased;
 import ca.mcmaster.cas.se2aa4.a2.generator.MeshADT;
 import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
+import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
 
 import java.io.IOException;
 

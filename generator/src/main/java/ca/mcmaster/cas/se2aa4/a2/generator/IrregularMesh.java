@@ -4,6 +4,7 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import org.locationtech.jts.geom.*;
 import org.locationtech.jts.geom.Polygon;
+import org.locationtech.jts.triangulate.Segment;
 import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
 
 import java.awt.*;
@@ -43,7 +44,10 @@ public class IrregularMesh {
         return -1;
     }
 
-    public void getVoronoi(){
+
+
+
+    public ArrayList<Coordinate[]> getVoronoi(){
         ArrayList<Coordinate> coord = generate();
         VoronoiDiagramBuilder voronoi = new VoronoiDiagramBuilder();
         GeometryFactory g = new GeometryFactory();
@@ -51,44 +55,23 @@ public class IrregularMesh {
         voronoi.setSites(coord);
         Geometry polygonCollection = voronoi.getDiagram(g);
 
+        ArrayList<Coordinate[]> cor = new ArrayList<>();
         List<Polygon> producedPolygons = new ArrayList<>();
         if(polygonCollection instanceof GeometryCollection){
             GeometryCollection geometryCollection = (GeometryCollection) polygonCollection;
-            System.out.println("Produced polygon count: "+geometryCollection.getNumGeometries());
+            //System.out.println("Produced polygon count: "+geometryCollection.getNumGeometries());
             for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
                 Polygon polygon = (Polygon) geometryCollection.getGeometryN(i);
                 producedPolygons.add(polygon);
-                System.out.println(producedPolygons.get(i));
+                //System.out.println(producedPolygons.get(i));
+                cor.add(producedPolygons.get(i).getCoordinates());
+                //System.out.println(Arrays.toString(cor.get(i)));
                 //System.out.println(Arrays.toString(geometryCollection.getCoordinates()));
             }
-
         }
+        return cor;
     }
 
-//    public void doDrawing(Graphics g, List<Polygon> p) {
-//
-//        for (Polygon poligon : p) {
-//
-//            Coordinate[] coords = poligon.getCoordinates();
-//
-//            int[] xler = new int[coords.length];
-//            int[] yler = new int[coords.length];
-//
-//            for (int i = 0; i < coords.length; i++) {
-//                xler[i] = (int) coords[i].getX();
-//                yler[i] = (int) coords[i].getY();
-//            }
-//
-//            g.setColor(Color.RED);
-//
-//            g.drawPolygon(xler, yler, coords.length);
-//        }
-//
-//        for (int i = 0; i < coords.size(); i++) {
-//
-//            g.setColor(Color.white);
-//
-//            g.fillOval((int) coords.get(i).getX(), (int) coords.get(i).getY(), 3, 3);
-//        }
-//    }
+
 }
+

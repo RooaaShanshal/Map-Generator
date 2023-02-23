@@ -1,14 +1,22 @@
 package ca.mcmaster.cas.se2aa4.a2.generator;
 
-import ca.mcmaster.cas.se2aa4.a2.io.Structs.*;
-
-import java.lang.reflect.Array;
+import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.GeometryCollection;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.Polygon; //rm maybe
+import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class IrregularMesh {
     int height = 500;
     int width = 500;
+    public IrregularMesh(int numOfPolygons){
+
+    }
     public ArrayList<Vertex> generate(){
         Random bag = new Random();
         ArrayList<Vertex> vertices = new ArrayList<>();
@@ -34,5 +42,24 @@ public class IrregularMesh {
             i++;
         }
         return -1;
+    }
+
+    public void getVoronoi(){
+        ArrayList<Vertex> coord = generate();
+        VoronoiDiagramBuilder voronoi = new VoronoiDiagramBuilder();
+        GeometryFactory g = new GeometryFactory();
+
+        voronoi.setSites(coord);
+        Geometry polygonCollection = voronoi.getDiagram(g);
+        List<Polygon> producedPolygons = new ArrayList<>();
+        if(polygonCollection instanceof GeometryCollection){
+            GeometryCollection geometryCollection = (GeometryCollection) polygonCollection;
+            for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
+                Polygon polygon = (Polygon) geometryCollection.getGeometryN(i);
+                producedPolygons.add(polygon);
+            }
+        }
+
+
     }
 }

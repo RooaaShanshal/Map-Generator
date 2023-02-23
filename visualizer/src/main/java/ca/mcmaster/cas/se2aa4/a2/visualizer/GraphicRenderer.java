@@ -37,13 +37,8 @@ public class GraphicRenderer {
             List<Integer> segsIdxs = p.getSegmentIdxsList();
             for(Integer idx: segsIdxs) {
                 Segment s = aMesh.getSegments(idx);
-                if(i==0 || i==3){
-                    V_x = (int) aMesh.getVertices(s.getV2Idx()).getX();
-                    V_y = (int) aMesh.getVertices(s.getV2Idx()).getY();
-                }else {
-                    V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
-                    V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
-                }
+                V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
+                V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
                 x_points[i] = V_x;
                 y_points[i] = V_y;
                 i++;
@@ -56,6 +51,35 @@ public class GraphicRenderer {
             canvas.fillPolygon(x_points,y_points,size);
             canvas.setColor(old);
         }
+
+//        for(Polygon p: aMesh.getPolygonsList()){
+//            int size = p.getSegmentIdxsCount();
+//            int[] x_points = new int[size];
+//            int[] y_points = new int[size];
+//            int i = 0;
+//            int V_x, V_y;
+//            List<Integer> segsIdxs = p.getSegmentIdxsList();
+//            for(Integer idx: segsIdxs) {
+//                Segment s = aMesh.getSegments(idx);
+//                if(i==0 || i==3){
+//                    V_x = (int) aMesh.getVertices(s.getV2Idx()).getX();
+//                    V_y = (int) aMesh.getVertices(s.getV2Idx()).getY();
+//                }else {
+//                    V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
+//                    V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
+//                }
+//                x_points[i] = V_x;
+//                y_points[i] = V_y;
+//                i++;
+//            }
+//            Color old = canvas.getColor();
+//            if (Objects.equals(mode, "-X"))
+//                canvas.setColor(Color.BLACK);
+//            else
+//                canvas.setColor(extractColor(p.getPropertiesList()));
+//            canvas.fillPolygon(x_points,y_points,size);
+//            canvas.setColor(old);
+//        }
 
         for(Segment s : aMesh.getSegmentsList()) {
             int V1 = s.getV1Idx();
@@ -73,23 +97,35 @@ public class GraphicRenderer {
             canvas.draw(line);
             canvas.setColor(old);
         }
-
-        int polygons = aMesh.getPolygonsCount();
-        int vertices = aMesh.getVerticesCount();
         for (Vertex v: aMesh.getVerticesList()) {
             double centre_x = v.getX() - (THICKNESS/2.0d);
             double centre_y = v.getY() - (THICKNESS/2.0d);
             Color old = canvas.getColor();
-            if (Objects.equals(mode, "-X") && aMesh.getVerticesList().indexOf(v) < (vertices-polygons))
+            if (Objects.equals(mode, "-X"))
                 canvas.setColor(Color.LIGHT_GRAY);
-            else if (Objects.equals(mode, "-X") && aMesh.getVerticesList().indexOf(v) >= (vertices-polygons))
-                canvas.setColor(Color.RED);
             else
                 canvas.setColor(extractColor(v.getPropertiesList()));
             Ellipse2D point = new Ellipse2D.Double(centre_x, centre_y, THICKNESS, THICKNESS);
             canvas.fill(point);
             canvas.setColor(old);
 
+        }
+
+        for(Polygon p : aMesh.getPolygonsList()){
+            int vIdx = p.getCentroidIdx();
+            System.out.println(vIdx);
+            Vertex v = aMesh.getVertices(vIdx);
+
+            double centre_x = v.getX() - (THICKNESS/2.0d);
+            double centre_y = v.getY() - (THICKNESS/2.0d);
+            Color old = canvas.getColor();
+            if (Objects.equals(mode, "-X"))
+                canvas.setColor(Color.RED);
+            else
+                canvas.setColor(extractColor(v.getPropertiesList()));
+            Ellipse2D point = new Ellipse2D.Double(centre_x, centre_y, THICKNESS, THICKNESS);
+            canvas.fill(point);
+            canvas.setColor(old);
         }
     }
 

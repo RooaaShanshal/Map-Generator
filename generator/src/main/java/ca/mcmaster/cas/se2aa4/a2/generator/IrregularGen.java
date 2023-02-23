@@ -39,7 +39,7 @@ public class IrregularGen extends MeshGen{
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
-    private void setPolygons(ArrayList<Coordinate[]> c){
+    void setPolygons(ArrayList<Coordinate[]> c){
         int i = 0;
         for(Coordinate[] coordinates : c){
             System.out.println("P"+i);
@@ -132,15 +132,6 @@ public class IrregularGen extends MeshGen{
             polygons.set(i, polygon);
         }
     }
-
-    private void getCentroids(){
-
-    }
-
-    private void getCentroid(Polygon p){
-
-    }
-
     private void getPolygonsNeighbors(){
         IrregularMesh h = new IrregularMesh();
         ArrayList<Polygon> polyNeighbors = new ArrayList<>();

@@ -76,6 +76,14 @@ public class IrregularGen extends MeshGen{
         return make2Decimal(i);
     }
 
+    private void getCentroids(){
+
+    }
+
+    private void getCentroid(Polygon p){
+
+    }
+
     private void getPolygonsNeighbors(){
         IrregularMesh h = new IrregularMesh();
         ArrayList<Polygon> polyNeighbors = new ArrayList<>();

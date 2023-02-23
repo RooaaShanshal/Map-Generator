@@ -21,7 +21,7 @@ public class IrregularMesh{
         ArrayList<Coordinate> coordinates = new ArrayList<>();
         int i = 0;
         double x,y;
-        while(i <= 25){
+        while(i <= 30){
             x = bag.nextDouble(width);
             y = bag.nextDouble(height);
             Coordinate coordinate = new CoordinateXY(x, y);
@@ -33,7 +33,8 @@ public class IrregularMesh{
         coord = coordinates;
     }
 
-    public int contains(Coordinate coordinate, ArrayList<Coordinate> coordinates){
+
+    private int contains(Coordinate coordinate, ArrayList<Coordinate> coordinates){
         int i = 0;
         for(Coordinate c : coordinates){
             if(coordinate.getY() == c.getY() && coordinate.getX() == c.getX())
@@ -57,10 +58,19 @@ public class IrregularMesh{
             for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
                 Polygon polygon = (Polygon) geometryCollection.getGeometryN(i);
                 producedPolygons.add(polygon);
+                //System.out.println(Arrays.toString(producedPolygons.get(i).getCoordinates()));
                 cor.add(producedPolygons.get(i).getCoordinates());
             }
         }
         return cor;
+    }
+
+    public ArrayList<Point> getCentroids(){
+        ArrayList<Point> c = new ArrayList<>();
+        for(int i = 0; i< polygonCollection.getNumGeometries(); i++){
+            c.add(polygonCollection.getGeometryN(i).getCentroid());
+        }
+        return c;
     }
 
 }

@@ -106,7 +106,7 @@ public class GridGen extends MeshGen{
                 .addSegmentIdxs(seg+1)
                 .addSegmentIdxs(jump1+1)
                 .addSegmentIdxs(seg + 2).build());
-        getCentroids();
+        //getCentroids();
         generatePolygonsWithColors();
         getPolygonsNeighbors();
     }

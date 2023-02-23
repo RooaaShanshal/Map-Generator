@@ -7,12 +7,20 @@
 ## How to run the product
 
 _This section needs to be edited to reflect how the user can interact with thefeature released in your project_
+
+To run generator:
+
+```
+java -jar generator.jar sample.mesh [options]
+```
+
 To run visualizer normally:
 
 ```
 cd visualizer
 java -jar visualizer.jar ../generator/sample.mesh sample.svg -n
 ```
+
 To run the visualizer in debug mode:
 
 ```

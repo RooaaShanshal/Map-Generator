@@ -8,10 +8,28 @@
 
 _This section needs to be edited to reflect how the user can interact with thefeature released in your project_
 
-To run generator:
+To run generator for grid mesh:
 
 ```
-java -jar generator.jar sample.mesh [options]
+java -jar generator.jar sample.mesh -g
+or
+java -jar generator.jar sample.mesh --grid
+```
+
+To run generator for irregular mesh:
+
+```
+java -jar generator.jar sample.mesh -i -p input1 -r input2
+or
+java -jar generator.jar sample.mesh --irregular --num_of_polygons input1 --relaxation input2
+```
+
+To get help to run generator:
+
+```
+java -jar generator.jar -h
+or
+java -jar generator.jar --help
 ```
 
 To run visualizer normally:

@@ -1,12 +1,8 @@
 import ca.mcmaster.cas.se2aa4.a2.generator.*;
-import ca.mcmaster.cas.se2aa4.a2.generator.DotGen;
-import ca.mcmaster.cas.se2aa4.a2.generator.GridBased;
-import ca.mcmaster.cas.se2aa4.a2.generator.IrregularMesh;
 import ca.mcmaster.cas.se2aa4.a2.generator.MeshADT;
 import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import org.apache.commons.cli.*;
-import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -46,7 +42,7 @@ public class Main {
             }
             if (cl.hasOption(GRID.getLongOpt())) {
                 System.out.println("It reached grid!");
-                MeshADT generator = new GridBased();
+                MeshADT generator = new GridGen();
                 Mesh myMesh = generator.generateMesh();
                 MeshFactory factory = new MeshFactory();
                 factory.write(myMesh, file_name);
@@ -59,8 +55,8 @@ public class Main {
                     System.out.println("Num of polygons: "+num_poly);
                     String relax = cl.getOptionValue(RELAXATION.getLongOpt());
                     System.out.println("Relaxation level "+relax);
-                    Convert convert = new Convert();
-                    Mesh myMesh = convert.generate();
+                    MeshADT convert = new IrregularGen();
+                    Mesh myMesh = convert.generateMesh();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }
@@ -68,8 +64,8 @@ public class Main {
                     System.out.println("It reached irregular with num_poly argument!");
                     String num_poly = cl.getOptionValue(NUM_POLYGONS.getLongOpt());
                     System.out.println("Num of polygons: "+num_poly);
-                    Convert convert = new Convert();
-                    Mesh myMesh = convert.generate();
+                    MeshADT convert = new IrregularGen();
+                    Mesh myMesh = convert.generateMesh();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }
@@ -77,15 +73,15 @@ public class Main {
                     System.out.println("It reached irregular with relax argument!");
                     String relax = cl.getOptionValue(RELAXATION.getLongOpt());
                     System.out.println("Relaxation level "+relax);
-                    Convert convert = new Convert();
-                    Mesh myMesh = convert.generate();
+                    MeshADT convert = new IrregularGen();
+                    Mesh myMesh = convert.generateMesh();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }
                 else {
                     System.out.println("It reached irregular with no arguments!");
-                    Convert convert = new Convert();
-                    Mesh myMesh = convert.generate();
+                    MeshADT convert = new IrregularGen();
+                    Mesh myMesh = convert.generateMesh();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }

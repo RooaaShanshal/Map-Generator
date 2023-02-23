@@ -8,8 +8,8 @@ import java.io.IOException;
 public class Main {
 
     public static void main(String[] args) throws IOException {
-        Convert convert = new Convert();
-        Mesh myMesh = convert.generate();
+        MeshADT convert = new GridGen();
+        Mesh myMesh = convert.generateMesh();
 //        MeshADT generator = new GridBased();
 //        Mesh myMesh = generator.generateMesh();
         MeshFactory factory = new MeshFactory();

@@ -18,17 +18,14 @@ public interface MeshADT {
     int height = 500;
     int square_size = 20;
     Mesh generateMesh();
-    void generateVertices();
-    void generateSegments();
     void generateSegmentsColors();
     Color extractColor(List<Property> properties);
-    void generatePolygons();
-    void generatePolygonsWithColors();
-    void getPolygonsNeighbors();
-    int getCentroid(Polygon p);
-    void getCentroids();
+    //void generatePolygonsWithColors();
+//    int getCentroid(Polygon p);
+//    void getCentroids();
     int contains(Vertex vertex);
     int contains(Segment segment);
+    int contains(Polygon polygon);
     double make2Decimal(double variable);
 
 

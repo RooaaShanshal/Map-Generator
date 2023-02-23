@@ -62,9 +62,9 @@ public class Main {
                 }
                 else if (cl.hasOption(NUM_POLYGONS.getLongOpt())) {
                     System.out.println("It reached irregular with num_poly argument!");
-                    String num_poly = cl.getOptionValue(NUM_POLYGONS.getLongOpt());
+                    int num_poly = Integer.parseInt(cl.getOptionValue(NUM_POLYGONS.getLongOpt()));
                     System.out.println("Num of polygons: "+num_poly);
-                    MeshADT convert = new IrregularGen();
+                    MeshADT convert = new IrregularGen(num_poly);
                     Mesh myMesh = convert.generateMesh();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
@@ -85,6 +85,7 @@ public class Main {
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }
+
             }
             else if (cl.hasOption(HELP.getLongOpt())){
                 printHelp(options);

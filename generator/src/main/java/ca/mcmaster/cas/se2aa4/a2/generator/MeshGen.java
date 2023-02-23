@@ -9,6 +9,7 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public abstract class MeshGen implements MeshADT {
     int width = 500;
@@ -81,8 +82,8 @@ public abstract class MeshGen implements MeshADT {
         int red = Integer.parseInt(raw[0]);
         int green = Integer.parseInt(raw[1]);
         int blue = Integer.parseInt(raw[2]);
-        int alpha = Integer.parseInt(raw[3]);
-        return new Color(red, green, blue, alpha);
+        //int alpha = Integer.parseInt(raw[3]);
+        return new Color(red, green, blue);
     }
 
     public void generateSegmentsColors(){
@@ -102,6 +103,37 @@ public abstract class MeshGen implements MeshADT {
             segmentsWithColors.add(colored_s);
         }
         segments = segmentsWithColors;
+    }
+
+    public void generatePolygonsWithColors() {
+        Random bag = new Random();
+        ArrayList<Polygon> polygonsWithColors = new ArrayList<>();
+        for (Polygon p: polygons) {
+            int red = bag.nextInt(255);
+            int green = bag.nextInt(255);
+            int blue = bag.nextInt(255);
+            int alpha = bag.nextInt(255);
+            String colorCode = red + "," + green + "," + blue + "," + alpha;
+            Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
+            Polygon colored_p = Polygon.newBuilder(p).addProperties(color).build();
+            polygonsWithColors.add(colored_p);
+        }
+        polygons = polygonsWithColors;
+    }
+
+    public void generateVerticesColors(){
+        ArrayList<Vertex> verticesWithColors = new ArrayList<>();
+        Random bag = new Random();
+        for(Vertex v: vertices){
+            int red = bag.nextInt(255);
+            int green = bag.nextInt(255);
+            int blue = bag.nextInt(255);
+            String colorCode = red + "," + green + "," + blue;
+            Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
+            Vertex colored = Vertex.newBuilder(v).addProperties(color).build();
+            verticesWithColors.add(colored);
+        }
+        vertices = verticesWithColors;
     }
 
     public abstract Mesh generateMesh();

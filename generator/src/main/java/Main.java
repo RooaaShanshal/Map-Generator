@@ -8,7 +8,7 @@ import java.io.IOException;
 public class Main {
 
     public static void main(String[] args) throws IOException {
-        MeshADT convert = new GridGen();
+        MeshADT convert = new IrregularGen();
         Mesh myMesh = convert.generateMesh();
 //        MeshADT generator = new GridBased();
 //        Mesh myMesh = generator.generateMesh();

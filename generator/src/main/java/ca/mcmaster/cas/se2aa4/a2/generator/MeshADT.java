@@ -4,29 +4,22 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
-import java.math.RoundingMode;
+
 import java.text.DecimalFormat;
 
 
 import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 public interface MeshADT {
     DecimalFormat two_decimal = new DecimalFormat("0.00");
-    int width = 500;
-    int height = 500;
-    int square_size = 20;
     Mesh generateMesh();
+    void generateVerticesColors();
     void generateSegmentsColors();
+    void generatePolygonsWithColors();
     Color extractColor(List<Property> properties);
-    //void generatePolygonsWithColors();
-//    int getCentroid(Polygon p);
-//    void getCentroids();
     int contains(Vertex vertex);
     int contains(Segment segment);
     int contains(Polygon polygon);
     double make2Decimal(double variable);
-
-
 }

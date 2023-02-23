@@ -69,7 +69,7 @@ public class IrregularGen extends MeshGen{
         else if(i>500){
             return 500;
         }
-        return i;
+        return make2Decimal(i);
     }
 
 }

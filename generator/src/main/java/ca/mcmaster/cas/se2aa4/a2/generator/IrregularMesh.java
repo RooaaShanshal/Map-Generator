@@ -3,10 +3,12 @@ package ca.mcmaster.cas.se2aa4.a2.generator;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import org.locationtech.jts.geom.*;
+import org.locationtech.jts.geom.Polygon;
 import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
-import java.util.ArrayList;
+
+import java.awt.*;
+import java.util.*;
 import java.util.List;
-import java.util.Random;
 
 public class IrregularMesh {
     int height = 500;
@@ -48,6 +50,7 @@ public class IrregularMesh {
 
         voronoi.setSites(coord);
         Geometry polygonCollection = voronoi.getDiagram(g);
+
         List<Polygon> producedPolygons = new ArrayList<>();
         if(polygonCollection instanceof GeometryCollection){
             GeometryCollection geometryCollection = (GeometryCollection) polygonCollection;
@@ -55,7 +58,37 @@ public class IrregularMesh {
             for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
                 Polygon polygon = (Polygon) geometryCollection.getGeometryN(i);
                 producedPolygons.add(polygon);
+                System.out.println(producedPolygons.get(i));
+                //System.out.println(Arrays.toString(geometryCollection.getCoordinates()));
             }
+
         }
     }
+
+//    public void doDrawing(Graphics g, List<Polygon> p) {
+//
+//        for (Polygon poligon : p) {
+//
+//            Coordinate[] coords = poligon.getCoordinates();
+//
+//            int[] xler = new int[coords.length];
+//            int[] yler = new int[coords.length];
+//
+//            for (int i = 0; i < coords.length; i++) {
+//                xler[i] = (int) coords[i].getX();
+//                yler[i] = (int) coords[i].getY();
+//            }
+//
+//            g.setColor(Color.RED);
+//
+//            g.drawPolygon(xler, yler, coords.length);
+//        }
+//
+//        for (int i = 0; i < coords.size(); i++) {
+//
+//            g.setColor(Color.white);
+//
+//            g.fillOval((int) coords.get(i).getX(), (int) coords.get(i).getY(), 3, 3);
+//        }
+//    }
 }

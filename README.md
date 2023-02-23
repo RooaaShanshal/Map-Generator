@@ -6,40 +6,44 @@
 
 ## How to run the product
 
-_This section needs to be edited to reflect how the user can interact with thefeature released in your project_
-
-To run generator for grid mesh:
+_To run generator for grid mesh:_
 
 ```
 java -jar generator.jar sample.mesh -g
+
 or
+
 java -jar generator.jar sample.mesh --grid
 ```
 
-To run generator for irregular mesh:
+_To run generator for irregular mesh:_
 
 ```
 java -jar generator.jar sample.mesh -i -p input1 -r input2
+
 or
+
 java -jar generator.jar sample.mesh --irregular --num_of_polygons input1 --relaxation input2
 ```
 
-To get help to run generator:
+_To get help to run generator:_
 
 ```
 java -jar generator.jar -h
+
 or
+
 java -jar generator.jar --help
 ```
 
-To run visualizer normally:
+_To run visualizer normally:_
 
 ```
 cd visualizer
 java -jar visualizer.jar ../generator/sample.mesh sample.svg -n
 ```
 
-To run the visualizer in debug mode:
+_To run the visualizer in debug mode:_
 
 ```
 cd visualizer
@@ -53,7 +57,7 @@ This product is handled by Maven, as a multi-module project. We assume here that
 To install the different tooling on your computer, simply run:
 
 ```
-mosser@azrael A2 % mvn install
+mvn install
 ```
 
 After installation, you'll find an application named `generator.jar` in the `generator` directory, and a file named `visualizer.jar` in the `visualizer` one. 
@@ -63,11 +67,10 @@ After installation, you'll find an application named `generator.jar` in the `gen
 To run the generator, go to the `generator` directory, and use `java -jar` to run the product. The product takes one single argument (so far), the name of the file where the generated mesh will be stored as binary.
 
 ```
-mosser@azrael A2 % cd generator 
-mosser@azrael generator % java -jar generator.jar sample.mesh
-mosser@azrael generator % ls -lh sample.mesh
--rw-r--r--  1 mosser  staff    29K 29 Jan 10:52 sample.mesh
-mosser@azrael generator % 
+cd generator 
+java -jar generator.jar sample.mesh
+ls -lh sample.mesh
+cd ..
 ```
 
 ### Visualizer
@@ -75,14 +78,13 @@ mosser@azrael generator %
 To visualize an existing mesh, go the the `visualizer` directory, and use `java -jar` to run the product. The product take two arguments (so far): the file containing the mesh, and the name of the file to store the visualization (as an SVG image).
 
 ```
-mosser@azrael A2 % cd visualizer 
-mosser@azrael visualizer % java -jar visualizer.jar ../generator/sample.mesh sample.svg
+cd visualizer 
+java -jar visualizer.jar ../generator/sample.mesh sample.svg
 
 ... (lots of debug information printed to stdout) ...
-cd
-mosser@azrael visualizer % ls -lh sample.svg
--rw-r--r--  1 mosser  staff    56K 29 Jan 10:53 sample.svg
-mosser@azrael visualizer %
+
+ls -lh sample.svg
+cd ..
 ```
 To viualize the SVG file:
 

@@ -132,6 +132,8 @@ public class IrregularGen extends MeshGen{
             polygons.set(i, polygon);
         }
     }
+
+
     private void getPolygonsNeighbors(){
         IrregularMesh h = new IrregularMesh();
         ArrayList<Polygon> polyNeighbors = new ArrayList<>();

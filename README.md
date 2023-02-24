@@ -115,3 +115,32 @@ When you develop features and enrich the product, remember that you have first t
 |  F02  |       Draw a segment connecting two vertices       |      |       |     |        |
 |  F03  |       Segment with colour       |      |       |     |        |
 |  F04  |       Colour is average of vertices        |      |       |     |        |
+|  F05  |       Mesh has precision model       |      |       |     |        |
+|  F06  |       Segments of polygon listed as consecutive        |      |       |     |        |
+|  F07  |       Minimal: No duplicated vertices        |      |       |     |        |
+|  F08  |       Minimal: No duplicated segments       |      |       |     |        |
+|  F09  |       Minimal: No duplicated polygons        |      |       |     |        |
+|  F10  |       GridMesh: square is polygon        |      |       |     |        |
+|  F11  |       GridMesh: polygon references neighbors        |      |       |     |        |
+|  F12  |       GridMesh: polygon references centroid       |      |       |     |        |
+|  F13  |       GridMesh: vertices have colours RGB       |      |       |     |        |
+|  F14  |       GridMesh: segments have colours RGB        |      |       |     |        |
+|  F15  |       GridMesh: polygons have colours RGB        |      |       |     |        |
+|  F16  |       GridMesh: introduce transparency (alpha) to all components  RGBA      |      |       |     |        |
+|  F17  |       GridMesh: thickness information of vertices        |      |       |     |        |
+|  F18  |       GridMesh: thickness information of segments       |      |       |     |        |
+|  F19  |       GridMesh: thickness information of polygons        |      |       |     |        |
+|  F20  |       GridMesh: Debug Mode (-X)       |      |       |     |        |
+|  F21  |       Irregular: Generate random points       |      |       |     |        |
+|  F22  |       Irregular: a polygon is a Voronoi tile       |      |       |     |        |
+|  F23  |       Irregular: one Lloyd relaxation       |      |       |     |        |
+|  F24  |       Irregular: SVG canvas is 500 by 500       |      |       |     |        |
+|  F25  |       Irregular: a neighbor is a polygon connected with Delaunay's triangulation       |      |       |     |        |
+|  F26  |       Irregular: Segments ordered by Convex Hull       |      |       |     |        |
+|  F27  |       User: selects type of mesh (grid or irregular)      |      |       |     |        |
+|  F28  |       User: selects number of polygons      |      |       |     |        |
+|  F29  |       User: selects relaxation level (i.e. x Lloyd relaxations)      |      |       |     |        |
+|  F30  |       User: selects help      |      |       |     |        |
+|  F31  |       User: if nothing is selected --> options (i.e. help)       |      |       |     |        |
+|  F32  |       User: Default number of polygons if no user input       |      |       |     |        |
+|  F33  |       User: Default number of relaxations if no user input       |      |       |     |        |

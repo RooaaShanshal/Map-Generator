@@ -12,8 +12,8 @@ import java.util.List;
 import java.util.Random;
 
 public abstract class MeshGen implements MeshADT {
-    int width = 500;
-    int height = 500;
+    public int width = 500;
+    public int height = 500;
     int square_size = 20;
     ArrayList<Polygon> polygons = new ArrayList<>();
     ArrayList<Segment> segments = new ArrayList<>();

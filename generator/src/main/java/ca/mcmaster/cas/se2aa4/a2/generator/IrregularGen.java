@@ -1,6 +1,5 @@
 package ca.mcmaster.cas.se2aa4.a2.generator;
 
-import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Polygon;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
@@ -9,33 +8,41 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Triangle;
 import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 
 public class IrregularGen extends MeshGen{
 
+    int num_polygons;
+    public IrregularGen(){
+        num_polygons = 30;
+    }
+    public IrregularGen(int num_polygons){
+        this.num_polygons = num_polygons;
+    }
+
     public Mesh generateMesh(){
         IrregularMesh i = new IrregularMesh();
-        i.generate(width, height);
+        i.generate(width, height, num_polygons);
         ArrayList<Coordinate[]> c = i.getVoronoi();
         ArrayList<Point> centroids = i.getCentroids();
         setPolygons(c);
-        //getCentroids();
+        addCentroids(centroids);
         generateVerticesColors();
         generateSegmentsColors();
         generatePolygonsWithColors();
-        //printPolygons();
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
-    private void setPolygons(ArrayList<Coordinate[]> c){
+    void setPolygons(ArrayList<Coordinate[]> c){
         int i = 0;
         for(Coordinate[] coordinates : c){
-            System.out.println("P"+1);
+            System.out.println("P"+i);
             setSegments(coordinates);
             i++;
         }
@@ -90,49 +97,13 @@ public class IrregularGen extends MeshGen{
     }
 
     private double makeLimit(double i){
-        if(i<0){
-            return 0;
-        }
-        else if(i>500){
-            return 500;
-        }
+//        if(i<0){
+//            return 0;
+//        }
+//        else if(i>500){
+//            return 500;
+//        }
         return make2Decimal(i);
-    }
-    private void getCentroids(){
-        ArrayList<Polygon> pol = new ArrayList<>();
-        for(Polygon p : polygons){
-            pol.add(Polygon.newBuilder(p).setCentroidIdx(getCentroid(p)).build());
-        }
-        polygons = pol;
-    }
-
-    private int getCentroid(Polygon p) {
-        List<Integer> segs = p.getSegmentIdxsList();
-        double x = 0;
-        double y = 0;
-        int i = 0;
-        double V_x, V_y;
-        for(Integer idx: segs) {
-            Segment s = segments.get(idx);
-            V_x = vertices.get(s.getV1Idx()).getX();
-            V_y = vertices.get(s.getV1Idx()).getY();
-
-            x += V_x;
-            y += V_y;
-
-            i++;
-        }
-        x = make2Decimal(x/segs.size());
-        y = make2Decimal(y/segs.size());
-
-        String colorCode = 254 + "," + 0 + "," + 0 + "," + 255;
-        Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
-        Vertex vertex = Vertex.newBuilder().setX(x).setY(y).addProperties(color).build();
-        int index = contains(vertex);
-        if(index != -1)
-            return index;
-        vertices.add(vertex);
-        return vertices.size()-1;
     }
 
     public void printPolygons(){
@@ -162,14 +133,34 @@ public class IrregularGen extends MeshGen{
         }
     }
 
-    private void getPolygonsNeighbors(){
-        IrregularMesh h = new IrregularMesh();
-        ArrayList<Polygon> polyNeighbors = new ArrayList<>();
+
+    private void getPolygonsNeighbors(IrregularMesh aMesh, Polygon myPoly){
         DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
-        ArrayList<Coordinate[]> coord = h.getVoronoi();
+        ArrayList<Polygon> polyNeighbors = new ArrayList<>();
+
+        List<Integer> mySeg = myPoly.getSegmentIdxsList();
+
+        ArrayList<Coordinate[]> coord = aMesh.getVoronoi();
         GeometryFactory geom = new GeometryFactory();
         builder.setSites(coord);
-        Geometry tri = builder.getTriangles(geom);
+
+        for(Polygon p : polygons){
+            List<Integer> seg = p.getSegmentIdxsList();
+            for(Integer m : mySeg){
+                for(Integer s : seg){
+                    if(Objects.equals(m, s)){
+                        polyNeighbors.add(p);
+                    }
+                }
+            }
+        }
+        int i = 0;
+        for (Polygon polyNeighbor : polyNeighbors){
+            System.out.println(polyNeighbor.getNeighborIdxs(i));
+            i++;
+        }
+
+        //Geometry tri = builder.getTriangles(geom);
 
     }
 }

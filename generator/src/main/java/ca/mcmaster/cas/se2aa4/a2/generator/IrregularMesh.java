@@ -1,14 +1,12 @@
 package ca.mcmaster.cas.se2aa4.a2.generator;
 
-import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import org.locationtech.jts.geom.*;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.triangulate.Segment;
+import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
 import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
 
-import java.awt.*;
 import java.util.*;
 import java.util.List;
 
@@ -85,6 +83,28 @@ public class IrregularMesh{
         }
         return c;
     }
+
+    public void delaunay(){
+        DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
+        GeometryFactory g = new GeometryFactory();
+        Collection<Point> coord = getCentroids();
+        builder.setSites(coord);
+        Geometry tri = builder.getTriangles(g);
+
+        List<Polygon> triangle = new ArrayList<>();
+        if(tri instanceof GeometryCollection geometryCollection){
+            for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
+                Polygon triang = (Polygon) geometryCollection.getGeometryN(i);
+                triangle.add(triang);
+            }
+        }
+
+        for(Polygon p : triangle){
+            System.out.println(Arrays.toString(p.getCoordinates()));
+        }
+    }
+
+
 
 }
 

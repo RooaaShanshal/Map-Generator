@@ -8,6 +8,7 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Point;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -148,11 +149,14 @@ public class IrregularGen extends MeshGen{
     }
 
     void printN(){
+        int i = 0;
         for(Polygon p : polygons) {
+            System.out.println(i + ": ");
             for(int n : p.getNeighborIdxsList()) {
                 System.out.print(n + " ");
             }
             System.out.println();
+            i++;
         }
     }
 
@@ -166,34 +170,46 @@ public class IrregularGen extends MeshGen{
     }
 
     public void makeNeighbour(int[] polyIdx){
-        for(int i = 0; i<polyIdx.length; i++){
-            int idx1 = polyIdx[i];
-            Polygon p1 = polygons.get(idx1);
-            for(int j = 1; j<polyIdx.length; j++){
-                int idx2 = polyIdx[j];
-                Polygon p2 = polygons.get(idx2);
-                if(neighbourDuplicate(p1, idx2)) {
-                    Polygon polygon1 = Polygon.newBuilder(p1).addNeighborIdxs(polyIdx[j]).build();
-                    Polygon polygon2 = Polygon.newBuilder(p2).addNeighborIdxs(polyIdx[i]).build();
-                    polygons.set(idx1, polygon1);
-                    polygons.set(idx2, polygon2);
+        for(int idx1 = 0; idx1<polyIdx.length; idx1++){
+            int polyIdx1 = polyIdx[idx1];
+            Polygon p1 = polygons.get(polyIdx1);
+            for(int idx2 = idx1+1; idx2<polyIdx.length; idx2++){
+                int polyIdx2 = polyIdx[idx2];
+                System.out.print(polyIdx1 + ": ");
+                if(neighbourDuplicate(p1, polyIdx2)) {
+                    System.out.print(polyIdx2 + " ");
+                    addNeighbor(polyIdx1, polyIdx2);
                 }
             }
+            System.out.println();
         }
     }
 
+    public void addNeighbor(int idx1, int idx2){
+        Polygon polygon1 = Polygon.newBuilder(polygons.get(idx1)).addNeighborIdxs(idx2).build();
+        Polygon polygon2 = Polygon.newBuilder(polygons.get(idx2)).addNeighborIdxs(idx1).build();
+        polygons.set(idx1, polygon1);
+        polygons.set(idx2, polygon2);
+    }
+
     public int[] findNeighbourIdx(Vertex[] vertex){
-        int[] polyIdx = new int[vertex.length];
-        int j = 0;
-        for(int i = 0; i<polygons.size(); i++){
-            int idx = polygons.get(i).getCentroidIdx();
-            Vertex v1 = vertices.get(idx);
-            for(Vertex v2 : vertex){
-                if(equals(v1, v2)){
+        int[] polyIdx = new int[vertex.length-1];
+        int j = 0, idx2, idx1;
+
+        for(int vIdx = 0; vIdx < vertex.length-1; vIdx++) {
+            Vertex v = vertex[vIdx];
+            idx2 = contains(v);
+            f1 : for (int i = 0; i < polygons.size(); i++) {
+                idx1 = polygons.get(i).getCentroidIdx();
+                if(idx1 == idx2){
                     polyIdx[j] = i;
+                    j++;
+                    break f1;
                 }
             }
         }
+        System.out.println("FindNIdx: " + Arrays.toString(polyIdx));
+
         return polyIdx;
     }
 

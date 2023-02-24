@@ -104,8 +104,7 @@ When you develop features and enrich the product, remember that you have first t
 ## Backlog
 
 ### Definition of Done
-
--- Insert here your definition of done for your features --
+The output is correct based on provided requirements as well as the implemented code. The code respects SOLID principles. 
 
 ### Product Backlog
 

@@ -4,7 +4,6 @@ import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import org.apache.commons.cli.*;
 
-import java.io.IOException;
 import java.io.PrintWriter;
 
 public class Main {
@@ -23,8 +22,6 @@ public class Main {
         pw.close();
     }
     public static void main(String[] args) {
-//        Relaxation r = new Relaxation();
-//        r.test();
 
         CommandLineParser clp = new DefaultParser();
         Options options = new Options();
@@ -59,7 +56,7 @@ public class Main {
                     int relax = Integer.parseInt(cl.getOptionValue(RELAXATION.getLongOpt()));
                     System.out.println("Relaxation level "+relax);
                     Relaxation convert = new Relaxation(num_poly, relax);
-                    Mesh myMesh = convert.iteration();
+                    Mesh myMesh = convert.generate();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }
@@ -77,7 +74,7 @@ public class Main {
                     int relax = Integer.parseInt(cl.getOptionValue(RELAXATION.getLongOpt()));
                     System.out.println("Relaxation level "+relax);
                     Relaxation convert = new Relaxation(relax);
-                    Mesh myMesh = convert.iteration();
+                    Mesh myMesh = convert.generate();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }

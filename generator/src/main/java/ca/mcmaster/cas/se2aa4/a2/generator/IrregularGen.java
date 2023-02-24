@@ -6,6 +6,7 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Point;
+
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
@@ -125,6 +126,16 @@ public class IrregularGen extends MeshGen{
             Polygon polygon = Polygon.newBuilder(polygons.get(i)).setCentroidIdx(idx).build();
             polygons.set(i, polygon);
         }
+    }
+
+    public void delauneyVertices(){
+        IrregularMesh i = new IrregularMesh();
+        List<org.locationtech.jts.geom.Polygon> triangles = i.delaunay();
+
+        for(org.locationtech.jts.geom.Polygon p : triangles){
+
+        }
+
     }
 
 }

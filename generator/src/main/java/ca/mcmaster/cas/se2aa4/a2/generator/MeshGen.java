@@ -25,14 +25,19 @@ public abstract class MeshGen implements MeshADT {
         return variable;
     }
 
+    public boolean equals(Vertex vertex1, Vertex vertex2){
+        double x1 = vertex1.getX();
+        double y1 = vertex1.getY();
+        double x2 = vertex2.getX();
+        double y2 = vertex2.getY();
+        if(x1 == x2 && y1==y2)
+                return true;
+        return false;
+    }
+
     public int contains(Vertex vertex){
         for(int i = 0; i<vertices.size(); i++){
-            double x1 = vertex.getX();
-            double y1 = vertex.getY();
-            double x2 = vertices.get(i).getX();
-            double y2 = vertices.get(i).getY();
-            if(x1 == x2)
-                if(y1==y2)
+            if(equals(vertex, vertices.get(i)))
                     return i;
         }
         return -1;
@@ -129,7 +134,7 @@ public abstract class MeshGen implements MeshADT {
             int green = bag.nextInt(255);
             int blue = bag.nextInt(255);
             String colorCode = red + "," + green + "," + blue;
-            System.out.println("Color: " + colorCode);
+            //System.out.println("Color: " + colorCode);
             Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
             Vertex colored = Vertex.newBuilder(v).addProperties(color).build();
             verticesWithColors.add(colored);

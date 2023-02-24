@@ -88,7 +88,6 @@ public class IrregularMesh{
         double x, y;
         List<Coordinate> co = new ArrayList<>();
         for (Point point : p) {
-            System.out.println("In for loop");
             x = point.getX();
             y = point.getY();
             Coordinate c = new Coordinate(x, y);
@@ -114,13 +113,16 @@ public class IrregularMesh{
             }
         }
 
+
         for(Polygon p : triangle){
-            System.out.println(Arrays.toString(p.getCoordinates()));
+            System.out.print("[");
+            for(Coordinate c : p.getCoordinates()){
+                System.out.printf("(%.2f,%.2f)", c.getX(), c.getY());
+            }
+            System.out.println("]");
         }
-        ArrayList<Point> cent = getCentroids();
-        for(int i = 0; i<cent.size(); i++){
-            System.out.println(cent.get(i));
-        }
+
+        System.out.println("==============================================================================================");
         return triangle;
 
     }

@@ -7,20 +7,16 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Point;
 
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
-
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 
 public class IrregularGen extends MeshGen{
 
-    int num_polygons = 10;
-    public IrregularGen(){}
+    int num_polygons;
+    public IrregularGen(){
+        num_polygons = 6;
+    }
     public IrregularGen(int num_polygons){
         this.num_polygons = num_polygons;
     }
@@ -35,7 +31,9 @@ public class IrregularGen extends MeshGen{
         generateVerticesColors();
         generateSegmentsColors();
         generatePolygonsWithColors();
-        i.delaunay();
+        List<org.locationtech.jts.geom.Polygon> triangles = i.delaunay();
+        delaunayVertices(triangles);
+        printCentroids();
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
@@ -114,8 +112,8 @@ public class IrregularGen extends MeshGen{
         double x, y;
         int idx;
         for(int i = 0; i<p.size(); i++){
-            x = p.get(i).getX();
-            y = p.get(i).getY();
+            x = make2Decimal(p.get(i).getX());
+            y = make2Decimal(p.get(i).getY());
       //      System.out.println(x + " " + y);
             Vertex v = Vertex.newBuilder().setX(x).setY(y).build();
             idx = contains(v);
@@ -128,14 +126,88 @@ public class IrregularGen extends MeshGen{
         }
     }
 
-    public void delauneyVertices(){
-        IrregularMesh i = new IrregularMesh();
-        List<org.locationtech.jts.geom.Polygon> triangles = i.delaunay();
-
-        for(org.locationtech.jts.geom.Polygon p : triangles){
-
-        }
-
+    public Vertex coordToVertex(Coordinate c){
+        double x = make2Decimal(c.getX());
+        double y = make2Decimal(c.getY());
+        Vertex v = Vertex.newBuilder().setX(x).setY(y).build();
+        return v;
     }
 
+    public void printVertex(Vertex v){
+        System.out.println("("+v.getX()+", "+v.getY()+")");
+    }
+
+    public void printCentroids(){
+        int i = 0;
+        for(Polygon p : polygons){
+            System.out.print(i + " ");
+            printVertex(vertices.get(p.getCentroidIdx()));
+            i++;
+        }
+        printN();
+    }
+
+    void printN(){
+        for(Polygon p : polygons) {
+            for(int n : p.getNeighborIdxsList()) {
+                System.out.print(n + " ");
+            }
+            System.out.println();
+        }
+    }
+
+
+    public boolean neighbourDuplicate(Polygon p, int idx){
+        for(int idxP : p.getNeighborIdxsList()){
+            if(idxP == idx)
+                return false;
+        }
+        return true;
+    }
+
+    public void makeNeighbour(int[] polyIdx){
+        for(int i = 0; i<polyIdx.length; i++){
+            int idx1 = polyIdx[i];
+            Polygon p1 = polygons.get(idx1);
+            for(int j = 1; j<polyIdx.length; j++){
+                int idx2 = polyIdx[j];
+                Polygon p2 = polygons.get(idx2);
+                if(neighbourDuplicate(p1, idx2)) {
+                    Polygon polygon1 = Polygon.newBuilder(p1).addNeighborIdxs(polyIdx[j]).build();
+                    Polygon polygon2 = Polygon.newBuilder(p2).addNeighborIdxs(polyIdx[i]).build();
+                    polygons.set(idx1, polygon1);
+                    polygons.set(idx2, polygon2);
+                }
+            }
+        }
+    }
+
+    public int[] findNeighbourIdx(Vertex[] vertex){
+        int[] polyIdx = new int[vertex.length];
+        int j = 0;
+        for(int i = 0; i<polygons.size(); i++){
+            int idx = polygons.get(i).getCentroidIdx();
+            Vertex v1 = vertices.get(idx);
+            for(Vertex v2 : vertex){
+                if(equals(v1, v2)){
+                    polyIdx[j] = i;
+                }
+            }
+        }
+        return polyIdx;
+    }
+
+    public void delaunayVertices(List<org.locationtech.jts.geom.Polygon> triangles){
+        for(org.locationtech.jts.geom.Polygon p : triangles){
+            Coordinate[] c = p.getCoordinates();
+            Vertex[] ver = new Vertex[c.length];
+            int i = 0;
+            for(Coordinate co : c){
+                ver[i] = coordToVertex(co);
+                i++;
+            }
+            int[] polyIdx = findNeighbourIdx(ver);
+            makeNeighbour(polyIdx);
+        }
+    }
 }

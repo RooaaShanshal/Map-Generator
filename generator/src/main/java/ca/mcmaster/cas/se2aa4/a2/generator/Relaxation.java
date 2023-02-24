@@ -64,6 +64,7 @@ public class Relaxation extends IrregularGen{
         }
     }
 
+
     public Mesh generateMesh(){
         IrregularMesh i = new IrregularMesh();
         i.generate(width, height, num_polygons);

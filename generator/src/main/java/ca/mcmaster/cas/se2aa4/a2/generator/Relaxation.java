@@ -14,21 +14,13 @@ public class Relaxation extends IrregularGen{
         this.iterations = iterations;
     }
 
-    public Relaxation(){
-        iterations = 3;
+    public Relaxation(int num, int iterations){
+        super(num);
+        this.iterations = iterations;
     }
 
-    public Mesh generateMesh(){
-        IrregularMesh i = new IrregularMesh();
-        i.generate(width, height, num_polygons);
-        ArrayList<Coordinate[]> c = i.getVoronoi();
-        ArrayList<Point> centroids = i.getCentroids();
-        setPolygons(c);
-        addCentroids(centroids);
-        generateVerticesColors();
-        generateSegmentsColors();
-        generatePolygonsWithColors();
-        return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
+    public Relaxation(){
+        iterations = 0;
     }
 
     public Mesh generateMesh(List<Vertex> vertices){
@@ -36,6 +28,7 @@ public class Relaxation extends IrregularGen{
         i.setCoord(vertices);
         ArrayList<Coordinate[]> c = i.getVoronoi();
         ArrayList<Point> centroids = i.getCentroids();
+        reset();
         setPolygons(c);
         addCentroids(centroids);
         generateVerticesColors();
@@ -52,21 +45,33 @@ public class Relaxation extends IrregularGen{
 
     public void removeVertices(Polygon p){
         int segIdx = p.getSegmentIdxs(0);
-        Segment seg = segments.get(0);
+        Segment seg = segments.get(segIdx);
         int vertexIdx = seg.getV1Idx();
         vertices.remove(vertexIdx);
     }
 
-    public Mesh Iteration(){
+    public void print(){
+        int i = 0;
+        for(Polygon p: polygons){
+            System.out.println("P"+i);
+            for(int sehIdx: p.getSegmentIdxsList()){
+                System.out.print(sehIdx + " ");
+            }
+            System.out.println();
+            i++;
+        }
+    }
+    public Mesh iteration(){
         Mesh aMesh = generateMesh();
         List<Vertex> vertexArrayList;
         for(int i = 0; i<iterations; i++){
+            //print();
             for(Polygon p : polygons){
                 removeVertices(p);
             }
-            vertexArrayList = aMesh.getVerticesList();
-            reset();
+            vertexArrayList = vertices;
             aMesh = generateMesh(vertexArrayList);
+
         }
         return aMesh;
     }

@@ -51,12 +51,12 @@ public class Main {
                 System.out.println("It reached irregular!");
                 if (cl.hasOption(NUM_POLYGONS.getLongOpt()) && cl.hasOption(RELAXATION.getLongOpt())) {
                     System.out.println("It reached irregular with both arguments!");
-                    String num_poly = cl.getOptionValue(NUM_POLYGONS.getLongOpt());
+                    int num_poly = Integer.parseInt(cl.getOptionValue(NUM_POLYGONS.getLongOpt()));
                     System.out.println("Num of polygons: "+num_poly);
-                    String relax = cl.getOptionValue(RELAXATION.getLongOpt());
+                    int relax = Integer.parseInt(cl.getOptionValue(RELAXATION.getLongOpt()));
                     System.out.println("Relaxation level "+relax);
-                    MeshADT convert = new IrregularGen();
-                    Mesh myMesh = convert.generateMesh();
+                    Relaxation convert = new Relaxation(num_poly, relax);
+                    Mesh myMesh = convert.iteration();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }
@@ -71,10 +71,10 @@ public class Main {
                 }
                 else if (cl.hasOption(RELAXATION.getLongOpt())) {
                     System.out.println("It reached irregular with relax argument!");
-                    String relax = cl.getOptionValue(RELAXATION.getLongOpt());
+                    int relax = Integer.parseInt(cl.getOptionValue(RELAXATION.getLongOpt()));
                     System.out.println("Relaxation level "+relax);
-                    MeshADT convert = new Relaxation();
-                    Mesh myMesh = convert.generateMesh();
+                    Relaxation convert = new Relaxation(relax);
+                    Mesh myMesh = convert.iteration();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
                 }

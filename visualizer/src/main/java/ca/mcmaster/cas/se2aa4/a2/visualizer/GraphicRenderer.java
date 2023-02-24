@@ -23,7 +23,7 @@ import java.util.Objects;
 public class GraphicRenderer {
 
     private static final int THICKNESS = 5; //set the thickness of vertices
-    public void render(Mesh aMesh, Graphics2D canvas, String mode) {
+    public void render(Mesh aMesh, Graphics2D canvas, String mode, String irregular) {
         canvas.setColor(Color.BLACK);
         Stroke stroke = new BasicStroke(1.5f); //set the thickness of segment lines
         canvas.setStroke(stroke);
@@ -37,8 +37,19 @@ public class GraphicRenderer {
             List<Integer> segsIdxs = p.getSegmentIdxsList();
             for(Integer idx: segsIdxs) {
                 Segment s = aMesh.getSegments(idx);
-                V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
-                V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
+                if (Objects.equals(irregular, "y")) {
+                    V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
+                    V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
+                }
+                else {
+                    if(i==0 || i==3){
+                        V_x = (int) aMesh.getVertices(s.getV2Idx()).getX();
+                        V_y = (int) aMesh.getVertices(s.getV2Idx()).getY();
+                    }else {
+                        V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
+                        V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
+                    }
+                }
                 x_points[i] = V_x;
                 y_points[i] = V_y;
                 i++;

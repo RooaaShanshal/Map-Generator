@@ -9,30 +9,36 @@
 _To run generator for grid mesh:_
 
 ```
+cd generator
 java -jar generator.jar sample.mesh -g
 
 or
 
+cd generator
 java -jar generator.jar sample.mesh --grid
 ```
 
 _To run generator for irregular mesh:_
 
 ```
+cd generator
 java -jar generator.jar sample.mesh -i -p input1 -r input2
 
 or
 
+cd generator
 java -jar generator.jar sample.mesh --irregular --num_of_polygons input1 --relaxation input2
 ```
 
 _To get help to run generator:_
 
 ```
+cd generator
 java -jar generator.jar -h
 
 or
 
+cd generator
 java -jar generator.jar --help
 ```
 
@@ -40,14 +46,14 @@ _To run visualizer normally:_
 
 ```
 cd visualizer
-java -jar visualizer.jar ../generator/sample.mesh sample.svg -n
+java -jar visualizer.jar ../generator/sample.mesh sample.svg -i (y/n)
 ```
 
 _To run the visualizer in debug mode:_
 
 ```
 cd visualizer
-java -jar visualizer.jar ../generator/sample.mesh sample.svg -X
+java -jar visualizer.jar ../generator/sample.mesh sample.svg -X -i (y/n)
 ```
 
 ### Installation instructions

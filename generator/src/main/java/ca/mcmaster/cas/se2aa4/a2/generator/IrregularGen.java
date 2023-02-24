@@ -34,14 +34,16 @@ public class IrregularGen extends MeshGen{
         generateVerticesColors();
         generateSegmentsColors();
         generatePolygonsWithColors();
+        i.delaunay();
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
+
 
     void setPolygons(ArrayList<Coordinate[]> c){
         int i = 0;
         for(Coordinate[] coordinates : c){
-            //System.out.println("P"+i);
-            setSegments(coordinates);
+                //System.out.println("P"+i);
+                setSegments(coordinates);
             i++;
         }
     }
@@ -125,15 +127,4 @@ public class IrregularGen extends MeshGen{
         }
     }
 
-
-    private void getPolygonsNeighbors(){
-        IrregularMesh h = new IrregularMesh();
-        ArrayList<Polygon> polyNeighbors = new ArrayList<>();
-        DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
-        ArrayList<Coordinate[]> coord = h.getVoronoi();
-        GeometryFactory geom = new GeometryFactory();
-        builder.setSites(coord);
-        Geometry tri = builder.getTriangles(geom);
-
-    }
 }

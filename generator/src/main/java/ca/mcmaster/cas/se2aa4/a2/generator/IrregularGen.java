@@ -1,6 +1,5 @@
 package ca.mcmaster.cas.se2aa4.a2.generator;
 
-import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Polygon;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
@@ -9,11 +8,12 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Triangle;
 import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 
 public class IrregularGen extends MeshGen{
@@ -134,14 +134,33 @@ public class IrregularGen extends MeshGen{
     }
 
 
-    private void getPolygonsNeighbors(){
-        IrregularMesh h = new IrregularMesh();
-        ArrayList<Polygon> polyNeighbors = new ArrayList<>();
+    private void getPolygonsNeighbors(IrregularMesh aMesh, Polygon myPoly){
         DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
-        ArrayList<Coordinate[]> coord = h.getVoronoi();
+        ArrayList<Polygon> polyNeighbors = new ArrayList<>();
+
+        List<Integer> mySeg = myPoly.getSegmentIdxsList();
+
+        ArrayList<Coordinate[]> coord = aMesh.getVoronoi();
         GeometryFactory geom = new GeometryFactory();
         builder.setSites(coord);
-        Geometry tri = builder.getTriangles(geom);
+
+        for(Polygon p : polygons){
+            List<Integer> seg = p.getSegmentIdxsList();
+            for(Integer m : mySeg){
+                for(Integer s : seg){
+                    if(Objects.equals(m, s)){
+                        polyNeighbors.add(p);
+                    }
+                }
+            }
+        }
+        int i = 0;
+        for (Polygon polyNeighbor : polyNeighbors){
+            System.out.println(polyNeighbor.getNeighborIdxs(i));
+            i++;
+        }
+
+        //Geometry tri = builder.getTriangles(geom);
 
     }
 }

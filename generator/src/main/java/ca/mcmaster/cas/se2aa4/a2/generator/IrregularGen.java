@@ -40,8 +40,8 @@ public class IrregularGen extends MeshGen{
     void setPolygons(ArrayList<Coordinate[]> c){
         int i = 0;
         for(Coordinate[] coordinates : c){
-            //System.out.println("P"+i);
-            setSegments(coordinates);
+                //System.out.println("P"+i);
+                setSegments(coordinates);
             i++;
         }
     }

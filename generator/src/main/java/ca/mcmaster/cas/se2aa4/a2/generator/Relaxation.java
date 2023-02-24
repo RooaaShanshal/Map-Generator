@@ -6,6 +6,7 @@ import org.locationtech.jts.geom.Point;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Relaxation extends IrregularGen{
     int iterations;
@@ -31,11 +32,12 @@ public class Relaxation extends IrregularGen{
         reset();
         setPolygons(c);
         addCentroids(centroids);
+        generatePolygonsWithColors();
         generateVerticesColors();
         generateSegmentsColors();
-        generatePolygonsWithColors();
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
+
 
     public void reset(){
         polygons.clear();
@@ -61,17 +63,26 @@ public class Relaxation extends IrregularGen{
             i++;
         }
     }
+
+    public Mesh generateMesh(){
+        IrregularMesh i = new IrregularMesh();
+        i.generate(width, height, num_polygons);
+        ArrayList<Coordinate[]> c = i.getVoronoi();
+        ArrayList<Point> centroids = i.getCentroids();
+        setPolygons(c);
+        return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
+    }
+
     public Mesh iteration(){
         Mesh aMesh = generateMesh();
         List<Vertex> vertexArrayList;
-        for(int i = 0; i<iterations; i++){
+        for (int i = 0; i < iterations; i++) {
             //print();
-            for(Polygon p : polygons){
+            for (Polygon p : polygons) {
                 removeVertices(p);
             }
             vertexArrayList = vertices;
             aMesh = generateMesh(vertexArrayList);
-
         }
         return aMesh;
     }

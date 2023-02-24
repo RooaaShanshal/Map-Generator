@@ -61,7 +61,7 @@ public class IrregularMesh{
     public ArrayList<Coordinate[]> getVoronoi(){
         VoronoiDiagramBuilder voronoi = new VoronoiDiagramBuilder();
         GeometryFactory g = new GeometryFactory();
-
+        voronoi.setTolerance(0.01);
         voronoi.setSites(coord);
         polygonCollection = voronoi.getDiagram(g);
 

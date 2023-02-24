@@ -46,14 +46,14 @@ _To run visualizer normally:_
 
 ```
 cd visualizer
-java -jar visualizer.jar ../generator/sample.mesh sample.svg
+java -jar visualizer.jar ../generator/sample.mesh sample.svg -i (y/n)
 ```
 
 _To run the visualizer in debug mode:_
 
 ```
 cd visualizer
-java -jar visualizer.jar ../generator/sample.mesh sample.svg -X
+java -jar visualizer.jar ../generator/sample.mesh sample.svg -X -i (y/n)
 ```
 
 ### Installation instructions

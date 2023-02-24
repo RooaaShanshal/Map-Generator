@@ -37,7 +37,7 @@ public class GraphicRenderer {
             List<Integer> segsIdxs = p.getSegmentIdxsList();
             for(Integer idx: segsIdxs) {
                 Segment s = aMesh.getSegments(idx);
-                if (Objects.equals(irregular, "-i")) {
+                if (Objects.equals(irregular, "y")) {
                     V_x = (int) aMesh.getVertices(s.getV1Idx()).getX();
                     V_y = (int) aMesh.getVertices(s.getV1Idx()).getY();
                 }

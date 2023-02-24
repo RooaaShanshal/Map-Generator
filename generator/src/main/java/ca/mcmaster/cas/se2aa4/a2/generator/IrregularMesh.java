@@ -5,6 +5,7 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
 import org.locationtech.jts.geom.*;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
+import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
 import org.locationtech.jts.triangulate.Segment;
 import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
 
@@ -84,6 +85,22 @@ public class IrregularMesh{
             c.add(polygonCollection.getGeometryN(i).getCentroid());
         }
         return c;
+    }
+
+    public void delaunay(){
+        DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
+        GeometryFactory g = new GeometryFactory();
+        builder.setSites(coord);
+        Geometry tri = builder.getTriangles(g);
+
+        List<Polygon> triangle = new ArrayList<>();
+        if(tri instanceof GeometryCollection geometryCollection){
+            for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
+                Polygon triang = (Polygon) geometryCollection.getGeometryN(i);
+                triangle.add(triang);
+            }
+        }
+
     }
 
 }

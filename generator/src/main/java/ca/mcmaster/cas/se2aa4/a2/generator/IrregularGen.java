@@ -4,10 +4,7 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Polygon;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Segment;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Vertex;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Point;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.*;
 import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
 
 import java.util.ArrayList;
@@ -42,7 +39,7 @@ public class IrregularGen extends MeshGen{
     void setPolygons(ArrayList<Coordinate[]> c){
         int i = 0;
         for(Coordinate[] coordinates : c){
-            System.out.println("P"+i);
+            //System.out.println("P"+i);
             setSegments(coordinates);
             i++;
         }
@@ -55,7 +52,7 @@ public class IrregularGen extends MeshGen{
         for(Coordinate coordinate : coordinates){
             double x = makeLimit(coordinate.getX());
             double y = makeLimit(coordinate.getY());
-            System.out.println(x + " " + y);
+            //System.out.println(x + " " + y);
             Vertex v = Vertex.newBuilder().setX(x).setY(y).build();
             j = i;
             i = contains(v);
@@ -81,7 +78,7 @@ public class IrregularGen extends MeshGen{
         for(int s : p.getSegmentIdxsList()){
             v1 = vertices.get(segments.get(s).getV1Idx());
             v2 = vertices.get(segments.get(s).getV2Idx());
-            System.out.println(" V1: (" + v1.getX() +"," + v1.getY() + ") V2: (" + v2.getX() + "," + v2.getY() + ")");
+            //System.out.println(" V1: (" + v1.getX() +"," + v1.getY() + ") V2: (" + v2.getX() + "," + v2.getY() + ")");
         }
     }
 
@@ -110,7 +107,7 @@ public class IrregularGen extends MeshGen{
         int i = 0;
         Vertex v1, v2;
         for(Polygon p : polygons){
-            System.out.println("P"+i);
+            //System.out.println("P"+i);
             i++;
         }
     }
@@ -121,7 +118,7 @@ public class IrregularGen extends MeshGen{
         for(int i = 0; i<p.size(); i++){
             x = p.get(i).getX();
             y = p.get(i).getY();
-            System.out.println(x + " " + y);
+            //System.out.println(x + " " + y);
             Vertex v = Vertex.newBuilder().setX(x).setY(y).build();
             idx = contains(v);
             if(idx == -1){
@@ -140,9 +137,14 @@ public class IrregularGen extends MeshGen{
 
         List<Integer> mySeg = myPoly.getSegmentIdxsList();
 
-        ArrayList<Coordinate[]> coord = aMesh.getVoronoi();
+        //ArrayList<Coordinate[]> coord = aMesh.getVoronoi();
         GeometryFactory geom = new GeometryFactory();
-        builder.setSites(coord);
+        //builder.setSites(coord);
+        Geometry triangles = builder.getTriangles(geom);
+        builder.setSites(triangles);
+        builder.getEdges(geom);
+        //System.out.println(builder.getEdges(geom));
+
 
         for(Polygon p : polygons){
             List<Integer> seg = p.getSegmentIdxsList();
@@ -156,11 +158,15 @@ public class IrregularGen extends MeshGen{
         }
         int i = 0;
         for (Polygon polyNeighbor : polyNeighbors){
-            System.out.println(polyNeighbor.getNeighborIdxs(i));
+            //System.out.println(polyNeighbor.getNeighborIdxs(i));
             i++;
         }
 
         //Geometry tri = builder.getTriangles(geom);
+
+    }
+
+    private void delaunay(){
 
     }
 }

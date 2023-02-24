@@ -75,15 +75,20 @@ public class Relaxation extends IrregularGen{
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
+    public Mesh Generate(){
+        generateVerticesColors();
+        //printVertexColor();
+        generateSegmentsColors();
+        generatePolygonsWithColors();
+        return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
+    }
+
     public Mesh iteration(){
         Mesh aMesh = generateMesh();
         for (int i = 0; i < iterations; i++) {
             aMesh = test();
         }
-        generateVerticesColors();
-        //printVertexColor();
-        generateSegmentsColors();
-        generatePolygonsWithColors();
+        aMesh = Generate();
         return aMesh;
     }
 
@@ -107,7 +112,7 @@ public class Relaxation extends IrregularGen{
     }
 
     public Mesh test(){
-        Mesh aMesh = generateMesh();
+        Mesh aMesh;
         int idx = 0;
         ArrayList<Integer> vertices_to_remove = new ArrayList<>();
         for (Polygon p : polygons) {

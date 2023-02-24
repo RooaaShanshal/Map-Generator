@@ -22,10 +22,10 @@ import java.util.Objects;
 
 public class GraphicRenderer {
 
-    private static final int THICKNESS = 1; //set the thickness of vertices
+    private static final int THICKNESS = 3; //set the thickness of vertices
     public void render(Mesh aMesh, Graphics2D canvas, String mode, String irregular) {
         canvas.setColor(Color.BLACK);
-        Stroke stroke = new BasicStroke(1.5f); //set the thickness of segment lines
+        Stroke stroke = new BasicStroke(0.5f); //set the thickness of segment lines
         canvas.setStroke(stroke);
 
         for(Polygon p: aMesh.getPolygonsList()){

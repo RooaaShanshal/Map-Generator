@@ -73,7 +73,7 @@ public class Main {
                     System.out.println("It reached irregular with relax argument!");
                     String relax = cl.getOptionValue(RELAXATION.getLongOpt());
                     System.out.println("Relaxation level "+relax);
-                    MeshADT convert = new IrregularGen();
+                    MeshADT convert = new Relaxation();
                     Mesh myMesh = convert.generateMesh();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);

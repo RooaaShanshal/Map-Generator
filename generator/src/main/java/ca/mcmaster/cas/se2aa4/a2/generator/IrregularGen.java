@@ -39,7 +39,7 @@ public class IrregularGen extends MeshGen{
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
-    private void setPolygons(ArrayList<Coordinate[]> c){
+    void setPolygons(ArrayList<Coordinate[]> c){
         int i = 0;
         for(Coordinate[] coordinates : c){
             System.out.println("P"+i);

@@ -33,6 +33,18 @@ public class IrregularMesh{
         coord = coordinates;
     }
 
+    public void setCoord(List<Vertex> v){
+        ArrayList<Coordinate> c = new ArrayList<>();
+        double x, y;
+        for(Vertex vertex : v){
+            x = vertex.getX();
+            y = vertex.getY();
+            Coordinate coordinate = new Coordinate(x, y);
+            c.add(coordinate);
+        }
+        coord = c;
+    }
+
 
     private int contains(Coordinate coordinate, ArrayList<Coordinate> coordinates){
         int i = 0;

@@ -97,6 +97,18 @@ public class IrregularMesh {
         return co;
     }
 
+    public void printTriangle(List<Polygon> triangle ){
+        for (Polygon p : triangle) {
+            System.out.print("[");
+            for (Coordinate c : p.getCoordinates()) {
+                System.out.printf("(%.2f,%.2f)", c.getX(), c.getY());
+            }
+            System.out.println("]");
+        }
+
+        System.out.println("==============================================================================================");
+    }
+
     public List<Polygon> delaunay() {
         DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
         GeometryFactory g = new GeometryFactory();
@@ -113,19 +125,8 @@ public class IrregularMesh {
                 triangle.add(triang);
             }
         }
-
-
-        for (Polygon p : triangle) {
-            System.out.print("[");
-            for (Coordinate c : p.getCoordinates()) {
-                System.out.printf("(%.2f,%.2f)", c.getX(), c.getY());
-            }
-            System.out.println("]");
-        }
-
-        System.out.println("==============================================================================================");
+        printTriangle(triangle);
         return triangle;
-
     }
 
 }

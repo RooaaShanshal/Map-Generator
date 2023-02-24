@@ -7,7 +7,6 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Property;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.Mesh;
 
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -39,7 +38,7 @@ public class GridGen extends MeshGen{
     }
 
     private void generateSegments(){
-        int horizontal_points = width/square_size, vertical_points = height/square_size;
+        int vertical_points = height/square_size;
         for(int i=0; i<vertices.size()-1; i++){
             Segment seg1 = Segment.newBuilder().setV1Idx(i).setV2Idx(i + 1).build();
             Segment seg2 = Segment.newBuilder().setV1Idx(i).setV2Idx(i+vertical_points+1).build();
@@ -51,27 +50,17 @@ public class GridGen extends MeshGen{
         generateSegmentsColors();
     }
 
-
-    private void printSeg(){
-        int i = 0;
-        for(Segment s : segments){
-            Vertex v1 = vertices.get(s.getV1Idx());
-            Vertex v2 = vertices.get(s.getV2Idx());
-            System.out.println(i + " V1: " + v1.getX() + " " + v1.getY() + " V2: " + v2.getX() + " " + v2.getY());
-            i++;
-        }
-    }
     private void generatePolygons(){
         int seg=0;
         int jump = height/square_size*2 + 1;
         int count = jump - 1;
         int jump1 = 0;
-        int last_collumn_1index =(width/square_size-1)*(jump);
-        for(int i=0; jump1+2<segments.size(); i++) {
-            if(seg == last_collumn_1index){
+        int lastColumn1Index =(width/square_size-1)*(jump);
+        while(jump1+2<segments.size()) {
+            if(seg == lastColumn1Index){
                 jump1 = seg+jump;
             }
-            if(seg>last_collumn_1index){
+            if(seg>lastColumn1Index){
                 jump1++;
                 polygons.add(Polygon.newBuilder()
                         .addSegmentIdxs(seg)
@@ -106,9 +95,9 @@ public class GridGen extends MeshGen{
                 .addSegmentIdxs(seg+1)
                 .addSegmentIdxs(jump1+1)
                 .addSegmentIdxs(seg + 2).build());
-        //getCentroids();
-        generatePolygonsWithColors();
+        getCentroids();
         getPolygonsNeighbors();
+        generatePolygonsWithColors();
     }
 
     private void getPolygonsNeighbors(){
@@ -137,12 +126,12 @@ public class GridGen extends MeshGen{
     }
 
     private int getCentroid(Polygon p) {
-        List<Integer> segs = p.getSegmentIdxsList();
+        List<Integer> segmentIdxsList = p.getSegmentIdxsList();
         double x = 0;
         double y = 0;
         int i = 0;
         double V_x, V_y;
-        for(Integer idx: segs) {
+        for(Integer idx: segmentIdxsList) {
             Segment s = segments.get(idx);
             if(i==0 || i==3){
                 V_x = vertices.get(s.getV2Idx()).getX();
@@ -160,8 +149,8 @@ public class GridGen extends MeshGen{
         }
         //System.out.println();
 
-        x = make2Decimal(x/segs.size());
-        y = make2Decimal(y/segs.size());
+        x = make2Decimal(x/segmentIdxsList.size());
+        y = make2Decimal(y/segmentIdxsList.size());
 
         String colorCode = 254 + "," + 0 + "," + 0 + "," + 255;
         Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();

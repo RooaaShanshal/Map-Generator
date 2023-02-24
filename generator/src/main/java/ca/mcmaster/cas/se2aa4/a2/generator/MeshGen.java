@@ -30,9 +30,7 @@ public abstract class MeshGen implements MeshADT {
         double y1 = vertex1.getY();
         double x2 = vertex2.getX();
         double y2 = vertex2.getY();
-        if(x1 == x2 && y1==y2)
-                return true;
-        return false;
+        return x1 == x2 && y1 == y2;
     }
 
     public int contains(Vertex vertex){
@@ -140,6 +138,25 @@ public abstract class MeshGen implements MeshADT {
             verticesWithColors.add(colored);
         }
         vertices = verticesWithColors;
+    }
+
+    public void printSegments(){
+        int i = 0;
+        for(Segment s : segments){
+            Vertex v1 = vertices.get(s.getV1Idx());
+            Vertex v2 = vertices.get(s.getV2Idx());
+            System.out.println(i + " V1: " + v1.getX() + " " + v1.getY() + " V2: " + v2.getX() + " " + v2.getY());
+            i++;
+        }
+    }
+
+    void printSeg(Polygon p){
+        Vertex v1, v2;
+        for(int s : p.getSegmentIdxsList()){
+            v1 = vertices.get(segments.get(s).getV1Idx());
+            v2 = vertices.get(segments.get(s).getV2Idx());
+            System.out.println(" V1: (" + v1.getX() +"," + v1.getY() + ") V2: (" + v2.getX() + "," + v2.getY() + ")");
+        }
     }
 
     public abstract Mesh generateMesh();

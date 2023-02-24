@@ -5,11 +5,9 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs.Polygon;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Point;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
 public class Relaxation extends IrregularGen{
     int iterations;
@@ -23,11 +21,23 @@ public class Relaxation extends IrregularGen{
         this.iterations = iterations;
     }
 
-    public Relaxation(){
-        iterations = 0;
+    public Mesh getColors(){
+        generateVerticesColors();
+        generateSegmentsColors();
+        generatePolygonsWithColors();
+
+        return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
     }
 
-    public Mesh generateMesh(List<Vertex> vertices){
+    public Mesh generate(){
+        generateMesh();
+        for (int i = 0; i < iterations; i++) {
+            iteration();
+        }
+        return getColors();
+    }
+
+    public void generateMesh(List<Vertex> vertices){
         IrregularMesh i = new IrregularMesh();
         i.setCoord(vertices);
         ArrayList<Coordinate[]> c = i.getVoronoi();
@@ -35,7 +45,7 @@ public class Relaxation extends IrregularGen{
         reset();
         setPolygons(c);
         addCentroids(centroids);
-        return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
+        Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
 
@@ -48,8 +58,7 @@ public class Relaxation extends IrregularGen{
     public int removeVertices(Polygon p){
         int segIdx = p.getSegmentIdxs(0);
         Segment seg = segments.get(segIdx);
-        int vertexIdx = seg.getV1Idx();
-        return vertexIdx;
+        return  seg.getV1Idx();
     }
 
     public void print(){
@@ -70,49 +79,23 @@ public class Relaxation extends IrregularGen{
         IrregularMesh i = new IrregularMesh();
         i.generate(width, height, num_polygons);
         ArrayList<Coordinate[]> c = i.getVoronoi();
-        ArrayList<Point> centroids = i.getCentroids();
+        i.getCentroids();
         setPolygons(c);
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
-    public Mesh Generate(){
-        generateVerticesColors();
-        //printVertexColor();
-        generateSegmentsColors();
-        generatePolygonsWithColors();
-        return Mesh.newBuilder().addAllVertices(vertices).addAllSegments(segments).addAllPolygons(polygons).build();
-    }
 
-    public Mesh iteration(){
-        Mesh aMesh = generateMesh();
-        for (int i = 0; i < iterations; i++) {
-            aMesh = test();
-        }
-        aMesh = Generate();
-        return aMesh;
-    }
-
-    void printVertexColor(){
-        System.out.println("We're in print color");
-        int i = 0;
-        for(Vertex v : vertices){
-            System.out.print(i + ": ");
-            System.out.println(extractColor(v.getPropertiesList()));
-            i++;
-        }
-    }
 
     void adjustV(ArrayList<Integer> v){
         for(int i : v){
             try {
-                System.out.println(i + " " + vertices.size());
+                //System.out.println(i + " " + vertices.size());
                 vertices.remove(i);
             }catch (IndexOutOfBoundsException e){}
         }
     }
 
-    public Mesh test(){
-        Mesh aMesh;
+    public void iteration(){
         int idx = 0;
         ArrayList<Integer> vertices_to_remove = new ArrayList<>();
         for (Polygon p : polygons) {
@@ -123,7 +106,7 @@ public class Relaxation extends IrregularGen{
         Collections.sort(vertices_to_remove);
         Collections.reverse(vertices_to_remove);
         adjustV(vertices_to_remove);
-        aMesh = generateMesh(vertices);
-        return aMesh;
+
+        generateMesh(vertices);
     }
 }

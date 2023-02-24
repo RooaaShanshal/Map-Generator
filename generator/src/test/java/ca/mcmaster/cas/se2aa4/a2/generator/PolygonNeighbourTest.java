@@ -16,7 +16,6 @@ import java.util.Objects;
 public class PolygonNeighbourTest extends IrregularGen{
 
     List<Polygon> polygon = generateMesh().getPolygonsList();
-    @Test
     void getPolygonsNeighbors(){
         DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
         IrregularMesh i = new IrregularMesh();

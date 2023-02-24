@@ -128,8 +128,8 @@ y|  F14  |       GridMesh: segments have colours RGB        |      |       |    
 y|  F15  |       GridMesh: polygons have colours RGB        |      |       |     |        |
 y|  F16  |       GridMesh: introduce transparency (alpha) to all components  RGBA      |      |       |     |        |
 y|  F17  |       GridMesh: thickness information of vertices        |      |       |     |        |
-|  F18  |       GridMesh: thickness information of segments       |      |       |     |        |
-|  F19  |       GridMesh: thickness information of polygons        |      |       |     |        |
+y|  F18  |       GridMesh: thickness information of segments       |      |       |     |        |
+y|  F19  |       GridMesh: thickness information of polygons        |      |       |     |        |
 y|  F20  |       GridMesh: Debug Mode (-X)       |      |       |     |        |
 y|  F21  |       Irregular: Generate random points       |      |       |     |        |
 y|  F22  |       Irregular: a polygon is a Voronoi tile       |      |       |     |        |

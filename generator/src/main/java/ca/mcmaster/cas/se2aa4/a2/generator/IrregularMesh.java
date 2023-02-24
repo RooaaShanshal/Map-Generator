@@ -84,15 +84,30 @@ public class IrregularMesh{
         return c;
     }
 
-    public void delaunay(){
+    public List<Coordinate> name(Collection<Point>p) {
+        double x, y;
+        List<Coordinate> co = new ArrayList<>();
+        for (Point point : p) {
+            System.out.println("In for loop");
+            x = point.getX();
+            y = point.getY();
+            Coordinate c = new Coordinate(x, y);
+            co.add(c);
+        }
+        return co;
+    }
+
+    public List<Polygon> delaunay(){
         DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
         GeometryFactory g = new GeometryFactory();
-        Collection<Point> coord = getCentroids();
-        builder.setSites(coord);
+        List<Point> coord = getCentroids();
+        List<Coordinate> newCoord = name(coord);
+        builder.setSites(newCoord);
         Geometry tri = builder.getTriangles(g);
 
         List<Polygon> triangle = new ArrayList<>();
-        if(tri instanceof GeometryCollection geometryCollection){
+        if(tri instanceof GeometryCollection){
+            GeometryCollection geometryCollection = (GeometryCollection) tri;
             for(int i = 0; i<geometryCollection.getNumGeometries(); i++){
                 Polygon triang = (Polygon) geometryCollection.getGeometryN(i);
                 triangle.add(triang);
@@ -102,6 +117,12 @@ public class IrregularMesh{
         for(Polygon p : triangle){
             System.out.println(Arrays.toString(p.getCoordinates()));
         }
+        ArrayList<Point> cent = getCentroids();
+        for(int i = 0; i<cent.size(); i++){
+            System.out.println(cent.get(i));
+        }
+        return triangle;
+
     }
 
 

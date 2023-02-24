@@ -111,36 +111,36 @@ When you develop features and enrich the product, remember that you have first t
 
 | Id | Feature title | Who? | Start | End | Status |
 |:--:|---------------|------|-------|-----|--------|
-y|  F01  |       Draw a segment        |      |       |     |        |
-y|  F02  |       Draw a segment connecting two vertices       |      |       |     |        |
-y|  F03  |       Segment with colour       |      |       |     |        |
-y|  F04  |       Colour is average of vertices        |      |       |     |        |
-y|  F05  |       Mesh has precision model       |      |       |     |        |
-|  F06  |       Segments of polygon listed as consecutive        |      |       |     |        |
-y|  F07  |       Minimal: No duplicated vertices        |      |       |     |        |
-y|  F08  |       Minimal: No duplicated segments       |      |       |     |        |
-y|  F09  |       Minimal: No duplicated polygons        |      |       |     |        |
-y|  F10  |       GridMesh: square is polygon        |      |       |     |        |
-y|  F11  |       GridMesh: polygon references neighbors        |      |       |     |        |
-y|  F12  |       GridMesh: polygon references centroid       |      |       |     |        |
-y|  F13  |       GridMesh: vertices have colours RGB       |      |       |     |        |
-y|  F14  |       GridMesh: segments have colours RGB        |      |       |     |        |
-y|  F15  |       GridMesh: polygons have colours RGB        |      |       |     |        |
-y|  F16  |       GridMesh: introduce transparency (alpha) to all components  RGBA      |      |       |     |        |
-y|  F17  |       GridMesh: thickness information of vertices        |      |       |     |        |
-y|  F18  |       GridMesh: thickness information of segments       |      |       |     |        |
-y|  F19  |       GridMesh: thickness information of polygons        |      |       |     |        |
-y|  F20  |       GridMesh: Debug Mode (-X)       |      |       |     |        |
-y|  F21  |       Irregular: Generate random points       |      |       |     |        |
-y|  F22  |       Irregular: a polygon is a Voronoi tile       |      |       |     |        |
-y|  F23  |       Irregular: one Lloyd relaxation       |      |       |     |        |
-y|  F24  |       Irregular: SVG canvas is 500 by 500       |      |       |     |        |
-y|  F25  |       Irregular: a neighbor is a polygon connected with Delaunay's triangulation       |      |       |     |        |
-|  F26  |       Irregular: Segments ordered by Convex Hull       |      |       |     |        |
-y|  F27  |       User: selects type of mesh (grid or irregular)      |      |       |     |        |
-y|  F28  |       User: selects number of polygons      |      |       |     |        |
-y|  F29  |       User: selects relaxation level (i.e. x Lloyd relaxations)      |      |       |     |        |
-y|  F30  |       User: selects help      |      |       |     |        |
-y|  F31  |       User: if nothing is selected --> options (i.e. help)       |      |       |     |        |
-y|  F32  |       User: Default number of polygons if no user input       |      |       |     |        |
-y|  F33  |       User: Default number of relaxations if no user input       |      |       |     |        |
+|  F01  |       Draw a segment        |   Grazi   |    30/01/2023   |  15/02/2023   |   D     |
+|  F02  |       Draw a segment connecting two vertices       |   Grazi   |    30/01/2023   |   15/02/2023  |    D    |
+|  F03  |       Segment with colour       |   Grazi   |   30/01/2023    |   15/02/2023  |    D    |
+|  F04  |       Colour is average of vertices        |   Ghena & Rooaa   |    20/02/2023   |  20/02/2023   |    D    |
+|  F05  |       Mesh has precision model       |   Ghena   |   20/02/2023    |  21/02/2023   |   D     |
+|  F06  |       Segments of polygon listed as consecutive        |   Ghena   |   21/02/2023    |   21/02/2023  |    D    |
+|  F07  |       Minimal: No duplicated vertices        |   Ghena   |   22/02/2023    |  22/02/2023   |    D    |
+|  F08  |       Minimal: No duplicated segments       |   Ghena   |   22/02/2023    |  22/02/2023   |   D     |
+|  F09  |       Minimal: No duplicated polygons        |   Ghena   |   22/02/2023    |  22/02/2023   |    D    |
+|  F10  |       GridMesh: square is polygon        |   Grazi, Ghena, & Rooaa   |   17/02/2023   |  21/02/2023   |     D   |
+|  F11  |       GridMesh: polygon references neighbors        |   Rooaa   |   22/02/2023    |  22/02/2023   |   D     |
+|  F12  |       GridMesh: polygon references centroid       |   Grazi & Ghena   |   22/02/2023     |  22/02/2023    |    D    |
+|  F13  |       GridMesh: vertices have colours RGB       |   GitHub Classroom   |    30/02/2023   |  30/02/2023   |   D     |
+|  F14  |       GridMesh: segments have colours RGB        |   Ghena   |   15/02/2023    |  15/02/2023   |   D     |
+|  F15  |       GridMesh: polygons have colours RGB        |   Ghena   |   22/02/2023    |   22/02/2023  |    D    |
+|  F16  |       GridMesh: introduce transparency (alpha) to all components  RGBA      |   Grazi   |   22/02/2023    |  22/02/2023   |    D    |
+|  F17  |       GridMesh: thickness information of vertices        |  Grazi    |   20/02/2023    |  22/02/2023   |    D    |
+|  F18  |       GridMesh: thickness information of segments       |   Grazi   |   20/02/2023    |  22/02/2023   |    D    |
+|  F19  |       GridMesh: thickness information of polygons        |    Grazi  |   20/02/2023    |  22/02/2023   |  D      |
+|  F20  |       GridMesh: Debug Mode (-X)       |   Grazi   |   22/02/2023    |  22/02/2023   |     D   |
+|  F21  |       Irregular: Generate random points       |   Rooaa   |   22/02/2023    |  23/02/2023   |    D    |
+|  F22  |       Irregular: a polygon is a Voronoi tile       |   Ghena & Rooaa   |    22/02/2023   |  23/02/2023   |   D     |
+|  F23  |       Irregular: one Lloyd relaxation       |   Ghena & Rooaa   |   23/02/2023    |  24/02/2023   |    D    |
+|  F24  |       Irregular: SVG canvas is 500 by 500       |   Rooaa   |   23/02/2023    |   23/02/2023  |    D    |
+|  F25  |       Irregular: a neighbor is a polygon connected with Delaunay's triangulation       |   Ghena & Rooaa   |   23/02/2023    |  24/02/2023   |   D     |
+|  F26  |       Irregular: Segments ordered by Convex Hull       |      |       |     |    D    |  --> Feature implemented with other feature
+|  F27  |       User: selects type of mesh (grid or irregular)      |   Grazi   |    22/02/2023   |  23/02/2023   |    D    |
+|  F28  |       User: selects number of polygons      |   Grazi   |    22/02/2023   |  23/02/2023   |   D     |
+|  F29  |       User: selects relaxation level (i.e. x Lloyd relaxations)      |   Grazi   |   22/02/2023    |  23/02/2023   |    D    |
+|  F30  |       User: selects help      |   Grazi   |   22/02/2023    |   23/02/2023  |    D    |
+|  F31  |       User: if nothing is selected --> options (i.e. help)       |   Grazi   |   22/02/2023    |   23/02/2023  |   D     |
+|  F32  |       User: Default number of polygons if no user input       |   Grazi   |   22/02/2023    |  23/02/2023   |    D    |
+|  F33  |       User: Default number of relaxations if no user input       |   Grazi   |    22/02/2023   |  23/02/2023   |    D    |

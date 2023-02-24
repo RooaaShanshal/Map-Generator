@@ -40,6 +40,7 @@ public class Main {
                 System.exit(-1);
             }
             // Getting width and height for the canvas
+            System.out.println(input);
             Structs.Mesh aMesh = new MeshFactory().read(input);
             double max_x = Double.MIN_VALUE;
             double max_y = Double.MIN_VALUE;

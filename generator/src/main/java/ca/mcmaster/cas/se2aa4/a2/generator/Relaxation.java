@@ -1,10 +1,13 @@
 package ca.mcmaster.cas.se2aa4.a2.generator;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs.*;
+import ca.mcmaster.cas.se2aa4.a2.io.Structs.Polygon;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Point;
 
+import java.awt.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -32,9 +35,6 @@ public class Relaxation extends IrregularGen{
         reset();
         setPolygons(c);
         addCentroids(centroids);
-        generatePolygonsWithColors();
-        generateVerticesColors();
-        generateSegmentsColors();
         return Mesh.newBuilder().addAllPolygons(polygons).addAllSegments(segments).addAllVertices(vertices).build();
     }
 
@@ -45,11 +45,11 @@ public class Relaxation extends IrregularGen{
         vertices.clear();
     }
 
-    public void removeVertices(Polygon p){
+    public int removeVertices(Polygon p){
         int segIdx = p.getSegmentIdxs(0);
         Segment seg = segments.get(segIdx);
         int vertexIdx = seg.getV1Idx();
-        vertices.remove(vertexIdx);
+        return vertexIdx;
     }
 
     public void print(){
@@ -57,7 +57,8 @@ public class Relaxation extends IrregularGen{
         for(Polygon p: polygons){
             System.out.println("P"+i);
             for(int sehIdx: p.getSegmentIdxsList()){
-                System.out.print(sehIdx + " ");
+                Segment s = segments.get(sehIdx);
+                System.out.println("V1: " + s.getV1Idx() + " V2: " + s.getV2Idx());
             }
             System.out.println();
             i++;
@@ -76,16 +77,48 @@ public class Relaxation extends IrregularGen{
 
     public Mesh iteration(){
         Mesh aMesh = generateMesh();
-        List<Vertex> vertexArrayList;
         for (int i = 0; i < iterations; i++) {
-            //print();
-            for (Polygon p : polygons) {
-                removeVertices(p);
-            }
-            vertexArrayList = vertices;
-            aMesh = generateMesh(vertexArrayList);
+            aMesh = test();
         }
+        generateVerticesColors();
+        //printVertexColor();
+        generateSegmentsColors();
+        generatePolygonsWithColors();
         return aMesh;
     }
 
+    void printVertexColor(){
+        System.out.println("We're in print color");
+        int i = 0;
+        for(Vertex v : vertices){
+            System.out.print(i + ": ");
+            System.out.println(extractColor(v.getPropertiesList()));
+            i++;
+        }
+    }
+
+    void adjustV(ArrayList<Integer> v){
+        for(int i : v){
+            try {
+                System.out.println(i + " " + vertices.size());
+                vertices.remove(i);
+            }catch (IndexOutOfBoundsException e){}
+        }
+    }
+
+    public Mesh test(){
+        Mesh aMesh = generateMesh();
+        int idx = 0;
+        ArrayList<Integer> vertices_to_remove = new ArrayList<>();
+        for (Polygon p : polygons) {
+            System.out.println(idx);
+            vertices_to_remove.add(removeVertices(p));
+            idx++;
+        }
+        Collections.sort(vertices_to_remove);
+        Collections.reverse(vertices_to_remove);
+        adjustV(vertices_to_remove);
+        aMesh = generateMesh(vertices);
+        return aMesh;
+    }
 }

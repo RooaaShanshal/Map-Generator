@@ -23,6 +23,9 @@ public class Main {
         pw.close();
     }
     public static void main(String[] args) {
+//        Relaxation r = new Relaxation();
+//        r.test();
+
         CommandLineParser clp = new DefaultParser();
         Options options = new Options();
         options.addOption(GRID);

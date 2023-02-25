@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public abstract class MeshGen implements MeshADT {
+public abstract class MeshGen implements MeshADT, Generate{
     public int width = 500;
     public int height = 500;
     int square_size = 20;

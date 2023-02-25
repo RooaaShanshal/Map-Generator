@@ -42,7 +42,7 @@ public class Main {
             }
             if (cl.hasOption(GRID.getLongOpt())) {
                 System.out.println("It reached grid!");
-                MeshADT generator = new GridGen();
+                Generate generator = new GridGen();
                 Mesh myMesh = generator.generateMesh();
                 MeshFactory factory = new MeshFactory();
                 factory.write(myMesh, file_name);
@@ -64,7 +64,7 @@ public class Main {
                     System.out.println("It reached irregular with num_poly argument!");
                     int num_poly = Integer.parseInt(cl.getOptionValue(NUM_POLYGONS.getLongOpt()));
                     System.out.println("Num of polygons: "+num_poly);
-                    MeshADT convert = new IrregularGen(num_poly);
+                    Generate convert = new IrregularGen(num_poly);
                     Mesh myMesh = convert.generateMesh();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);
@@ -80,7 +80,7 @@ public class Main {
                 }
                 else {
                     System.out.println("It reached irregular with no arguments!");
-                    MeshADT convert = new IrregularGen();
+                    Generate convert = new IrregularGen();
                     Mesh myMesh = convert.generateMesh();
                     MeshFactory factory = new MeshFactory();
                     factory.write(myMesh, file_name);

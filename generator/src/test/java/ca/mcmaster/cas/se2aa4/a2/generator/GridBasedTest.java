@@ -15,14 +15,14 @@ public class GridBasedTest {
 
     @Test
     public void meshIsNotNull() {
-        MeshADT mesh = new GridGen();
+        Generate mesh = new GridGen();
         Structs.Mesh aMesh = mesh.generateMesh();
         assertNotNull(aMesh);
     }
 
     @Test
     public void testPolygon(){
-        MeshADT mesh = new GridGen();
+        Generate mesh = new GridGen();
         Structs.Mesh aMesh = mesh.generateMesh();
         for(Polygon p : aMesh.getPolygonsList()){
             double[][] coordinates = getCoordinates(p, aMesh);
@@ -46,7 +46,7 @@ public class GridBasedTest {
     @Test
     public void getPolygonsNeighbors(){
         System.out.println("Testing getPolygonsNeighbours");
-        MeshADT generator = new GridGen();
+        Generate generator = new GridGen();
         Mesh myMesh = generator.generateMesh();
         List<Polygon> p = myMesh.getPolygonsList();
         for(int i = 0; i<p.size(); i++){

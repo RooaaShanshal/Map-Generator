@@ -11,12 +11,8 @@ import java.text.DecimalFormat;
 import java.awt.*;
 import java.util.List;
 
-public interface MeshADT {
+public interface Properties {
     DecimalFormat two_decimal = new DecimalFormat("0.00");
-    Mesh generateMesh();
-    void generateVerticesColors();
-    void generateSegmentsColors();
-    void generatePolygonsWithColors();
     Color extractColor(List<Property> properties);
     int contains(Vertex vertex);
     int contains(Segment segment);

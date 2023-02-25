@@ -2,13 +2,8 @@
 
 package generator{
 
-interface MeshADT{
+interface Properties{
     two_decimal : DecimalFormat
-
-    Mesh generateMesh()
-    void generateVerticesColors()
-    void generateSegmentsColors()
-    void generatePolygonsWithColors()
     Color extractColor(List<Property> properties)
     int contains(Vertex vertex)
     int contains(Segment segment)
@@ -17,6 +12,13 @@ interface MeshADT{
     void printSegments()
 }
 
+interface Generate{
+    Mesh generateMesh()
+    void generateVerticesColors()
+    void generateSegmentsColors()
+    void generatePolygonsWithColors()
+
+}
 class GridGen extends MeshGen {
     + Mesh generateMesh()
     - void generateVertices()
@@ -64,7 +66,7 @@ class IrregularMesh{
 
 }
 
-abstract class MeshGen implements MeshADT{
+abstract class MeshGen implements Properties, Generate{
     + width = 500 : int
     + height = 500 : int
     square_size = 20 : int

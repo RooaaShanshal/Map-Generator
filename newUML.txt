@@ -103,7 +103,7 @@ class Relaxation extends IrregularGen{
     + void iteration()
 
 }
-class Main{
+class Main/Generator{
     - {static} GRID : Option
     - {static} IRREGULAR : Option
     - {static} NUM_POLYGONS : Options
@@ -139,7 +139,7 @@ class SVGCanvas{
 
 }
 
-class Main{
+class Main/Visualizer{
     - {static} DEBUG : Option
     - {static} IRREGULAR : Option
 

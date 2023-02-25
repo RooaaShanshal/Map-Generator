@@ -123,13 +123,10 @@ public class IrregularGen extends MeshGen{
             Polygon p1 = polygons.get(polyIdx1);
             for(int idx2 = idx1+1; idx2<polyIdx.length; idx2++){
                 int polyIdx2 = polyIdx[idx2];
-                System.out.print(polyIdx1 + ": ");
                 if(neighbourDuplicate(p1, polyIdx2)) {
-                    System.out.print(polyIdx2 + " ");
                     addNeighbor(polyIdx1, polyIdx2);
                 }
             }
-            System.out.println();
         }
     }
 
@@ -159,7 +156,7 @@ public class IrregularGen extends MeshGen{
         return polyIdx;
     }
 
-    private void delaunayVertices(List<org.locationtech.jts.geom.Polygon> triangles){
+    void delaunayVertices(List<org.locationtech.jts.geom.Polygon> triangles){
         for(org.locationtech.jts.geom.Polygon p : triangles){
             Coordinate[] c = p.getCoordinates();
             Vertex[] ver = new Vertex[c.length];

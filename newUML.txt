@@ -30,8 +30,11 @@ class GridGen extends MeshGen {
 
 class IrregularGen extends MeshGen{
     num_polygons : int
+    triangles : List<org.locationtech.jts.geom.Polygon>
+
     + IrregularGen()
     + IrregularGen(int num_polygons)
+    + Mesh generateMesh()
     void setPolygons(ArrayList<Coordinate[]> c)
     - void setSegments(Coordinate[] coordinates)
     - int setVertex(Vertex v)
@@ -39,9 +42,6 @@ class IrregularGen extends MeshGen{
     - double setCoordinate(double i)
     + void addCentroids(ArrayList<Point> p)
     - Vertex coordinateToVertex(Coordinate c)
-    - void printVertex(Vertex v)
-    - void printCentroids()
-    void printN()
     - boolean neighbourDuplicate(Polygon p, int idx)
     - void makeNeighbour(int[] polyIdx)
     - void addNeighbor(int idx1, int idx2)
@@ -59,8 +59,7 @@ class IrregularMesh{
     + int contains(Coordinate coordinate, ArrayList<Coordinate> coordinates)
     + ArrayList<Coordinate[]> getVoronoi()
     + ArrayList<Point> getCentroids()
-    + List<Coordinate> name(Collection<Point> p)
-    + void printTriangle(List<Polygon> triangle)
+    + List<Coordinate> pointToCoordinate(Collection<Point> p)
     + List<Polygon> delaunay()
 
 }
@@ -83,24 +82,24 @@ abstract class MeshGen implements MeshADT{
     + void generateSegmentsColors()
     + void generatePolygonsWithColors()
     + void generateVerticesColors()
-    + void printSegments()
-    void printSeg(Polygon p)
     + {abstract} Mesh generateMesh()
 }
 
 class Relaxation extends IrregularGen{
     iterations : int
+    i : new IrregularMesh()
     + Relaxation(int iterations)
     + Relaxation(int num, int iterations)
-    + Mesh getColors()
     + Mesh generate()
-    + void generateMesh(List<Vertex> vertices)
-    + void reset()
-    + int removeVertices(Polygon p)
-    + void print()
-    + Mesh generateMesh()
-    void adjustV(ArrayList<Integer> v)
-    + void iteration()
+    - void firstIteration()
+    - void Iteration()
+    - int removeVertices(Polygon p)
+    - int removeVertices(Polygon p)
+    - void adjustV(ArrayList<Integer> v)
+    - void generateMesh(List<Vertex> vertices)
+    - Mesh getColors()
+    - void reset()
+
 
 }
 class Main/Generator{

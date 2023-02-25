@@ -95,6 +95,8 @@ class IrregularMesh {
         return co;
     }
 
+    //Used the following source to determine how to use Delaunay builder.
+    //https://www.smartycoder.com/2021/04/delaunay-triangulation-voronoi-diagram-jts.html
     List<Polygon> delaunay() {
         DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
         GeometryFactory g = new GeometryFactory();

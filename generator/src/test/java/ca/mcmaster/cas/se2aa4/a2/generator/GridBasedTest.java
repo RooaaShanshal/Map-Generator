@@ -44,19 +44,6 @@ public class GridBasedTest {
     }
 
     @Test
-    public void generateSegments(){
-
-
-    }
-
-    @Test
-    public void generateSegmentsColors(){
-
-
-    }
-
-
-    @Test
     public void getPolygonsNeighbors(){
         System.out.println("Testing getPolygonsNeighbours");
         MeshADT generator = new GridGen();

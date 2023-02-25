@@ -7,15 +7,14 @@ import org.locationtech.jts.geom.Polygon;
 import org.locationtech.jts.triangulate.DelaunayTriangulationBuilder;
 import org.locationtech.jts.triangulate.VoronoiDiagramBuilder;
 
-import java.nio.charset.CoderResult;
 import java.util.*;
 import java.util.List;
 
-public class IrregularMesh {
+class IrregularMesh {
     Geometry polygonCollection;
     ArrayList<Coordinate> coord;
 
-    public void generate(int width, int height, int num) {
+    void generate(int width, int height, int num) {
         Random bag = new Random();
         ArrayList<Coordinate> coordinates = new ArrayList<>();
         int i = 0;
@@ -32,7 +31,7 @@ public class IrregularMesh {
         coord = coordinates;
     }
 
-    public void setCoord(List<Vertex> v) {
+    void setCoord(List<Vertex> v) {
         ArrayList<Coordinate> c = new ArrayList<>();
         double x, y;
         for (Vertex vertex : v) {
@@ -45,7 +44,7 @@ public class IrregularMesh {
     }
 
 
-    private int contains(Coordinate coordinate, ArrayList<Coordinate> coordinates) {
+    int contains(Coordinate coordinate, ArrayList<Coordinate> coordinates) {
         int i = 0;
         for (Coordinate c : coordinates) {
             if (coordinate.getY() == c.getY() && coordinate.getX() == c.getX())
@@ -57,7 +56,7 @@ public class IrregularMesh {
 
     //Used the following source to determine how to use voronoi builder.
     //https://www.smartycoder.com/2021/04/delaunay-triangulation-voronoi-diagram-jts.html
-    public ArrayList<Coordinate[]> getVoronoi() {
+    ArrayList<Coordinate[]> getVoronoi() {
         VoronoiDiagramBuilder voronoi = new VoronoiDiagramBuilder();
         GeometryFactory g = new GeometryFactory();
         voronoi.setTolerance(0.01);
@@ -70,14 +69,13 @@ public class IrregularMesh {
             for (int i = 0; i < geometryCollection.getNumGeometries(); i++) {
                 Polygon polygon = (Polygon) geometryCollection.getGeometryN(i);
                 producedPolygons.add(polygon);
-                //System.out.println(Arrays.toString(producedPolygons.get(i).getCoordinates()));
                 cor.add(producedPolygons.get(i).getCoordinates());
             }
         }
         return cor;
     }
 
-    public ArrayList<Point> getCentroids() {
+    ArrayList<Point> getCentroids() {
         ArrayList<Point> c = new ArrayList<>();
         for (int i = 0; i < polygonCollection.getNumGeometries(); i++) {
             c.add(polygonCollection.getGeometryN(i).getCentroid());
@@ -85,7 +83,7 @@ public class IrregularMesh {
         return c;
     }
 
-    public List<Coordinate> name(Collection<Point> p) {
+    List<Coordinate> pointToCoordinate(Collection<Point> p) {
         double x, y;
         List<Coordinate> co = new ArrayList<>();
         for (Point point : p) {
@@ -97,35 +95,21 @@ public class IrregularMesh {
         return co;
     }
 
-    public void printTriangle(List<Polygon> triangle ){
-        for (Polygon p : triangle) {
-            System.out.print("[");
-            for (Coordinate c : p.getCoordinates()) {
-                System.out.printf("(%.2f,%.2f)", c.getX(), c.getY());
-            }
-            System.out.println("]");
-        }
-
-        System.out.println("==============================================================================================");
-    }
-
-    public List<Polygon> delaunay() {
+    List<Polygon> delaunay() {
         DelaunayTriangulationBuilder builder = new DelaunayTriangulationBuilder();
         GeometryFactory g = new GeometryFactory();
         List<Point> coord = getCentroids();
-        List<Coordinate> newCoord = name(coord);
+        List<Coordinate> newCoord = pointToCoordinate(coord);
         builder.setSites(newCoord);
         Geometry tri = builder.getTriangles(g);
 
         List<Polygon> triangle = new ArrayList<>();
-        if (tri instanceof GeometryCollection) {
-            GeometryCollection geometryCollection = (GeometryCollection) tri;
+        if (tri instanceof GeometryCollection geometryCollection) {
             for (int i = 0; i < geometryCollection.getNumGeometries(); i++) {
                 Polygon triang = (Polygon) geometryCollection.getGeometryN(i);
                 triangle.add(triang);
             }
         }
-        printTriangle(triangle);
         return triangle;
     }
 

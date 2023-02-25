@@ -22,5 +22,4 @@ public interface MeshADT {
     int contains(Segment segment);
     int contains(Polygon polygon);
     double make2Decimal(double variable);
-    void printSegments();
 }

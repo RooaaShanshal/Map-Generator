@@ -85,8 +85,8 @@ public abstract class MeshGen implements MeshADT {
         int red = Integer.parseInt(raw[0]);
         int green = Integer.parseInt(raw[1]);
         int blue = Integer.parseInt(raw[2]);
-        //int alpha = Integer.parseInt(raw[3]);
-        return new Color(red, green, blue);
+        int alpha = Integer.parseInt(raw[3]);
+        return new Color(red, green, blue, alpha);
     }
 
     public void generateSegmentsColors(){
@@ -99,8 +99,8 @@ public abstract class MeshGen implements MeshADT {
             int red = (c1.getRed()+c2.getRed())/2;
             int green = (c1.getGreen() + c2.getGreen())/2;
             int blue = (c1.getBlue() + c2.getBlue())/2;
-            //int alpha = (c1.getAlpha() + c2.getAlpha())/2;
-            String colorCode = red + "," + green + "," + blue;
+            int alpha = (c1.getAlpha() + c2.getAlpha())/2;
+            String colorCode = red + "," + green + "," + blue + "," + alpha;
             Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
             Segment colored_s = Segment.newBuilder(s).addProperties(color).build();
             segmentsWithColors.add(colored_s);
@@ -131,32 +131,13 @@ public abstract class MeshGen implements MeshADT {
             int red = bag.nextInt(255);
             int green = bag.nextInt(255);
             int blue = bag.nextInt(255);
-            String colorCode = red + "," + green + "," + blue;
-            //System.out.println("Color: " + colorCode);
+            int alpha = bag.nextInt(255);
+            String colorCode = red + "," + green + "," + blue + "," + alpha;
             Property color = Property.newBuilder().setKey("rgb_color").setValue(colorCode).build();
             Vertex colored = Vertex.newBuilder(v).addProperties(color).build();
             verticesWithColors.add(colored);
         }
         vertices = verticesWithColors;
-    }
-
-    public void printSegments(){
-        int i = 0;
-        for(Segment s : segments){
-            Vertex v1 = vertices.get(s.getV1Idx());
-            Vertex v2 = vertices.get(s.getV2Idx());
-            System.out.println(i + " V1: " + v1.getX() + " " + v1.getY() + " V2: " + v2.getX() + " " + v2.getY());
-            i++;
-        }
-    }
-
-    void printSeg(Polygon p){
-        Vertex v1, v2;
-        for(int s : p.getSegmentIdxsList()){
-            v1 = vertices.get(segments.get(s).getV1Idx());
-            v2 = vertices.get(segments.get(s).getV2Idx());
-            System.out.println(" V1: (" + v1.getX() +"," + v1.getY() + ") V2: (" + v2.getX() + "," + v2.getY() + ")");
-        }
     }
 
     public abstract Mesh generateMesh();

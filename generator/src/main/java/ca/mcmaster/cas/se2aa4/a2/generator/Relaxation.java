@@ -61,19 +61,6 @@ public class Relaxation extends IrregularGen{
         return  seg.getV1Idx();
     }
 
-    public void print(){
-        int i = 0;
-        for(Polygon p: polygons){
-            System.out.println("P"+i);
-            for(int sehIdx: p.getSegmentIdxsList()){
-                Segment s = segments.get(sehIdx);
-                System.out.println("V1: " + s.getV1Idx() + " V2: " + s.getV2Idx());
-            }
-            System.out.println();
-            i++;
-        }
-    }
-
 
     public Mesh generateMesh(){
         IrregularMesh i = new IrregularMesh();
@@ -89,9 +76,10 @@ public class Relaxation extends IrregularGen{
     void adjustV(ArrayList<Integer> v){
         for(int i : v){
             try {
-                //System.out.println(i + " " + vertices.size());
                 vertices.remove(i);
-            }catch (IndexOutOfBoundsException e){}
+            }catch (IndexOutOfBoundsException e){
+                System.out.println("Already removed that index");
+            }
         }
     }
 

@@ -6,20 +6,21 @@ interface MeshADT{
     two_decimal : DecimalFormat
 
     Mesh generateMesh()
+    void generateVerticesColors()
     void generateSegmentsColors()
-    Color extractColor(List<Property> properties)
     void generatePolygonsWithColors()
+    Color extractColor(List<Property> properties)
     int contains(Vertex vertex)
     int contains(Segment segment)
     int contains(Polygon polygon)
     double make2Decimal(double variable)
+    void printSegments()
 }
 
 class GridGen extends MeshGen {
     + Mesh generateMesh()
     - void generateVertices()
     - void generateSegments()
-    - void printSeg()
     - void generatePolygons()
     - void getPolygonsNeighbors()
     - void getCentroids()
@@ -28,25 +29,45 @@ class GridGen extends MeshGen {
 }
 
 class IrregularGen extends MeshGen{
-    + Mesh generateMesh()
-    - void setPolygons(ArrayList<Coordinate[]> c)
+    num_polygons : int
+    + IrregularGen()
+    + IrregularGen(int num_polygons)
+    void setPolygons(ArrayList<Coordinate[]> c)
     - void setSegments(Coordinate[] coordinates)
+    - int setVertex(Vertex v)
     - void makePoly(ArrayList<Integer> segmentsIdx)
-    - double makeLimit(double i)
+    - double setCoordinate(double i)
+    + void addCentroids(ArrayList<Point> p)
+    - Vertex coordinateToVertex(Coordinate c)
+    - void printVertex(Vertex v)
+    - void printCentroids()
+    void printN()
+    - boolean neighbourDuplicate(Polygon p, int idx)
+    - void makeNeighbour(int[] polyIdx)
+    - void addNeighbor(int idx1, int idx2)
+    - int[] findNeighbourIdx(Vertex[] vertex)
+    - void delaunayVertices(List<org.locationtech.jts.geom.Polygon> triangles)
+
 }
 
 class IrregularMesh{
     polygonCollection : Geometry
     coord : ArrayList<Coordinate>
 
-    + void generate(int width, int height)
+    + void generate(int width, int height, int num)
+    + void setCoord(List<Vertex> v)
     + int contains(Coordinate coordinate, ArrayList<Coordinate> coordinates)
     + ArrayList<Coordinate[]> getVoronoi()
+    + ArrayList<Point> getCentroids()
+    + List<Coordinate> name(Collection<Point> p)
+    + void printTriangle(List<Polygon> triangle)
+    + List<Polygon> delaunay()
+
 }
 
 abstract class MeshGen implements MeshADT{
-    width = 500 : int
-    height = 500 : int
+    + width = 500 : int
+    + height = 500 : int
     square_size = 20 : int
 
     polygons : ArrayList<Polygon>
@@ -54,6 +75,7 @@ abstract class MeshGen implements MeshADT{
     vertices : ArrayList<Vertex>
 
     + double make2Decimal(double variable)
+    + boolean equals(Vertex vertex1, Vertex vertex2)
     + int contains(Vertex vertex)
     + int contains(Segment segment)
     + int contains(Polygon p)
@@ -61,7 +83,35 @@ abstract class MeshGen implements MeshADT{
     + void generateSegmentsColors()
     + void generatePolygonsWithColors()
     + void generateVerticesColors()
+    + void printSegments()
+    void printSeg(Polygon p)
     + {abstract} Mesh generateMesh()
+}
+
+class Relaxation extends IrregularGen{
+    iterations : int
+    + Relaxation(int iterations)
+    + Relaxation(int num, int iterations)
+    + Mesh getColors()
+    + Mesh generate()
+    + void generateMesh(List<Vertex> vertices)
+    + void reset()
+    + int removeVertices(Polygon p)
+    + void print()
+    + Mesh generateMesh()
+    void adjustV(ArrayList<Integer> v)
+    + void iteration()
+
+}
+class Main/Generator{
+    - {static} GRID : Option
+    - {static} IRREGULAR : Option
+    - {static} NUM_POLYGONS : Options
+    - {static} RELAXATION : Options
+    - {static} HELP : Options
+
+    - {static} void printHelp(Options options)
+    + {static} void main(String[] args)
 }
 
 }
@@ -70,6 +120,32 @@ abstract class MeshGen implements MeshADT{
 
 package visualizer{
 
+class GraphicRenderer{
+    - {static} THICKNESS = 3 : int
+    + void render(Mesh aMesh, Graphics2D canvas, String mode, String irregular)
+    - Color extractColor(List<Property> Properties)
+
+}
+
+class MeshDump{
+    + void dump(String fileName)
+    + void dump(Mesh aMesh)
+
+}
+
+class SVGCanvas{
+    + {static} Graphics2D build(int width, int height)
+    + {static} void write(Graphics2D g, String fileName)
+
+}
+
+class Main/Visualizer{
+    - {static} DEBUG : Option
+    - {static} IRREGULAR : Option
+
+    - {static} void printHelp(Options options)
+    + {static} void main(String[] args)
+}
 
 }
 

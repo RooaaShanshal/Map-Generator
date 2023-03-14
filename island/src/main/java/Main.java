@@ -3,6 +3,8 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.Construct;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Configuration;
+import ca.mcmaster.cas.se2aa4.a2.island.shape.Circle;
+import ca.mcmaster.cas.se2aa4.a2.island.shape.ShapeGen;
 
 public class Main {
 
@@ -10,9 +12,8 @@ public class Main {
         Configuration c = new Configuration(args);
         Structs.Mesh aMesh = new MeshFactory().read(c.input());
         Map map = new Map(aMesh);
+        ShapeGen s = new Circle(500, 500);
+        map = s.makeIsland(map);
         Structs.Mesh constructed = new Construct().process(map, aMesh);
-
-
-
     }
 }

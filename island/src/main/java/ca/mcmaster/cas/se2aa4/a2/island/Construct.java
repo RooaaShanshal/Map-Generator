@@ -8,18 +8,16 @@ public class Construct {
 
     public Structs.Mesh process(Map aMap, Structs.Mesh aMesh) {
         Structs.Mesh.Builder clone = Structs.Mesh.newBuilder();
-        Shapes shape = new Circle(500, 500);
         clone.addAllVertices(aMesh.getVerticesList()).addAllSegments(aMesh.getSegmentsList());
-        for(Structs.Polygon poly: aMesh.getPolygonsList()) {
+        for(int i = 0; i < aMesh.getPolygonsCount(); i++) {
+            Structs.Polygon poly = aMesh.getPolygons(i);
+            Tile t = aMap.tiles.get(i);
             Structs.Polygon.Builder pc = Structs.Polygon.newBuilder(poly);
-            Structs.Vertex centroid = aMesh.getVertices(pc.getCentroidIdx());
-            double x = centroid.getX();
-            double y = centroid.getY();
-            Structs.Property p = shape.makeIsland();
+            String color = new Color().extractColor(t);
+            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
             pc.addProperties(p);
             clone.addPolygons(pc);
         }
         return clone.build();
-        return aMesh;
     }
 }

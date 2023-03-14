@@ -12,7 +12,7 @@ public class Main {
         Map map = new Map(aMesh);
         Structs.Mesh constructed = new Construct().process(map, aMesh);
 
-        new MeshFactory().write(constructed, c.export(Configuration.FILENAME));
+        new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
 
     }
 }

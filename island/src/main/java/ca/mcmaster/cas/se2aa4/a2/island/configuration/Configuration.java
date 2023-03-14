@@ -7,7 +7,6 @@ import java.util.Map;
 
 public class Configuration {
 
-    public static final String FILENAME = "f";
     public static final String OUTPUT = "o";
     public static final String INPUT = "i";
 
@@ -36,9 +35,8 @@ public class Configuration {
 
     private Options options() {
         Options options = new Options();
-        options.addOption(new Option(INPUT, true, "Input file (SVG)"));
+        options.addOption(new Option(INPUT, true, "Input file (MESH)"));
         options.addOption(new Option(OUTPUT, true, "Output file (MESH)"));
-        options.addOption(new Option(FILENAME, true, "Output file name"));
         return options;
     }
 

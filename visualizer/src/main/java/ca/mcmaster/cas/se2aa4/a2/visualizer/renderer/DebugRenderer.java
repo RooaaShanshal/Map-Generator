@@ -1,12 +1,14 @@
 package ca.mcmaster.cas.se2aa4.a2.visualizer.renderer;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.visualizer.renderer.properties.ColorProperty;
 
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Line2D;
-import java.util.HashSet;
-import java.util.Set;
+import java.awt.geom.Path2D;
+import java.util.*;
+import java.util.List;
 
 public class DebugRenderer implements Renderer {
 
@@ -27,8 +29,36 @@ public class DebugRenderer implements Renderer {
         // Setting
         Stroke stroke = new BasicStroke(0.2f);
         canvas.setStroke(stroke);
+        drawPolygons(aMesh, canvas);
         drawNeighbourhood(aMesh, canvas); // Superimpose neigbourhood relation
         drawCentroids(aMesh, canvas); // Superimpose centroids
+    }
+
+    private void drawPolygons(Structs.Mesh aMesh, Graphics2D canvas) {
+        for(Structs.Polygon p: aMesh.getPolygonsList()){
+            drawAPolygon(p, aMesh, canvas);
+        }
+    }
+
+    private void drawAPolygon(Structs.Polygon p, Structs.Mesh aMesh, Graphics2D canvas) {
+        Hull hull = new Hull();
+        for(Integer segmentIdx: p.getSegmentIdxsList()) {
+            hull.add(aMesh.getSegments(segmentIdx), aMesh);
+        }
+        Path2D path = new Path2D.Float();
+        Iterator<Structs.Vertex> vertices = hull.iterator();
+        Structs.Vertex current = vertices.next();
+        path.moveTo(current.getX(), current.getY());
+        while (vertices.hasNext()) {
+            current = vertices.next();
+            path.lineTo(current.getX(), current.getY());
+        }
+        path.closePath();
+        canvas.draw(path);
+        Color old = canvas.getColor();
+        canvas.setColor(Color.white);
+        canvas.fill(path);
+        canvas.setColor(old);
     }
 
     private void drawCentroids(Structs.Mesh aMesh, Graphics2D canvas) {

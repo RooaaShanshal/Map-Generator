@@ -27,6 +27,7 @@ public class GraphicRenderer implements Renderer {
         for(Structs.Polygon p: aMesh.getPolygonsList()){
             drawAPolygon(p, aMesh, canvas);
         }
+        //yay
     }
 
     private void drawAPolygon(Structs.Polygon p, Mesh aMesh, Graphics2D canvas) {

@@ -1,5 +1,6 @@
 import ca.mcmaster.cas.se2aa4.a2.generator.adt.Mesh;
 import ca.mcmaster.cas.se2aa4.a2.generator.configuration.Configuration;
+import ca.mcmaster.cas.se2aa4.a2.generator.export.enricher.MvpEnricher;
 import ca.mcmaster.cas.se2aa4.a2.generator.export.enricher.RandomEnricher;
 import ca.mcmaster.cas.se2aa4.a2.generator.export.Exporter;
 import ca.mcmaster.cas.se2aa4.a2.generator.specification.Buildable;
@@ -8,6 +9,7 @@ import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 
 import java.io.IOException;
+import java.util.Random;
 
 public class Main {
 
@@ -16,7 +18,13 @@ public class Main {
         Buildable specification = SpecificationFactory.create(config);
         Mesh theMesh = specification.build();
         Structs.Mesh exported = new Exporter().run(theMesh);
-        exported = new RandomEnricher(theMesh).process(exported);
+
+        if(config.export().containsKey((Configuration.MVP))){
+            exported = new MvpEnricher(theMesh).process(exported);
+        }
+        if(config.export().containsKey(Configuration.DEMO)) {
+            exported = new RandomEnricher(0.2f).process(exported);
+        }
 
         new MeshFactory().write(exported, config.export(Configuration.FILENAME));
     }

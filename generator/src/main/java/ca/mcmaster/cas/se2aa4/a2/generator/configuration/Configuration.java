@@ -10,6 +10,8 @@ public class Configuration {
     public static final String WIDTH = "w";
     public static final String HEIGHT = "h";
     public static final String KIND = "k";
+
+    public static final String MVP = "mvp";
     public static final String NB_POLYGONS = "p";
     public static final String SIZE_SQUARES = "s";
     public static final String FILENAME = "o";
@@ -59,6 +61,7 @@ public class Configuration {
         options.addOption(new Option(FILENAME, true, "Output file name"));
         options.addOption(new Option(FILENAME, true, "Output file name"));
         options.addOption(new Option(KIND, true, "Kind: grid or irregular"));
+        options.addOption(new Option(MVP, false, "activate MVP mode"));
         // Regular mesh
         options.addOption(new Option(SIZE_SQUARES, true, "Size of squares (if grid mesh)"));
         // Irregular mesh

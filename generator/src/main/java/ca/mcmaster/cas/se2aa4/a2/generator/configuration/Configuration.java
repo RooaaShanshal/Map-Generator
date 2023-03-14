@@ -59,7 +59,6 @@ public class Configuration {
         options.addOption(new Option(WIDTH, true, "Width of the Mesh"));
         options.addOption(new Option(HEIGHT, true, "Heigth of the Mesh"));
         options.addOption(new Option(FILENAME, true, "Output file name"));
-        options.addOption(new Option(FILENAME, true, "Output file name"));
         options.addOption(new Option(KIND, true, "Kind: grid or irregular"));
         options.addOption(new Option(MVP, false, "activate MVP mode"));
         // Regular mesh

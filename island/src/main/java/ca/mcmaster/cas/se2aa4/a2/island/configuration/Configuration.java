@@ -2,7 +2,12 @@ package ca.mcmaster.cas.se2aa4.a2.island.configuration;
 
 import org.apache.commons.cli.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class Configuration {
+
+    public static final String FILENAME = "f";
     public static final String OUTPUT = "o";
     public static final String INPUT = "i";
 
@@ -33,6 +38,18 @@ public class Configuration {
         Options options = new Options();
         options.addOption(new Option(INPUT, true, "Input file (SVG)"));
         options.addOption(new Option(OUTPUT, true, "Output file (MESH)"));
+        options.addOption(new Option(FILENAME, true, "Output file name"));
         return options;
+    }
+
+    public Map<String, String> export() {
+        Map<String, String> result = new HashMap<>();
+        for(Option o: cli.getOptions()){
+            result.put(o.getOpt(), o.getValue(""));
+        }
+        return result;
+    }
+    public String export(String key) {
+        return cli.getOptionValue(key);
     }
 }

@@ -13,7 +13,6 @@ public class SpecificationFactory {
     static {
         bindings.put("grid", GridSpecification.class);
         bindings.put("irregular", IrregularSpecification.class);
-        bindings.put("mvp", IrregularSpecification.class);
     }
 
     public static Buildable create(Configuration configuration) {

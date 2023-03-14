@@ -1,5 +1,7 @@
 package ca.mcmaster.cas.se2aa4.a2.generator.adt;
 
+import ca.mcmaster.cas.se2aa4.a2.generator.shapes.Circle;
+
 import java.util.*;
 import java.util.Objects;
 
@@ -8,6 +10,11 @@ public class Polygon implements Cropable<Polygon>, Iterable<Vertex> {
 
     private final Set<Polygon> neighbors;
 
+    private float centroid_x = 0;
+
+    private float centroid_y = 0;
+
+    private String colorCode;
     public Polygon() {
         this(new ArrayList<>());
     }
@@ -43,9 +50,19 @@ public class Polygon implements Cropable<Polygon>, Iterable<Vertex> {
             xs += v.x();
             ys += v.y();
         }
+        this.centroid_x = xs;
+        this.centroid_y = ys;
         return new Vertex(xs/this.hull.size(), ys/this.hull.size());
     }
 
+    public String setColor() {
+        Circle shape = new Circle();
+        String color = shape.makeIsland(centroid_x,centroid_y);
+        this.colorCode = color;
+        return (color);
+    }
+
+    public String getColorCode() {return this.colorCode;}
     public List<PairOfVertex> hull() {
         List<PairOfVertex> result = new ArrayList<>();
         Iterator<Vertex> it = this.hull.iterator();
@@ -80,6 +97,6 @@ public class Polygon implements Cropable<Polygon>, Iterable<Vertex> {
 
     @Override
     public String toString() {
-        return "Polygon(" +centroid()+ "," + hull + ", "+ this.neighbors.size() +")";
+        return "Polygon(" +centroid()+ "," + hull + ", " + this.neighbors.size() + ")";
     }
 }

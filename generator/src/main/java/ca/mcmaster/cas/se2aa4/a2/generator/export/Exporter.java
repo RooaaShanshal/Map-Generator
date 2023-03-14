@@ -21,6 +21,7 @@ public class Exporter {
                                   Map<PairOfVertex, Integer> segments, Map<Vertex, Integer> vertices) {
         Map<Polygon, Integer> polygons = buildPolygonRegistry(mesh);
         for(Polygon p: mesh) {
+            //String color = p.getColorCode();
             int centroidIdx = vertices.get(p.centroid());
             List<Integer> segmentIdxs = new ArrayList<>();
             for(PairOfVertex pov: p.hull()) {
@@ -30,10 +31,12 @@ public class Exporter {
             for(Polygon n: p.neighbours()){
                 neigbhoursIdx.add(polygons.get(n));
             }
+            //Structs.Property color_p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
             Structs.Polygon exported = Structs.Polygon.newBuilder()
                     .setCentroidIdx(centroidIdx)
                     .addAllSegmentIdxs(segmentIdxs)
                     .addAllNeighborIdxs(neigbhoursIdx).build();
+            //Structs.Polygon colored_exported = Structs.Polygon.newBuilder(exported).addProperties(color_p).build();
             result.addPolygons(exported);
         }
     }

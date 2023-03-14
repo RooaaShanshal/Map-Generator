@@ -2,6 +2,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.map;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Tile {
@@ -15,11 +16,13 @@ public class Tile {
 
     public void setNeighbors(Structs.Mesh m, Structs.Polygon p){
         List<Integer> indexNeighbors = p.getNeighborIdxsList();
+        List<Tile> newList = new ArrayList<>();
         for(Integer i : indexNeighbors){
             Structs.Polygon p1 = m.getPolygons(i);
             Tile t = new Tile(m, p1);
-            neighbors.add(t);
+            newList.add(t);
         }
+        this.neighbors = newList;
     }
 
     public Structs.Vertex getCentroid(){

@@ -9,16 +9,18 @@ public class Map {
     public HashMap<Integer, Tile> tiles;
 
     public Map(Structs.Mesh m){
+        HashMap<Integer, Tile> newMap = new HashMap<>();
         for(int i = 0; i < m.getPolygonsCount(); i++){
             Tile tile = new Tile(m, m.getPolygons(i));
-            tiles.put(i, tile);
+            newMap.put(i, tile);
         }
-        for(int i = 0; i < tiles.size(); i++){
-            Tile t = tiles.get(i);
+        for(int i = 0; i < newMap.size(); i++){
+            Tile t = newMap.get(i);
             Structs.Polygon p = m.getPolygons(i);
             t.setNeighbors(m, p);
-            tiles.put(i, t);
+            newMap.put(i, t);
         }
+        this.tiles = newMap;
     }
 
 }

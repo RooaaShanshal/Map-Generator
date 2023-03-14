@@ -18,7 +18,7 @@ public class GraphicRenderer implements Renderer {
     private static final int THICKNESS = 3;
     public void render(Mesh aMesh, Graphics2D canvas) {
         canvas.setColor(Color.BLACK);
-        Stroke stroke = new BasicStroke(0.2f);
+        Stroke stroke = new BasicStroke(1.5f);
         canvas.setStroke(stroke);
         drawPolygons(aMesh,canvas);
     }
@@ -27,6 +27,7 @@ public class GraphicRenderer implements Renderer {
         for(Structs.Polygon p: aMesh.getPolygonsList()){
             drawAPolygon(p, aMesh, canvas);
         }
+        //yay
     }
 
     private void drawAPolygon(Structs.Polygon p, Mesh aMesh, Graphics2D canvas) {

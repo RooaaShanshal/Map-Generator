@@ -18,6 +18,14 @@ public class Mesh implements Iterable<Polygon> {
         this.polygons = new HashSet<>();
     }
 
+    public int getWidth(){
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
     public void register(Polygon p) {
         this.polygons.add(p.crop(width, height));
     }

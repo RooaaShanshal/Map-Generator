@@ -15,5 +15,8 @@ public class Main {
         ShapeGen s = new Circle(500, 500);
         map = s.makeIsland(map);
         Structs.Mesh constructed = new Construct().process(map, aMesh);
+
+        new MeshFactory().write(constructed, c.export(Configuration.FILENAME));
+
     }
 }

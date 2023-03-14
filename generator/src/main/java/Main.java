@@ -17,7 +17,6 @@ public class Main {
         Mesh theMesh = specification.build();
         Structs.Mesh exported = new Exporter().run(theMesh);
         exported = new RandomEnricher(theMesh).process(exported);
-
         new MeshFactory().write(exported, config.export(Configuration.FILENAME));
     }
 }

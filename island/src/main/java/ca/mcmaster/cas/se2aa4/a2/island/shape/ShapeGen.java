@@ -1,9 +1,8 @@
 package ca.mcmaster.cas.se2aa4.a2.island.shape;
 
-import ca.mcmaster.cas.se2aa4.a2.island.Map;
-import ca.mcmaster.cas.se2aa4.a2.island.Tile;
-import ca.mcmaster.cas.se2aa4.a2.island.Type;
-import ca.mcmaster.cas.se2aa4.a2.island.shape.Shapes;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 
 abstract public class ShapeGen implements Shapes {
     public Map makeIsland(Map map){

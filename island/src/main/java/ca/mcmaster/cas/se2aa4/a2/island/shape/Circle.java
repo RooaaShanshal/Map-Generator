@@ -1,7 +1,6 @@
 package ca.mcmaster.cas.se2aa4.a2.island.shape;
 
-import ca.mcmaster.cas.se2aa4.a2.island.Type;
-import ca.mcmaster.cas.se2aa4.a2.island.shape.ShapeGen;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 
 public class Circle extends ShapeGen {
     int land_radius_x;

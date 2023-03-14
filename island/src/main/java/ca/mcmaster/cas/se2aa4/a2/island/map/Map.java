@@ -1,10 +1,9 @@
-package ca.mcmaster.cas.se2aa4.a2.island;
+package ca.mcmaster.cas.se2aa4.a2.island.map;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
 
 public class Map {
     public HashMap<Integer, Tile> tiles;

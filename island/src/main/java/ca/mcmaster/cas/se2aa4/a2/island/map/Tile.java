@@ -1,4 +1,4 @@
-package ca.mcmaster.cas.se2aa4.a2.island;
+package ca.mcmaster.cas.se2aa4.a2.island.map;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 

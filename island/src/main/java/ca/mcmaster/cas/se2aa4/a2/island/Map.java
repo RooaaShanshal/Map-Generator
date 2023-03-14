@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 
 public class Map {
-    HashMap<Integer, Tile> tiles;
+    public HashMap<Integer, Tile> tiles;
 
     public Map(Structs.Mesh m){
         for(int i = 0; i < m.getPolygonsCount(); i++){

@@ -6,6 +6,7 @@ public class Configuration {
     public static final String OUTPUT = "o";
     public static final String INPUT = "i";
 
+
     private CommandLine cli;
     public Configuration(String[] args) {
         try {

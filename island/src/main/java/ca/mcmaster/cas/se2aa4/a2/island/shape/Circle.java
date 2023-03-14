@@ -1,8 +1,9 @@
-package ca.mcmaster.cas.se2aa4.a2.island;
+package ca.mcmaster.cas.se2aa4.a2.island.shape;
 
-import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.island.Type;
+import ca.mcmaster.cas.se2aa4.a2.island.shape.ShapeGen;
 
-public class Circle implements Shapes{
+public class Circle extends ShapeGen {
     int land_radius_x;
     int land_radius_y;
     int lake_radius_x;
@@ -23,17 +24,14 @@ public class Circle implements Shapes{
         center_y = height/2;
     }
 
-    public Structs.Property makeIsland(double x, double y) {
+    public Type makeTypes(double x, double y) {
         String color;
         if ((Math.pow(x-center_x,2)/Math.pow(lake_radius_x,2)+Math.pow(y-center_y,2)/Math.pow(lake_radius_y,2))<=1) {
-            color = 0 + "," + 0 + "," + 255 + "," + 255;
+            return Type.LAKE;
         }
         else if ((Math.pow(x-center_x,2)/Math.pow(land_radius_x,2)+Math.pow(y-center_y,2)/Math.pow(land_radius_y,2))<=1) {
-            color = 0 + "," + 200 + "," + 0 + "," + 255;
+            return Type.LAND;
         }
-        else {
-            color = 0 + "," + 0 + "," + 100 + "," + 255;
-        }
-        return Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
+        return Type.OCEAN;
     }
 }

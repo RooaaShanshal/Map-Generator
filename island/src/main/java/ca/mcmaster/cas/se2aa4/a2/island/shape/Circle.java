@@ -24,7 +24,6 @@ public class Circle extends ShapeGen {
     }
 
     public Type makeTypes(double x, double y) {
-        String color;
         if ((Math.pow(x-center_x,2)/Math.pow(lake_radius_x,2)+Math.pow(y-center_y,2)/Math.pow(lake_radius_y,2))<=1) {
             return Type.LAKE;
         }

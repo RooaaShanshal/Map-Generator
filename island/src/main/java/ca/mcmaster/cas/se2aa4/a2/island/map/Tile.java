@@ -6,23 +6,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Tile {
-    private Structs.Vertex centroid;
-    List<Tile> neighbors;
+    private final Structs.Vertex centroid;
+     List<Tile> neighbors = new ArrayList<>();
     Type type;
 
     public Tile(Structs.Mesh m, Structs.Polygon p){
         centroid = m.getVertices(p.getCentroidIdx());
+
     }
 
-    public void setNeighbors(Structs.Mesh m, Structs.Polygon p){
-        List<Integer> indexNeighbors = p.getNeighborIdxsList();
-        List<Tile> newList = new ArrayList<>();
-        for(Integer i : indexNeighbors){
-            Structs.Polygon p1 = m.getPolygons(i);
-            Tile t = new Tile(m, p1);
-            newList.add(t);
-        }
-        this.neighbors = newList;
+    public void setNeighbor(Tile t){
+        neighbors.add(t);
     }
 
     public Structs.Vertex getCentroid(){
@@ -37,5 +31,9 @@ public class Tile {
     }
     public void setType(Type t){
         type = t;
+    }
+
+    public Type getType(){
+        return type;
     }
 }

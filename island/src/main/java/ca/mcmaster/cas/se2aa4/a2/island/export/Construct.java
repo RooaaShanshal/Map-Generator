@@ -1,7 +1,7 @@
-package ca.mcmaster.cas.se2aa4.a2.island;
+package ca.mcmaster.cas.se2aa4.a2.island.export;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
-import ca.mcmaster.cas.se2aa4.a2.island.shape.*;
+import ca.mcmaster.cas.se2aa4.a2.island.color.Color;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 
 public class Construct {
@@ -13,7 +13,7 @@ public class Construct {
             Structs.Polygon poly = aMesh.getPolygons(i);
             Tile t = aMap.tiles.get(i);
             Structs.Polygon.Builder pc = Structs.Polygon.newBuilder(poly);
-            String color = new Color().extractColor(t);
+            String color = new Color().extractColor(t.getType());
             Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
             pc.addProperties(p);
             clone.addPolygons(pc);

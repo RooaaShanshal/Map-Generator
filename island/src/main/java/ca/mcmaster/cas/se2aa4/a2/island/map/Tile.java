@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Tile {
     private final Structs.Vertex centroid;
-     List<Tile> neighbors = new ArrayList<>();
+    List<Tile> neighbors = new ArrayList<>();
     Type type;
     Structs.Polygon polygon;
     double x, y;
@@ -19,6 +19,10 @@ public class Tile {
         y = centroid.getY();
         elevation = 0;
         polygon = p;
+    }
+
+    public List<Tile> getNeighbors(){
+        return neighbors;
     }
 
     public double getElevation(){

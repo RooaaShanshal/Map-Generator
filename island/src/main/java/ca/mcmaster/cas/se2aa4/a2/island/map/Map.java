@@ -1,24 +1,35 @@
 package ca.mcmaster.cas.se2aa4.a2.island.map;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
-import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class Map {
     public HashMap<Integer, Tile> tiles = new HashMap<>();
     Structs.Mesh m;
     ArrayList<Tile> oceans = new ArrayList<>();
+    ArrayList<Tile> lands = new ArrayList<>();
 
     public Map(Structs.Mesh m){
         this.m = m;
         makeTiles();
     }
 
+    public ArrayList<Tile> getLands(){
+        return lands;
+    }
+
+    public ArrayList<Tile> getOceans(){
+        return oceans;
+    }
+
     public void addToOceans(Tile t){
         oceans.add(t);
+    }
+
+    public void addToLands(Tile t){
+        lands.add(t);
     }
 
     public void makeTiles(){

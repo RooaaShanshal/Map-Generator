@@ -1,6 +1,8 @@
 package ca.mcmaster.cas.se2aa4.a2.island.shape;
 
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+
 
 public class Circle extends ShapeGen {
     int land_radius_x;
@@ -12,7 +14,8 @@ public class Circle extends ShapeGen {
     int center_x;
     int center_y;
 
-    public Circle(int w, int h){
+    public Circle(int w, int h, Map m){
+        super(m);
         this.width = w;
         this.height = h;
         land_radius_x = width/3;

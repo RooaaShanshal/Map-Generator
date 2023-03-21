@@ -10,27 +10,33 @@ public class Tile {
      List<Tile> neighbors = new ArrayList<>();
     Type type;
     Structs.Polygon polygon;
+    double x, y;
     float elevation;
 
     public Tile(Structs.Mesh m, Structs.Polygon p){
         centroid = m.getVertices(p.getCentroidIdx());
+        x = centroid.getX();
+        y = centroid.getY();
         polygon = p;
     }
 
     public void setElevation(float e){
         elevation = e;
     }
-
     public Structs.Polygon getPolygon(){
         return polygon;
     }
-
     public void setNeighbor(Tile t){
         neighbors.add(t);
     }
-
     public Structs.Vertex getCentroid(){
         return centroid;
+    }
+    public double getX(){
+        return x;
+    }
+    public double getY(){
+        return y;
     }
 
     public void setType(Type t){

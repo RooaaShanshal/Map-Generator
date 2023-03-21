@@ -5,6 +5,6 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 
 public interface Shapes {
 
-    Map makeIsland(Map map);
+    Map makeIsland();
     Type makeTypes(double x, double y);
 }

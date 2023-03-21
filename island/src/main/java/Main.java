@@ -12,9 +12,8 @@ public class Main {
         Configuration c = new Configuration(args);
         Structs.Mesh aMesh = new MeshFactory().read(c.input());
         Map map = new Map(aMesh);
-        ShapeGen s = new Circle(500, 500, map);
+        ShapeGen s = new Circle(map.getMax_x(), map.getMax_y(), map);
         map = s.makeIsland();
-        s = new Circle(500, 500, map);
         s.makeElevationV();
         Structs.Mesh constructed = new Construct().process(map, aMesh);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));

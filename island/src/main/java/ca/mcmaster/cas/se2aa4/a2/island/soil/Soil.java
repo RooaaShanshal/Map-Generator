@@ -19,12 +19,16 @@ public class Soil {
 
     public double calcCoefficient() {
         if (Objects.equals(profile, "dry")) {
-            return 0.5;
+            return 0.75;
         } else if (Objects.equals(profile, "wet")) {
-            return 1.0;
+            return 0.25;
         } else if (Objects.equals(profile, "mild")) {
-            return 1.5;
+            return 0.5;
         }
-        return 1.0;
+        return 0.5;
+    }
+
+    public double calcSoilAbsorption(int distance) {
+        return distance*coefficient;
     }
 }

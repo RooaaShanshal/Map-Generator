@@ -17,7 +17,7 @@ public class BiomeGen implements Biomes {
     public double calcTemperature(double elevation, double tempSeaLevel){
         return tempSeaLevel - (3*(elevation/50));
     }
-    public void generate() {
-
+    public int generate() {
+        return 1;
     }
 }

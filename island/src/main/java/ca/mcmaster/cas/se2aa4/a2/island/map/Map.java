@@ -54,19 +54,15 @@ public class Map {
     public void waterNeighbour(Tile tile){
         Type type = tile.getType();
         if(!type.equals(Type.LAND)){
-            System.out.println("gets in the system");
             return;
         }
         for(Tile t : tile.neighbors){
             Type type1 = t.getType();
-            System.out.print(type1 + " ");
             if(type1.equals(Type.OCEAN) || type1.equals(Type.LAKE)){
-                System.out.println("true");
                 tile.setType(Type.SAND);
                 return;
             }
         }
-        System.out.println();
     }
 
     public void finish(){

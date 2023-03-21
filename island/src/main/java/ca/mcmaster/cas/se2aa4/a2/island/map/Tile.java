@@ -11,16 +11,21 @@ public class Tile {
     Type type;
     Structs.Polygon polygon;
     double x, y;
-    float elevation;
+    double elevation;
 
     public Tile(Structs.Mesh m, Structs.Polygon p){
         centroid = m.getVertices(p.getCentroidIdx());
         x = centroid.getX();
         y = centroid.getY();
+        elevation = 0;
         polygon = p;
     }
 
-    public void setElevation(float e){
+    public double getElevation(){
+        return elevation;
+    }
+
+    public void setElevation(double e){
         elevation = e;
     }
     public Structs.Polygon getPolygon(){
@@ -41,9 +46,6 @@ public class Tile {
 
     public void setType(Type t){
         type = t;
-        if(t.equals(Type.OCEAN)){
-            elevation = 0;
-        }
     }
 
     public Type getType(){

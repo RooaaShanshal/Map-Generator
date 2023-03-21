@@ -7,28 +7,47 @@ import java.util.List;
 
 public class Tile {
     private final Structs.Vertex centroid;
-     List<Tile> neighbors = new ArrayList<>();
+    List<Tile> neighbors = new ArrayList<>();
     Type type;
+    Structs.Polygon polygon;
+    double x, y;
+    double elevation;
 
     public Tile(Structs.Mesh m, Structs.Polygon p){
         centroid = m.getVertices(p.getCentroidIdx());
-
+        x = centroid.getX();
+        y = centroid.getY();
+        elevation = 0;
+        polygon = p;
     }
 
+    public List<Tile> getNeighbors(){
+        return neighbors;
+    }
+
+    public double getElevation(){
+        return elevation;
+    }
+
+    public void setElevation(double e){
+        elevation = e;
+    }
+    public Structs.Polygon getPolygon(){
+        return polygon;
+    }
     public void setNeighbor(Tile t){
         neighbors.add(t);
     }
-
     public Structs.Vertex getCentroid(){
         return centroid;
     }
-
-    public boolean equals(Object o){
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Tile tile = (Tile) o;
-        return centroid.equals(tile.getCentroid());
+    public double getX(){
+        return x;
     }
+    public double getY(){
+        return y;
+    }
+
     public void setType(Type t){
         type = t;
     }
@@ -36,4 +55,11 @@ public class Tile {
     public Type getType(){
         return type;
     }
+    public boolean equals(Object o){
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Tile tile = (Tile) o;
+        return centroid.equals(tile.getCentroid());
+    }
+
 }

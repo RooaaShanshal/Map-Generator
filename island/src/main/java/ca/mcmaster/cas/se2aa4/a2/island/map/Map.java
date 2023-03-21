@@ -1,20 +1,49 @@
 package ca.mcmaster.cas.se2aa4.a2.island.map;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
-import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class Map {
     public HashMap<Integer, Tile> tiles = new HashMap<>();
     Structs.Mesh m;
+    ArrayList<Tile> oceans;
+    ArrayList<Tile> lands;
+    ArrayList<Tile> sandsO;
+    ArrayList<Tile> sandsL;
+    ArrayList<Tile> lakes;
 
     public Map(Structs.Mesh m){
         this.m = m;
+        oceans = new ArrayList<>();
+        lands = new ArrayList<>();
+        sandsO = new ArrayList<>();
+        sandsL = new ArrayList<>();
+        lakes = new ArrayList<>();
         makeTiles();
     }
 
+    public ArrayList<Tile> getLands(){
+        return lands;
+    }
+    public ArrayList<Tile> getSandsO(){
+        return sandsO;
+    }
+    public ArrayList<Tile> getSandsL(){
+        return sandsL;
+    }
+    public ArrayList<Tile> getOceans(){
+        return oceans;
+    }
+    public ArrayList<Tile> getLakes() { return lakes; }
+    public void addToOceans(Tile t){
+        oceans.add(t);
+    }
+    public void addToLands(Tile t){
+        lands.add(t);
+    }
+    public void addToLakes(Tile t) {lakes.add(t); }
     public void makeTiles(){
         for(int i = 0; i < m.getPolygonsCount(); i++){
             Tile tile = new Tile(m, m.getPolygons(i));
@@ -34,28 +63,4 @@ public class Map {
         }
     }
 
-    public void waterNeighbour(Tile tile){
-        Type type = tile.getType();
-        if(!type.equals(Type.LAND)){
-            System.out.println("gets in the system");
-            return;
-        }
-        for(Tile t : tile.neighbors){
-            Type type1 = t.getType();
-            System.out.print(type1 + " ");
-            if(type1.equals(Type.OCEAN) || type1.equals(Type.LAKE)){
-                System.out.println("true");
-                tile.setType(Type.SAND);
-                return;
-            }
-        }
-        System.out.println();
-    }
-
-
-    public void finish(){
-        for(Tile t : tiles.values()){
-            waterNeighbour(t);
-        }
-    }
 }

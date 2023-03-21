@@ -5,9 +5,9 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 
 import java.util.List;
 
-public class River {
+import static ca.mcmaster.cas.se2aa4.a2.island.map.Type.*;
 
-    double humidity;
+public class River {
 
     Tile spring;
     Structs.Mesh aMesh;
@@ -17,17 +17,12 @@ public class River {
     int SpringVertexIndex;
     int Flow;
 
-    List<Structs.Segment> segments = aMesh.getSegmentsList();
     List<Structs.Polygon> polygons = aMesh.getPolygonsList();
-    List<Structs.Vertex> vertices = aMesh.getVerticesList();
 
     public River(int SpringVertexIndex, int thickness){
         this.SpringVertexIndex = SpringVertexIndex;
         this.Flow = thickness;
     }
-
-    public double getHumidity(){return humidity;}
-    public void setHumidity(double h){ humidity = h;}
 
     public int getSpringVertex(){return SpringVertexIndex;}
     public void setSpringVertexIndex(int SVI){this.SpringVertexIndex = SVI;}
@@ -85,6 +80,25 @@ public class River {
             }
         }
         return null;  // i.e. no tile is lower than origin tile
+    }
+
+    public int checkType(Tile t){
+        List<Tile> neighbours = t.getNeighbors();
+        for(Tile tile : neighbours){
+            if(tile.getType() == LAKE ||tile.getType() == OCEAN){
+                return -1;
+            }
+        }
+        return 0;
+    }
+
+    public void riverPath(){
+        setSpringPoly();
+        getOriginTile(springPoly);
+        Tile next = checkNeighbours(spring);
+        while(next != null && checkType(next) != -1){
+            next = checkNeighbours(next);
+        }
     }
 
 

@@ -1,0 +1,56 @@
+package ca.mcmaster.cas.se2aa4.a2.island.types;
+
+import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
+
+public class Volcano implements Type{
+    Map map;
+    Tile t1;
+    double elevation = 150;
+
+    public Volcano(Map m){
+        map = m;
+        t1 = makeVolcano();
+    }
+
+    public Map makeElevation(){
+        double min = getRadius();
+        double d;
+        for(int i = 0; i < map.tiles.size(); i++){
+            Tile t = map.tiles.get(i);
+            d = getDistance(t1, t);
+            if(d < min){
+                double e = elevation - elevation* d/min;
+                t.setElevation(e);
+            }
+        }
+        return map;
+    }
+
+    public double getRadius(){
+        double d;
+        double min = 0;
+        for(Tile ocean : map.getOceans()) {
+            d = getDistance(t1, ocean);
+            if(min == 0 || d<min){
+                min = d;
+            }
+        }
+        return min;
+    }
+
+    public double getDistance(Tile t1, Tile t2){
+        double x = t1.getX();
+        double y = t1.getY();
+        double x1 = t2.getX();
+        double y1 = t2.getY();
+        return Math.sqrt(Math.pow((y1 - y), 2) + Math.pow((x1 - x), 2));
+    }
+
+    public Tile makeVolcano(){
+        int i = (int)(Math.random() * map.getLands().size());
+        Tile t = map.getLands().get(i);
+        t.setElevation(elevation);
+        return t;
+    }
+}

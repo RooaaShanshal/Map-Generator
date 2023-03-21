@@ -3,16 +3,22 @@ package ca.mcmaster.cas.se2aa4.a2.island.map;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 public class Map {
     public HashMap<Integer, Tile> tiles = new HashMap<>();
     Structs.Mesh m;
+    ArrayList<Tile> oceans = new ArrayList<>();
 
     public Map(Structs.Mesh m){
         this.m = m;
         makeTiles();
+    }
+
+    public void addToOceans(Tile t){
+        oceans.add(t);
     }
 
     public void makeTiles(){
@@ -51,7 +57,6 @@ public class Map {
         }
         System.out.println();
     }
-
 
     public void finish(){
         for(Tile t : tiles.values()){

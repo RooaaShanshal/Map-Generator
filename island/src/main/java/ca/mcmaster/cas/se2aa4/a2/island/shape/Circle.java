@@ -5,16 +5,9 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 
 
 public class Circle extends ShapeGen {
-    int land_radius_x;
-    int land_radius_y;
-    int lake_radius_x;
-    int lake_radius_y;
-    int height;
-    int width;
-    int center_x;
-    int center_y;
+    double land_radius_x, land_radius_y, lake_radius_x, lake_radius_y, height, width, center_x, center_y;
 
-    public Circle(int w, int h, Map m){
+    public Circle(double w, double h, Map m){
         super(m);
         this.width = w;
         this.height = h;

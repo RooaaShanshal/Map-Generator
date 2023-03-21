@@ -8,6 +8,8 @@ import java.util.HashMap;
 public class Map {
     public HashMap<Integer, Tile> tiles = new HashMap<>();
     Structs.Mesh m;
+    double max_x;
+    double max_y;
     ArrayList<Tile> oceans;
     ArrayList<Tile> lands;
     ArrayList<Tile> sandsO;
@@ -16,12 +18,22 @@ public class Map {
 
     public Map(Structs.Mesh m){
         this.m = m;
+        max_x = 0;
+        max_y = 0;
         oceans = new ArrayList<>();
         lands = new ArrayList<>();
         sandsO = new ArrayList<>();
         sandsL = new ArrayList<>();
         lakes = new ArrayList<>();
         makeTiles();
+        getMax();
+    }
+
+    public double getMax_x(){
+        return max_x;
+    }
+    public double getMax_y(){
+        return max_y;
     }
 
     public ArrayList<Tile> getLands(){
@@ -50,6 +62,20 @@ public class Map {
             tiles.put(i, tile);
         }
         makeNeighbours();
+    }
+
+    public void getMax(){
+        for(int i = 0; i < m.getVerticesCount(); i++){
+            Structs.Vertex v = m.getVertices(i);
+            double x = v.getX();
+            double y = v.getY();
+            if(x > max_x){
+                max_x = x;
+            }
+            if(y > max_y){
+                max_y = y;
+            }
+        }
     }
 
     public void makeNeighbours(){

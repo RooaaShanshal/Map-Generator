@@ -1,7 +1,12 @@
 package ca.mcmaster.cas.se2aa4.a2.island.biome;
 
-abstract public class BiomeGen implements Biomes {
-    public BiomeGen(){}
+import ca.mcmaster.cas.se2aa4.a2.island.configuration.Configuration;
 
-    public void calcTemperature(){}
+import java.util.HashMap;
+import java.util.Map;
+
+public class BiomeGen {
+    public void calcTemperature(){
+
+    }
 }

@@ -11,7 +11,7 @@ public class Configuration {
     public static final String INPUT = "i";
     public static final String HELP = "help";
     public static final String SHAPE = "s";
-
+    public static final String BIOMES = "b";
 
     private CommandLine cli;
     public Configuration(String[] args) {
@@ -48,7 +48,8 @@ public class Configuration {
         Options options = new Options();
         options.addOption(new Option(INPUT, true, "Input file (MESH)"));
         options.addOption(new Option(OUTPUT, true, "Output file (MESH)"));
-        options.addOption(new Option(SHAPE, false, "Island shape"));
+        options.addOption(new Option(SHAPE, true, "Island shape"));
+        options.addOption(new Option(BIOMES, true,"Whittaker diagram"));
         options.addOption(new Option(HELP, false, "print help message"));
         return options;
     }

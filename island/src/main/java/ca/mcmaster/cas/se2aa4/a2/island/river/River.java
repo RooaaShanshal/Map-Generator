@@ -6,11 +6,10 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 import java.util.List;
 
 public class River {
-    Map aMap;
-
-    Type type;
 
     double humidity;
+
+    Tile spring;
     Structs.Mesh aMesh;
 
     Structs.Polygon springPoly;
@@ -33,8 +32,7 @@ public class River {
     public int getSpringVertex(){return SpringVertexIndex;}
     public void setSpringVertexIndex(int SVI){this.SpringVertexIndex = SVI;}
 
-    public Type getType(){ return type;}
-    public void setType(Type t){ type = t;}
+
 
     public int getRandomNumber(int min, int max) {
         return (int) ((Math.random() * (max - min)) + min);
@@ -74,6 +72,24 @@ public class River {
         }
 
     }
+
+    public void getOriginTile(Structs.Polygon p){
+        spring = new Tile(aMesh, springPoly);
+    }
+
+    public Tile checkNeighbours(Tile t){
+        List<Tile> neighbours = t.getNeighbors();
+        for(Tile tile : neighbours){
+            if(tile.getElevation()<= spring.getElevation()){
+                return tile;
+            }
+        }
+        return null;  // i.e. no tile is lower than origin tile
+    }
+
+
+
+
 
 
 

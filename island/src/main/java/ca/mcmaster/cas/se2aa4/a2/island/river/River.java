@@ -4,18 +4,34 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 
 import java.util.List;
-import java.util.Random;
-import java.util.RandomAccess;
 
 public class River {
     Map aMap;
+
+    Type type;
+
+    double humidity;
     Structs.Mesh aMesh;
+
+    int SpringVertexIndex;
+    int Flow;
 
     List<Structs.Segment> segments = aMesh.getSegmentsList();
     List<Structs.Vertex> vertices = aMesh.getVerticesList();
 
-    Structs.Property notBeach;
-    Structs.Property Elevation;
+    public River(int SpringVertexIndex, int thickness){
+        this.SpringVertexIndex = SpringVertexIndex;
+        this.Flow = thickness;
+    }
+
+    public double getHumidity(){return humidity;}
+    public void setHumidity(double h){ humidity = h;}
+
+    public int getSpringVertex(){return SpringVertexIndex;}
+    public void setSpringVertexIndex(int SVI){this.SpringVertexIndex = SVI;}
+
+    public Type getType(){ return type;}
+    public void setType(Type t){ type = t;}
 
     public int getRandomNumber(int min, int max) {
         return (int) ((Math.random() * (max - min)) + min);
@@ -37,7 +53,7 @@ public class River {
     public void riverSpring(){
         List<Structs.Vertex> polyVert = returnVertices();
         int i = getRandomNumber(0, polyVert.size()-1);
-
+        setSpringVertexIndex(i);
     }
 
 }

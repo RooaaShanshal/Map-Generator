@@ -61,61 +61,6 @@ abstract public class ShapeGen implements Shapes {
         }
     }
 
-    public void makeElevationA(){
-        for(int i = 0; i < map.getLands().size(); i++){
-            Tile t = map.getLands().get(i);
-            t.setElevation(100);
-        }
-        for(int i = 0; i < map.getSandsL().size(); i++){
-            Tile t = map.getSandsL().get(i);
-            t.setElevation(100);
-        }
-        for(int i = 0; i < map.getSandsO().size(); i++){
-            Tile t = map.getSandsO().get(i);
-            t.setElevation(50);
-        }
-        for(int i = 0; i < map.getLakes().size(); i++){
-            Tile t = map.getLakes().get(i);
-            t.setElevation(100);
-        }
-    }
-
-    public void makeElevationV(){
-        double d, height;
-        Tile t1 = makeVolcano();
-        height = t1.getElevation();
-        double min = 0;
-        for(Tile ocean : map.getOceans()) {
-            d = getDistance(t1, ocean);
-            if(min == 0 || d<min){
-                min = d;
-            }
-        }
-        for(int i = 0; i < map.tiles.size(); i++){
-            Tile t = map.tiles.get(i);
-            d = getDistance(t1, t);
-            if(d < min){
-                double e = height - height*d/min;
-                t.setElevation(e);
-            }
-        }
-    }
-
-    public double getDistance(Tile t1, Tile t2){
-        double x = t1.getX();
-        double y = t1.getY();
-        double x1 = t2.getX();
-        double y1 = t2.getY();
-        return Math.sqrt(Math.pow((y1 - y), 2) + Math.pow((x1 - x), 2));
-    }
-
-    public Tile makeVolcano(){
-        int i = (int)(Math.random() * map.getLands().size());
-        Tile t = map.getLands().get(i);
-        t.setElevation(150);
-        return t;
-    }
-
     abstract public Type makeTypes(double x, double y);
 
 }

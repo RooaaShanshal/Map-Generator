@@ -13,10 +13,13 @@ public class River {
     double humidity;
     Structs.Mesh aMesh;
 
+    Structs.Polygon springPoly;
+
     int SpringVertexIndex;
     int Flow;
 
     List<Structs.Segment> segments = aMesh.getSegmentsList();
+    List<Structs.Polygon> polygons = aMesh.getPolygonsList();
     List<Structs.Vertex> vertices = aMesh.getVerticesList();
 
     public River(int SpringVertexIndex, int thickness){
@@ -37,23 +40,41 @@ public class River {
         return (int) ((Math.random() * (max - min)) + min);
     }
 
-    public List<Structs.Vertex> returnVertices(){
-        int i = getRandomNumber(0, aMesh.getPolygonsCount());
-        Structs.Polygon poly = aMesh.getPolygons(i);
+    public List<Structs.Vertex> returnVertices(Structs.Polygon poly){
         List<Integer> polySegsIdx = poly.getSegmentIdxsList();
         List<Structs.Vertex> polyVertices = null;
-        for(int j = polySegsIdx.get(0); i<polySegsIdx.size(); i++){
-            polyVertices.add(aMesh.getVertices(j));
+        for(int i = polySegsIdx.get(0); i<polySegsIdx.size(); i++){
+            polyVertices.add(aMesh.getVertices(i));
         }
 
         return polyVertices;
 
     }
 
+    public Structs.Polygon getRandomPoly(){
+        int i = getRandomNumber(0, aMesh.getPolygonsCount());
+        return aMesh.getPolygons(i);
+    }
+
     public void riverSpring(){
-        List<Structs.Vertex> polyVert = returnVertices();
+        List<Structs.Vertex> polyVert = returnVertices(getRandomPoly());
         int i = getRandomNumber(0, polyVert.size()-1);
         setSpringVertexIndex(i);
     }
+
+    public void setSpringPoly(){
+        int spring = getSpringVertex();
+
+        for(Structs.Polygon p: polygons){
+            List<Structs.Vertex> polyVert = returnVertices(p);
+            if(polyVert.contains(spring)){
+                this.springPoly = p;
+                break;
+            }
+        }
+
+    }
+
+
 
 }

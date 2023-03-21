@@ -9,15 +9,26 @@ public class Configuration {
 
     public static final String OUTPUT = "o";
     public static final String INPUT = "i";
+    public static final String HELP = "help";
+    public static final String SHAPE = "s";
 
 
     private CommandLine cli;
     public Configuration(String[] args) {
         try {
             this.cli = parser().parse(options(), args);
+            if (cli.hasOption(HELP)) {
+                help();
+            }
         } catch (ParseException pe) {
             throw new IllegalArgumentException(pe);
         }
+    }
+
+    private void help() {
+        HelpFormatter formatter = new HelpFormatter();
+        formatter.printHelp("java -jar island.jar", options());
+        System.exit(0);
     }
 
     private CommandLineParser parser() {
@@ -37,6 +48,8 @@ public class Configuration {
         Options options = new Options();
         options.addOption(new Option(INPUT, true, "Input file (MESH)"));
         options.addOption(new Option(OUTPUT, true, "Output file (MESH)"));
+        options.addOption(new Option(SHAPE, false, "Island shape"));
+        options.addOption(new Option(HELP, false, "print help message"));
         return options;
     }
 

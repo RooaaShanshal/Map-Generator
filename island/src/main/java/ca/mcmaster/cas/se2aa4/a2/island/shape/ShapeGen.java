@@ -1,11 +1,8 @@
 package ca.mcmaster.cas.se2aa4.a2.island.shape;
 
-import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
-
-import java.util.ArrayList;
 
 abstract public class ShapeGen implements Shapes {
     Map map;
@@ -20,7 +17,7 @@ abstract public class ShapeGen implements Shapes {
             t.setType(makeTypes(x, y));
             addToList(t);
         }
-        makeElevation();
+        finish();
         return map;
     }
 
@@ -31,11 +28,61 @@ abstract public class ShapeGen implements Shapes {
         else if(t.getType().equals(Type.LAND)){
             map.addToLands(t);
         }
+        else if(t.getType().equals(Type.LAKE)){
+            map.addToLakes(t);
+        }
     }
 
-    public void makeElevation(){
+    public void waterNeighbour(Tile tile){
+        Type type = tile.getType();
+        if(!type.equals(Type.LAND)){
+            return;
+        }
+        for(Tile t : tile.getNeighbors()){
+            Type type1 = t.getType();
+            if(type1.equals(Type.OCEAN)){
+                tile.setType(Type.SAND);
+                map.getLands().remove(tile);
+                map.getSandsO().add(tile);
+                return;
+            }
+            else if(type1.equals(Type.LAKE)){
+                tile.setType(Type.SAND);
+                map.getLands().remove(tile);
+                map.getSandsL().add(tile);
+                return;
+            }
+        }
+    }
+
+    public void finish(){
+        for(Tile t : map.tiles.values()){
+            waterNeighbour(t);
+        }
+    }
+
+    public void makeElevationA(){
+        for(int i = 0; i < map.getLands().size(); i++){
+            Tile t = map.getLands().get(i);
+            t.setElevation(100);
+        }
+        for(int i = 0; i < map.getSandsL().size(); i++){
+            Tile t = map.getSandsL().get(i);
+            t.setElevation(100);
+        }
+        for(int i = 0; i < map.getSandsO().size(); i++){
+            Tile t = map.getSandsO().get(i);
+            t.setElevation(50);
+        }
+        for(int i = 0; i < map.getLakes().size(); i++){
+            Tile t = map.getLakes().get(i);
+            t.setElevation(100);
+        }
+    }
+
+    public void makeElevationV(){
         double d, height;
-        Tile t1 = makeMountain();
+        Tile t1 = makeVolcano();
         height = t1.getElevation();
         double min = 0;
         for(Tile ocean : map.getOceans()) {
@@ -52,14 +99,6 @@ abstract public class ShapeGen implements Shapes {
                 t.setElevation(e);
             }
         }
-        printElevation();
-    }
-
-    public void printElevation(){
-        for(int i = 0; i < map.tiles.size(); i++){
-            Tile t = map.tiles.get(i);
-            System.out.println("Tile " + i + " has an elevation of " + t.getElevation());
-        }
     }
 
     public double getDistance(Tile t1, Tile t2){
@@ -70,10 +109,10 @@ abstract public class ShapeGen implements Shapes {
         return Math.sqrt(Math.pow((y1 - y), 2) + Math.pow((x1 - x), 2));
     }
 
-    public Tile makeMountain(){
+    public Tile makeVolcano(){
         int i = (int)(Math.random() * map.getLands().size());
         Tile t = map.getLands().get(i);
-        t.setElevation(100);
+        t.setElevation(150);
         return t;
     }
 

@@ -14,7 +14,8 @@ public class Main {
         Map map = new Map(aMesh);
         ShapeGen s = new Circle(500, 500, map);
         map = s.makeIsland();
-        map.finish();
+        s = new Circle(500, 500, map);
+        s.makeElevationV();
         Structs.Mesh constructed = new Construct().process(map, aMesh);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
 

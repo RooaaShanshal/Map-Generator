@@ -68,7 +68,7 @@ public class Specification {
             Class klass = bindings.get(options.get(Configuration.BIOMES));
             return (Biomes) klass.getDeclaredConstructor(Map.class).newInstance(map);
         } catch (Exception e) {
-            throw new IllegalArgumentException(e);
+            return new Polar(map);
         }
     }
 

@@ -32,7 +32,7 @@ public class Color {
                 case ICE_CAP -> colorCode = 189 + "," + 222 + "," + 236 + "," + 255;
                 case TUNDRA -> colorCode = 165 + "," + 42 + "," + 42 + "," + 255;
                 case TAIGA -> colorCode = 60 + "," + 179 + "," + 113 + "," + 255;
-                default -> colorCode = l;
+                default -> colorCode = 154 + "," + 205 + "," + 50 + "," + 255;
             }
         }
         return colorCode;

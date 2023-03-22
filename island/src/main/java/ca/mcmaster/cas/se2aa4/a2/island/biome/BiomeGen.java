@@ -19,7 +19,7 @@ abstract public class BiomeGen implements Biomes {
         for (Tile t : land) {
             double humidity = t.getHumidity();
             double elevation = t.getElevation();
-            double temperature = calcTemperature(elevation, 20); //0
+            double temperature = calcTemperature(elevation, getSeaLevelTemp());
             Geometry point = setPoint(humidity,temperature);
             t.setBiome(makeType(t,point));
             System.out.println("Point:" + point);

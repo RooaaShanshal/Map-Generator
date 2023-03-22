@@ -34,4 +34,8 @@ public class Specification {
             return new Arctic(map);
         }
     }
+
+    public static void createRiver(Configuration configuration, Map map){
+
+    }
 }

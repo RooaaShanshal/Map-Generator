@@ -16,6 +16,7 @@ public class Map {
     ArrayList<Tile> sandsO;
     ArrayList<Tile> sandsL;
     ArrayList<Tile> lakes;
+    ArrayList<Tile> polars;
 
     public Map(Structs.Mesh m){
         this.m = m;
@@ -26,6 +27,7 @@ public class Map {
         sandsO = new ArrayList<>();
         sandsL = new ArrayList<>();
         lakes = new ArrayList<>();
+        polars = new ArrayList<>();
         makeTiles();
         getMax();
     }
@@ -62,6 +64,7 @@ public class Map {
     }
     public void addToLakes(Tile t) {lakes.add(t); }
     public void addToAquifers(Tile t) {aquifers.add(t);}
+    public void addToPolars(Tile t) { polars.add(t); }
     public void makeTiles(){
         for(int i = 0; i < m.getPolygonsCount(); i++){
             Tile tile = new Tile(m, m.getPolygons(i));

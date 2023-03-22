@@ -1,0 +1,76 @@
+package ca.mcmaster.cas.se2aa4.a2.island.lake;
+
+import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
+
+import java.util.*;
+
+public class Lakes implements Lake {
+    int lake;
+    Map map;
+    public Lakes(Map m, int lake) {
+        map = m;
+        this.lake = lake;
+    }
+
+    public Map addLakes(){
+        while(canAddLake()){
+            int i = (int)(Math.random() * map.getLands().size() );
+            Tile t = map.getLands().get(i);
+            Random r = new Random();
+            Boolean b = r.nextBoolean() && i<2;
+            if(noOceanNeighbor(t)){
+                t.setType(Type.LAKE);
+                map.addToLakes(t);
+                map.getLands().remove(t);
+                makeNeighborLake(t);
+            }
+            if(b){
+                break;
+            }
+        }
+        return map;
+    }
+
+    public void makeNeighborLake(Tile t){
+        Queue<Tile> q = new LinkedList<>();
+        Tile t2;
+        q.add(t);
+        Random r = new Random();
+        Boolean b = r.nextBoolean();
+        while(b){
+            t2 = q.remove();
+            b = r.nextBoolean();
+            for(int i = 0; i<t2.getNeighbors().size() && b; i++){
+                Tile t3 = t2.getNeighbors().get(i);
+                if(t3 == null){
+                    break;
+                }
+                if(noOceanNeighbor(t3) && t2.getElevation() == t3.getElevation()){
+                    q.add(t3);
+                    t3.setType(Type.LAKE);
+                    map.getLands().remove(t3);
+                }
+            }
+            b = r.nextBoolean();
+        }
+        lake--;
+    }
+
+    public boolean canAddLake(){
+        if(lake > 0){
+            return true;
+        }
+        return false;
+    }
+
+    public boolean noOceanNeighbor(Tile tile){
+        for(Tile t : tile.getNeighbors()){
+            if(t.getType().equals(Type.OCEAN)){
+                return false;
+            }
+        }
+        return true;
+    }
+}

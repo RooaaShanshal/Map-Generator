@@ -50,6 +50,9 @@ public class Configuration {
     public String altitude() {
         return this.cli.getOptionValue(ALTITUDE);
     }
+    public String lake(){
+        return this.cli.getOptionValue(LAKE);
+    }
 
     public int river(){ return Integer.parseInt(this.cli.getOptionValue(RIVER));}
 
@@ -75,8 +78,8 @@ public class Configuration {
         return options;
     }
 
-    public Map<String, String> export() {
-        Map<String, String> result = new HashMap<>();
+    public HashMap<String, String> export() {
+        HashMap<String, String> result = new HashMap<>();
         for(Option o: cli.getOptions()){
             result.put(o.getOpt(), o.getValue(""));
         }

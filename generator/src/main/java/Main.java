@@ -21,7 +21,6 @@ public class Main {
         if(config.export().containsKey(Configuration.DEMO)) {
             exported = new RandomEnricher(0.2f).process(exported);
         }
-
         new MeshFactory().write(exported, config.export(Configuration.FILENAME));
     }
 }

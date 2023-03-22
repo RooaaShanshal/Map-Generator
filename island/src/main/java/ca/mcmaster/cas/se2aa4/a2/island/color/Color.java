@@ -1,5 +1,6 @@
 package ca.mcmaster.cas.se2aa4.a2.island.color;
 
+import ca.mcmaster.cas.se2aa4.a2.island.biome.BiomeType;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 
@@ -24,6 +25,16 @@ public class Color {
                 case OCEAN -> colorCode = 0 + "," + 0 + "," + 100 + "," + 255;
                 case AQUIFER -> colorCode = 245 + "," + 40 + "," + 255 + "," + 255;
                 default -> colorCode = l;
+            }
+        }
+        if (t.equals(Type.LAND)) {
+            //System.out.println("Printing biomes!");
+            BiomeType bt = tile.getBiome();
+            switch (bt) {
+                case ICE_CAP -> colorCode = 189 + "," + 222 + "," + 236 + "," + 255;
+                case TUNDRA -> colorCode = 165 + "," + 42 + "," + 42 + "," + 255;
+                case TAIGA -> colorCode = 60 + "," + 179 + "," + 113 + "," + 255;
+                default -> colorCode = 154 + "," + 205 + "," + 50 + "," + 255;
             }
         }
         return colorCode;

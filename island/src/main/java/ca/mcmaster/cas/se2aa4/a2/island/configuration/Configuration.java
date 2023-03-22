@@ -49,6 +49,9 @@ public class Configuration {
     public String altitude() {
         return this.cli.getOptionValue(ALTITUDE);
     }
+    public String lake(){
+        return this.cli.getOptionValue(LAKE);
+    }
 
     public String river(){ return this.cli.getOptionValue(RIVER);}
 

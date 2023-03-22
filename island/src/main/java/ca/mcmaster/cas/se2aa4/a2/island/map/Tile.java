@@ -5,6 +5,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.biome.BiomeType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Tile {
     private final Structs.Vertex centroid;
@@ -13,7 +14,8 @@ public class Tile {
     Structs.Polygon polygon;
     double x, y;
     double elevation;
-    double humidity;
+    Random rd = new Random();
+    double humidity = rd.nextDouble(0,100);
     BiomeType biome;
 
     public Tile(Structs.Mesh m, Structs.Polygon p){

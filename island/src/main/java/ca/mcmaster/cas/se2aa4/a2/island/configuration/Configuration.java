@@ -66,8 +66,8 @@ public class Configuration {
         return options;
     }
 
-    public Map<String, String> export() {
-        Map<String, String> result = new HashMap<>();
+    public HashMap<String, String> export() {
+        HashMap<String, String> result = new HashMap<>();
         for(Option o: cli.getOptions()){
             result.put(o.getOpt(), o.getValue(""));
         }

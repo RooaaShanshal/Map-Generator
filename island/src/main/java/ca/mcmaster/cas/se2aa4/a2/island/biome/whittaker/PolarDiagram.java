@@ -8,9 +8,9 @@ import org.locationtech.jts.geom.Polygon;
 import java.util.ArrayList;
 
 public class PolarDiagram {
-    Coordinate[] iceCapCoords = new Coordinate[8];
-    Coordinate[] tundraCoords = new Coordinate[8];
-    Coordinate[] taigaCoords = new Coordinate[8];
+    Coordinate[] iceCapCoords = new Coordinate[9];
+    Coordinate[] tundraCoords = new Coordinate[9];
+    Coordinate[] taigaCoords = new Coordinate[9];
     Polygon iceCapArea, tundraArea, taigaArea;
 
     public PolarDiagram() {
@@ -28,19 +28,21 @@ public class PolarDiagram {
         iceCapCoords[0] = origin;
         tundraCoords[0] = origin;
         taigaCoords[0] = origin;
-        int i = 1;
+        int i = 0;
         for (int x: xCoords) {
             Coordinate icCoord = new CoordinateXY(x,yCoords[0][i]);
             Coordinate trCoord = new CoordinateXY(x,yCoords[1][i]);
             Coordinate taCoord = new CoordinateXY(x,yCoords[2][i]);
 
-            iceCapCoords[i] = icCoord;
-            tundraCoords[i] = trCoord;
-            taigaCoords[i] = taCoord;
+            iceCapCoords[i+1] = icCoord;
+            tundraCoords[i+1] = trCoord;
+            taigaCoords[i+1] = taCoord;
 
             i++;
         }
-
+        iceCapCoords[8] = origin;
+        tundraCoords[8] = origin;
+        taigaCoords[8] = origin;
     }
 
     public ArrayList<Polygon> getAreas() {

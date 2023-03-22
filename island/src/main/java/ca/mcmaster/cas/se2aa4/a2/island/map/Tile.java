@@ -1,6 +1,7 @@
 package ca.mcmaster.cas.se2aa4.a2.island.map;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.island.biome.BiomeType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +13,8 @@ public class Tile {
     Structs.Polygon polygon;
     double x, y;
     double elevation;
+    double humidity;
+    BiomeType biome;
 
     public Tile(Structs.Mesh m, Structs.Polygon p){
         centroid = m.getVertices(p.getCentroidIdx());
@@ -32,6 +35,10 @@ public class Tile {
     public void setElevation(double e){
         elevation = e;
     }
+    public double getHumidity() { return humidity; }
+    public void setHumidity(double h) { humidity = h; }
+    public BiomeType getBiome() { return  biome; }
+    public void setBiome(BiomeType b) { biome = b; }
     public Structs.Polygon getPolygon(){
         return polygon;
     }

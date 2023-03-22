@@ -1,0 +1,30 @@
+package ca.mcmaster.cas.se2aa4.a2.island.shape;
+
+import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
+
+public class Mvp extends ShapeGen{
+    double land_radius_x, land_radius_y, lake_radius_x, lake_radius_y, height, width, center_x, center_y;
+
+    public Mvp(Map m){
+        super(m);
+        this.width = m.getMax_x();
+        this.height = m.getMax_x();
+        land_radius_x = width/3;
+        land_radius_y = height/3;
+        lake_radius_x = land_radius_x/3;
+        lake_radius_y = land_radius_y/3;
+        center_x = width/2;
+        center_y = height/2;
+    }
+
+    public Type makeTypes(double x, double y) {
+        if ((Math.pow(x-center_x,2)/Math.pow(lake_radius_x,2)+Math.pow(y-center_y,2)/Math.pow(lake_radius_y,2))<=1) {
+            return Type.LAKE;
+        }
+        else if ((Math.pow(x-center_x,2)/Math.pow(land_radius_x,2)+Math.pow(y-center_y,2)/Math.pow(land_radius_y,2))<=1) {
+            return Type.LAND;
+        }
+        return Type.OCEAN;
+    }
+}

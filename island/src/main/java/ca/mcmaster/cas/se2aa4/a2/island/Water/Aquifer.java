@@ -1,5 +1,46 @@
 package ca.mcmaster.cas.se2aa4.a2.island.Water;
 
-public class Aquifer {
+import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
+
+public class Aquifer implements Humidity{
+    Tile aquifer;
+    Map map;
+    Structs.Mesh aMesh;
+
+    public Aquifer(Map m, int numOfAquifers){
+        map = m;
+        makeAquifer(numOfAquifers);
+    }
+    public void makeAquifer(int numOfAquifers){
+        for(int i = 0; i<numOfAquifers; i++){
+            setAquifer();
+        }
+        setHumidity();
+    }
+
+    public int getRandomNumber(int min, int max) {
+        return (int) ((Math.random() * (max - min)) + min);
+    }
+    public Structs.Polygon randomPoly(){
+        int i = getRandomNumber(0, aMesh.getPolygonsCount());
+        return aMesh.getPolygons(i);
+    }
+
+    public void setAquifer(){
+        aquifer = new Tile(aMesh, randomPoly());
+        map.addToAquifers(aquifer);
+    }
+
+    @Override
+    public Map setHumidity() {
+        for(int i = 0; i < map.getAquifers().size(); i++){
+            Tile t = map.getAquifers().get(i);
+            t.setHumidity(100);
+        }
+        return map;
+    }
+
 
 }

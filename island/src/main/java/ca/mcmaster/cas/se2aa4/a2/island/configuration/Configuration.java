@@ -16,6 +16,7 @@ public class Configuration {
     public static final String BIOMES = "b";
     public static final String SOIL = "h";
     public static final String RIVER = "r";
+    public static final String AQUIFER = "aq";
 
 
     private CommandLine cli;
@@ -50,7 +51,9 @@ public class Configuration {
         return this.cli.getOptionValue(ALTITUDE);
     }
 
-    public String river(){ return this.cli.getOptionValue(RIVER);}
+    public int river(){ return Integer.parseInt(this.cli.getOptionValue(RIVER));}
+
+    public int aquifer(){ return Integer.parseInt(this.cli.getOptionValue(AQUIFER));}
 
     public String output() {
         return this.cli.getOptionValue(OUTPUT, "output.mesh");
@@ -68,6 +71,7 @@ public class Configuration {
         options.addOption(new Option(ALTITUDE, true, "Elevation type island"));
         options.addOption(new Option(LAKE, true, "Maximum number of lakes"));
         options.addOption(new Option(RIVER, true, "Number of rivers"));
+        options.addOption(new Option(AQUIFER, true, "number of aquifers"));
         return options;
     }
 

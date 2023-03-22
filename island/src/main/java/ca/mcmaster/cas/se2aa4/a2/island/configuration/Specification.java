@@ -1,6 +1,7 @@
 package ca.mcmaster.cas.se2aa4.a2.island.configuration;
 
 
+import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;
@@ -37,5 +38,12 @@ public class Specification {
 
     public static void createRiver(Configuration configuration, Map map){
 
+    }
+
+    public static Aquifer createAquifer(Configuration configuration, Map map){
+        if(configuration.aquifer() != 0){
+            return new Aquifer(map, configuration.aquifer());
+        }
+        return null;
     }
 }

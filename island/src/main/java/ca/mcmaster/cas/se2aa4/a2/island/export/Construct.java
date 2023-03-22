@@ -18,6 +18,14 @@ public class Construct {
             pc.addProperties(p);
             clone.addPolygons(pc);
         }
+        for(int i = 0; i < aMap.getRivers().size(); i++) {
+            Structs.Vertex v = aMap.getRivers().get(i);
+            Structs.Vertex.Builder pc = Structs.Vertex.newBuilder(v);
+            String color = new Color().extractColor(v);
+            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
+            pc.addProperties(p);
+            clone.addVertices(pc);
+        }
         return clone.build();
     }
 }

@@ -10,13 +10,9 @@ public class Map {
     Structs.Mesh m;
     double max_x;
     double max_y;
-    ArrayList<Tile> oceans;
-    ArrayList<Tile> lands;
-    ArrayList<Tile> aquifers;
-    ArrayList<Tile> sandsO;
-    ArrayList<Tile> sandsL;
-    ArrayList<Tile> lakes;
-    ArrayList<Tile> polars;
+    ArrayList<Tile> oceans, lands, aquifers, sandsO, sandsL, lakes, polars;
+    ArrayList<Structs.Vertex> rivers;
+
 
     public Map(Structs.Mesh m){
         this.m = m;
@@ -28,8 +24,13 @@ public class Map {
         sandsL = new ArrayList<>();
         lakes = new ArrayList<>();
         polars = new ArrayList<>();
+        rivers = new ArrayList<>();
         makeTiles();
         getMax();
+    }
+
+    public Structs.Mesh getM() {
+        return m;
     }
 
     public double getMax_x(){
@@ -56,6 +57,8 @@ public class Map {
         return oceans;
     }
     public ArrayList<Tile> getLakes() { return lakes; }
+    public ArrayList<Structs.Vertex> getRivers() { return rivers; }
+
     public void addToOceans(Tile t){
         oceans.add(t);
     }
@@ -65,6 +68,8 @@ public class Map {
     public void addToLakes(Tile t) {lakes.add(t); }
     public void addToAquifers(Tile t) {aquifers.add(t);}
     public void addToPolars(Tile t) { polars.add(t); }
+    public void addToRivers(Structs.Vertex v) { rivers.add(v); }
+
     public void makeTiles(){
         for(int i = 0; i < m.getPolygonsCount(); i++){
             Tile tile = new Tile(m, m.getPolygons(i));

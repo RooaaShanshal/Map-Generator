@@ -19,9 +19,9 @@ public class PolarDiagram {
         iceCapArea = geometryFactory.createPolygon(iceCapCoords);
         tundraArea = geometryFactory.createPolygon(tundraCoords);
         taigaArea = geometryFactory.createPolygon(taigaCoords);
-        System.out.println("Ice caps:" + iceCapArea.getExteriorRing());
-        System.out.println("Tundra:" + tundraArea.getExteriorRing());
-        System.out.println("Taiga:" + taigaArea.getExteriorRing());
+        //System.out.println("Ice caps:" + iceCapArea.getExteriorRing());
+       // System.out.println("Tundra:" + tundraArea.getExteriorRing());
+       // System.out.println("Taiga:" + taigaArea.getExteriorRing());
     }
 
     public void setCoords() {

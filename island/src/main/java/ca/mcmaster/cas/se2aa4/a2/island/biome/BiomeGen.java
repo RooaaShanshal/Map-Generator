@@ -22,7 +22,7 @@ abstract public class BiomeGen implements Biomes {
             double temperature = calcTemperature(elevation, getSeaLevelTemp());
             Geometry point = setPoint(humidity,temperature);
             t.setBiome(makeType(t,point));
-            System.out.println("Point:" + point);
+            //System.out.println("Point:" + point);
             map.addToPolars(t);
         }
         return map;

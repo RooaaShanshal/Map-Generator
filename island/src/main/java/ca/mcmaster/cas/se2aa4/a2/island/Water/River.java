@@ -7,7 +7,7 @@ import java.util.List;
 
 import static ca.mcmaster.cas.se2aa4.a2.island.map.Type.*;
 
-public class River {
+public class River{
 
     Tile spring;
     Structs.Mesh aMesh;
@@ -34,7 +34,10 @@ public class River {
     public int getRandomNumber(int min, int max) {
         return (int) ((Math.random() * (max - min)) + min);
     }
-
+    public Structs.Polygon getRandomPoly(){
+        int i = getRandomNumber(0, aMesh.getPolygonsCount());
+        return aMesh.getPolygons(i);
+    }
     public List<Structs.Vertex> returnVertices(Structs.Polygon poly){
         List<Integer> polySegsIdx = poly.getSegmentIdxsList();
         List<Structs.Vertex> polyVertices = null;
@@ -44,11 +47,6 @@ public class River {
 
         return polyVertices;
 
-    }
-
-    public Structs.Polygon getRandomPoly(){
-        int i = getRandomNumber(0, aMesh.getPolygonsCount());
-        return aMesh.getPolygons(i);
     }
 
     public void riverSpring(){

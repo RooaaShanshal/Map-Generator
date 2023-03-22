@@ -1,6 +1,7 @@
 import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Biomes;
+import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
 import ca.mcmaster.cas.se2aa4.a2.island.export.Construct;
 import ca.mcmaster.cas.se2aa4.a2.island.lake.Lake;
@@ -26,6 +27,8 @@ public class Main {
             map = l.addLakes();
         }
         catch (Exception e){}
+        Aquifer a = Specification.createAquifer(c, map);
+        map = a.setHumidity();
         Structs.Mesh constructed = new Construct().process(map, aMesh);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
 

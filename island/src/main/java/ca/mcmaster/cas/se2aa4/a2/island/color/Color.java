@@ -14,6 +14,7 @@ public class Color {
             case LAKE -> colorCode = 0 + "," + 0 + "," + 255 + "," + 255;
             case SAND -> colorCode = 255 + "," + 255 + "," + 0 + "," + 255;
             case OCEAN -> colorCode = 0 + "," + 0 + "," + 100 + "," + 255;
+            case AQUIFER -> colorCode = 245 + "," + 40 + "," + 190 + "," + 255;
             default -> colorCode = l;
         }
         colorCode =(int) tile.getElevation()  + "," + 0 + "," + 0 + "," + 255;
@@ -22,6 +23,7 @@ public class Color {
                 case LAKE -> colorCode = 0 + "," + 0 + "," + 255 + "," + 255;
                 case SAND -> colorCode = 255 + "," + 255 + "," + 0 + "," + 255;
                 case OCEAN -> colorCode = 0 + "," + 0 + "," + 100 + "," + 255;
+                case AQUIFER -> colorCode = 245 + "," + 40 + "," + 255 + "," + 255;
                 default -> colorCode = l;
             }
         }

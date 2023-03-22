@@ -12,6 +12,7 @@ public class Map {
     double max_y;
     ArrayList<Tile> oceans;
     ArrayList<Tile> lands;
+    ArrayList<Tile> aquifers;
     ArrayList<Tile> sandsO;
     ArrayList<Tile> sandsL;
     ArrayList<Tile> lakes;
@@ -41,6 +42,10 @@ public class Map {
     public ArrayList<Tile> getLands(){
         return lands;
     }
+
+    public ArrayList<Tile> getAquifers(){
+        return aquifers;
+    }
     public ArrayList<Tile> getSandsO(){
         return sandsO;
     }
@@ -58,6 +63,7 @@ public class Map {
         lands.add(t);
     }
     public void addToLakes(Tile t) {lakes.add(t); }
+    public void addToAquifers(Tile t) {aquifers.add(t);}
     public void addToPolars(Tile t) { polars.add(t); }
     public void makeTiles(){
         for(int i = 0; i < m.getPolygonsCount(); i++){

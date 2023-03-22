@@ -7,10 +7,10 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 public class Circle extends ShapeGen {
     double land_radius_x, land_radius_y, lake_radius_x, lake_radius_y, height, width, center_x, center_y;
 
-    public Circle(double w, double h, Map m){
+    public Circle(Map m){
         super(m);
-        this.width = w;
-        this.height = h;
+        this.width = m.getMax_x();
+        this.height = m.getMax_x();
         land_radius_x = width/3;
         land_radius_y = height/3;
         lake_radius_x = land_radius_x/3;

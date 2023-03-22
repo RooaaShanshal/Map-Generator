@@ -1,9 +1,9 @@
-package ca.mcmaster.cas.se2aa4.a2.island.types;
+package ca.mcmaster.cas.se2aa4.a2.island.altitude;
 
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
-public class Volcano implements Type{
+public class Volcano implements Altitude {
     Map map;
     Tile t1;
     double elevation = 150;

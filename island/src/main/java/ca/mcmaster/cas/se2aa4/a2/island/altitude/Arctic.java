@@ -1,9 +1,9 @@
-package ca.mcmaster.cas.se2aa4.a2.island.types;
+package ca.mcmaster.cas.se2aa4.a2.island.altitude;
 
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
-public class Arctic implements Type{
+public class Arctic implements Altitude {
     Map map;
 
     public Arctic(Map m){

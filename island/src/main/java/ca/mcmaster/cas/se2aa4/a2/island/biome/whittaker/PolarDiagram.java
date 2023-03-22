@@ -23,8 +23,8 @@ public class PolarDiagram {
 
     public void setCoords() {
         int[][] yCoords = {{50,40,30,20,10,0,0},{0,0,0,10,30,60,0},{0,0,0,30,60,100,0}};
-        int[] xCoords = {-80,-60,-40,-20,-10,0,20};
-        Coordinate origin = new CoordinateXY(-80,0);
+        int[] xCoords = {0,20,40,60,70,80,100}; //{-80,-60,-40,-20,-10,0,20}
+        Coordinate origin = new CoordinateXY(0,0);
         iceCapCoords[0] = origin;
         tundraCoords[0] = origin;
         taigaCoords[0] = origin;

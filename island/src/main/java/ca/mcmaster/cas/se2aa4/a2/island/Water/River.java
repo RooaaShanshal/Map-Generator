@@ -1,4 +1,4 @@
-package ca.mcmaster.cas.se2aa4.a2.island.river;
+package ca.mcmaster.cas.se2aa4.a2.island.Water;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
@@ -99,14 +99,34 @@ public class River {
         getOriginTile(springPoly); //turns polygon to tile
         Tile next = checkNeighbours(spring); //chooses next tile (less elevation)
         while(next != null && checkType(next) != 1){ //check type makes sure its not ocean/lake
+            List<Structs.Vertex> neighbourVert = returnVertices(next.getPolygon());
             next = checkNeighbours(next);
+            Segment seg = new Segment(river);
         }
-
     }
 
+    public Structs.Vertex checkNeighbourVertices(Tile springTile, Tile t2){
+        Structs.Polygon springPolygon = springTile.getPolygon();
+        Structs.Polygon p2 = t2.getPolygon();
 
+        List<Structs.Vertex> springVertList = returnVertices(springPolygon);
+        List<Structs.Vertex> p2VertList = returnVertices(p2);
 
+        for(Structs.Vertex springVert : springVertList){
+            for(int i = 0; i<p2VertList.size(); i++){
+                Structs.Vertex p2Vert = p2VertList.get(i);
+                if(springVert == p2Vert){
+                    if(i == 0){
+                        return p2VertList.get(1);
+                    }else if (i == 1){
+                        return p2VertList.get(0);
+                    }
+                }
+            }
+        }
 
+        return null;
+    }
 
 
 

@@ -57,4 +57,8 @@ public class Specification {
             throw new IllegalArgumentException(e);
         }
     }
+
+    public static void createRiver(Configuration configuration, Map map){
+
+    }
 }

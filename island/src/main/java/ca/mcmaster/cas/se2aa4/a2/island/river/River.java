@@ -17,6 +17,8 @@ public class River {
     int SpringVertexIndex;
     int Flow;
 
+    Boolean river;
+
     List<Structs.Polygon> polygons = aMesh.getPolygonsList();
 
     public River(int SpringVertexIndex, int thickness){
@@ -86,19 +88,20 @@ public class River {
         List<Tile> neighbours = t.getNeighbors();
         for(Tile tile : neighbours){
             if(tile.getType() == LAKE ||tile.getType() == OCEAN){
-                return -1;
+                return 1;
             }
         }
         return 0;
     }
 
     public void riverPath(){
-        setSpringPoly();
-        getOriginTile(springPoly);
-        Tile next = checkNeighbours(spring);
-        while(next != null && checkType(next) != -1){
+        setSpringPoly(); //finds a random polygon with the vertex for spring
+        getOriginTile(springPoly); //turns polygon to tile
+        Tile next = checkNeighbours(spring); //chooses next tile (less elevation)
+        while(next != null && checkType(next) != 1){ //check type makes sure its not ocean/lake
             next = checkNeighbours(next);
         }
+
     }
 
 

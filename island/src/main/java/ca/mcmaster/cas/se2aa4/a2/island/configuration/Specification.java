@@ -20,6 +20,9 @@ public class Specification {
         if(configuration.shape().equals("triangle")){
             return new Triangle(map);
         }
+        if(configuration.shape().equals("plus")){
+            return new Plus(map);
+        }
         return new Mvp(map);
     }
 

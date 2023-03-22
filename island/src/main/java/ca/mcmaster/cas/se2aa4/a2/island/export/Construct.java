@@ -15,7 +15,7 @@ public class Construct {
             Structs.Polygon poly = aMesh.getPolygons(i);
             Tile t = aMap.tiles.get(i);
             Structs.Polygon.Builder pc = Structs.Polygon.newBuilder(poly);
-            String color = new Elevation().extractColor(t);
+            String color = new Color().extractColor(t);
             Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
             pc.addProperties(p);
             clone.addPolygons(pc);

@@ -21,8 +21,6 @@ public class Main {
         map = s.makeIsland();
         Altitude t = new Specification(map, c).createAltitude();
         map = t.makeElevation();
-        Biomes b = Specification.create(c,map);
-        map = b.makeBiomes();
         try {
             Lake l = new Specification(map, c).getLake();
             map = l.addLakes();
@@ -32,6 +30,9 @@ public class Main {
         map = r.notFinished();
         //Aquifer a = Specification.createAquifer(c, map);
         //map = a.setHumidity();
+        Specification.implementSoil(c,map);
+        Biomes b = Specification.create(c,map);
+        map = b.makeBiomes();
         Structs.Mesh constructed = new Construct().process(map, aMesh);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
 

@@ -10,7 +10,7 @@ public class Circle extends ShapeGen {
     public Circle(Map m){
         super(m);
         this.width = m.getMax_x();
-        this.height = m.getMax_x();
+        this.height = m.getMax_y();
         land_radius_x = width/3;
         land_radius_y = height/3;
         center_x = width/2;

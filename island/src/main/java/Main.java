@@ -1,5 +1,6 @@
 import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.island.biome.Biomes;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
 import ca.mcmaster.cas.se2aa4.a2.island.export.Construct;
 import ca.mcmaster.cas.se2aa4.a2.island.lake.Lake;
@@ -18,6 +19,8 @@ public class Main {
         map = s.makeIsland();
         Altitude t = new Specification(map, c).createAltitude();
         map = t.makeElevation();
+        Biomes b = Specification.create(c,map);
+        map = b.makeBiomes();
         try {
             Lake l = new Specification(map, c).getLake();
             map = l.addLakes();

@@ -15,6 +15,8 @@ public class Configuration {
     public static final String SHAPE = "s";
     public static final String BIOMES = "b";
     public static final String SOIL = "h";
+    public static final String RIVER = "r";
+
 
     private CommandLine cli;
     public Configuration(String[] args) {
@@ -51,6 +53,8 @@ public class Configuration {
         return this.cli.getOptionValue(LAKE);
     }
 
+    public String river(){ return this.cli.getOptionValue(RIVER);}
+
     public String output() {
         return this.cli.getOptionValue(OUTPUT, "output.mesh");
     }
@@ -66,11 +70,12 @@ public class Configuration {
         options.addOption(new Option(HELP, false, "print help message"));
         options.addOption(new Option(ALTITUDE, true, "Elevation type island"));
         options.addOption(new Option(LAKE, true, "Maximum number of lakes"));
+        options.addOption(new Option(RIVER, true, "Number of rivers"));
         return options;
     }
 
-    public Map<String, String> export() {
-        Map<String, String> result = new HashMap<>();
+    public HashMap<String, String> export() {
+        HashMap<String, String> result = new HashMap<>();
         for(Option o: cli.getOptions()){
             result.put(o.getOpt(), o.getValue(""));
         }

@@ -21,5 +21,9 @@ public class Segment {
         b = true;
     }
 
+    public Segment(boolean river){
+        river = true;
+    }
+
 
 }

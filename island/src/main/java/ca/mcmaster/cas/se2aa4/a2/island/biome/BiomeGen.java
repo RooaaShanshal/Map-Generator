@@ -1,13 +1,38 @@
 package ca.mcmaster.cas.se2aa4.a2.island.biome;
 
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
+import org.locationtech.jts.geom.*;
 
-public class BiomeGen implements Biomes {
+import java.util.ArrayList;
+
+abstract public class BiomeGen implements Biomes {
     Map map;
+    ArrayList<Tile> land;
+    GeometryFactory geometryFactory = new GeometryFactory();
+    public BiomeGen(Map m) {
+        map = m;
+        land = map.getLands();
+    }
+    public Map makeBiomes() {
+        for (Tile t : land) {
+            double humidity = t.getHumidity();
+            double elevation = t.getElevation();
+            double temperature = calcTemperature(elevation, 20); //0
+            Geometry point = setPoint(humidity,temperature);
+            t.setBiome(makeType(t,point));
+            System.out.println("Point:" + point);
+            map.addToPolars(t);
+        }
+        return map;
+    }
     public double calcTemperature(double elevation, double tempSeaLevel){
-        return tempSeaLevel - (3*(elevation/50));
+        return tempSeaLevel - (3*(elevation/1000));
     }
-    public int generate() {
-        return 1;
+    public Geometry setPoint(double humidity, double temperature) {
+        Coordinate coord = new CoordinateXY(temperature,humidity);
+        return geometryFactory.createPoint(coord);
     }
+    abstract public BiomeType makeType(Tile tile, Geometry point);
 }

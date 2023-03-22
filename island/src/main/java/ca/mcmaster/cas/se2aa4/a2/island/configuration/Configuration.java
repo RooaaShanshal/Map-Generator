@@ -9,10 +9,12 @@ public class Configuration {
 
     public static final String OUTPUT = "o";
     public static final String INPUT = "i";
+    public static final String LAKE = "l";
+    public static final String ALTITUDE = "a";
     public static final String HELP = "help";
     public static final String SHAPE = "s";
     public static final String BIOMES = "b";
-    public static final String SOIL = "a";
+    public static final String SOIL = "h";
 
     private CommandLine cli;
     public Configuration(String[] args) {
@@ -39,6 +41,12 @@ public class Configuration {
     public String input() {
         return this.cli.getOptionValue(INPUT);
     }
+    public String shape() {
+        return this.cli.getOptionValue(SHAPE);
+    }
+    public String altitude() {
+        return this.cli.getOptionValue(ALTITUDE);
+    }
 
     public String output() {
         return this.cli.getOptionValue(OUTPUT, "output.mesh");
@@ -53,6 +61,8 @@ public class Configuration {
         options.addOption(new Option(BIOMES, true,"Whittaker diagram"));
         options.addOption(new Option(SOIL, true, "Soil composition"));
         options.addOption(new Option(HELP, false, "print help message"));
+        options.addOption(new Option(ALTITUDE, true, "Elevation type island"));
+        options.addOption(new Option(LAKE, true, "Maximum number of lakes"));
         return options;
     }
 

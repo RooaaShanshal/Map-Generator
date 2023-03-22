@@ -15,6 +15,7 @@ abstract public class ShapeGen implements Shapes {
             double x = t.getX();
             double y = t.getY();
             t.setType(makeTypes(x, y));
+            System.out.println();
             addToList(t);
         }
         finish();

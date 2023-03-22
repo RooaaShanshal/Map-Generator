@@ -5,9 +5,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
-import ca.mcmaster.cas.se2aa4.a2.island.shape.Circle;
-import ca.mcmaster.cas.se2aa4.a2.island.shape.Mvp;
-import ca.mcmaster.cas.se2aa4.a2.island.shape.Shapes;
+import ca.mcmaster.cas.se2aa4.a2.island.shape.*;
 
 
 public class Specification {
@@ -15,6 +13,12 @@ public class Specification {
     public static Shapes createShape(Configuration configuration, Map map) {
         if(configuration.shape().equals("circle")){
             return new Circle(map);
+        }
+        if(configuration.shape().equals("rectangle")) {
+            return new Rectangle(map);
+        }
+        if(configuration.shape().equals("triangle")){
+            return new Triangle(map);
         }
         return new Mvp(map);
     }

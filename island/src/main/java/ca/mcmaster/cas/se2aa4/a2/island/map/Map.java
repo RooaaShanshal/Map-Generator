@@ -10,7 +10,7 @@ public class Map {
     Structs.Mesh m;
     double max_x;
     double max_y;
-    ArrayList<Tile> oceans, lands, aquifers, sandsO, sandsL, lakes, polars;
+    ArrayList<Tile> oceans, lands, aquifers, sandsO, sandsL, lakes, biomes;
     ArrayList<Structs.Vertex> rivers;
 
 
@@ -23,7 +23,7 @@ public class Map {
         sandsO = new ArrayList<>();
         sandsL = new ArrayList<>();
         lakes = new ArrayList<>();
-        polars = new ArrayList<>();
+        biomes = new ArrayList<>();
         rivers = new ArrayList<>();
         makeTiles();
         getMax();
@@ -67,7 +67,7 @@ public class Map {
     }
     public void addToLakes(Tile t) {lakes.add(t); }
     public void addToAquifers(Tile t) {aquifers.add(t);}
-    public void addToPolars(Tile t) { polars.add(t); }
+    public void addToBiomes(Tile t) { biomes.add(t); }
     public void addToRivers(Structs.Vertex v) { rivers.add(v); }
 
     public void makeTiles(){

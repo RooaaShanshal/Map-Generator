@@ -5,12 +5,8 @@ import ca.mcmaster.cas.se2aa4.a2.island.biome.BiomeType;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 
-public class Color {
+public class Color extends ColorGen{
     String colorCode;
-
-    public String extractColor(Structs.Vertex v){
-        return 0 + "," + 0 + "," + 100 + "," + 255;
-    }
 
     public String extractColor(Tile tile) {
         String l = 255 + "," + 255 + "," + 255 + "," + 255;

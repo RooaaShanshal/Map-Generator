@@ -85,9 +85,9 @@ public class Specification {
         return null;
     }
 
-    public static void implementSoil(Configuration configuration, Map map) {
+    public static Soil implementSoil(Configuration configuration, Map map) {
         HashMap<String,String> options = configuration.export();
         String profile = options.getOrDefault(Configuration.SOIL,"mild");
-        new Soil(map,profile);
+        return new Soil(map,profile);
     }
 }

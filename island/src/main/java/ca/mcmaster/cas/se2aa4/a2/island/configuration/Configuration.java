@@ -57,7 +57,13 @@ public class Configuration {
 
     public int river(){ return Integer.parseInt(this.cli.getOptionValue(RIVER));}
 
-    //public int aquifer(){ return Integer.parseInt(this.cli.getOptionValue(AQUIFER));}
+    public int aquifer(){
+        try {
+            return Integer.parseInt(this.cli.getOptionValue(AQUIFER));
+        }catch (Exception e){
+            return 0;
+        }
+    }
 
     public String output() {
         return this.cli.getOptionValue(OUTPUT, "output.mesh");

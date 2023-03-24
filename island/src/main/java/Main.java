@@ -10,7 +10,9 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Configuration;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.Shapes;
-import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
+
+import javax.sound.midi.Soundbank;
+//import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 
 public class Main {
 
@@ -27,11 +29,13 @@ public class Main {
             map = l.addLakes();
         }
         catch (Exception e){}
+        System.out.println("Start");
         River r = new River(map);
         map = r.notFinished();
-        Aquifer a = Specification.createAquifer(c, map);
-        assert a != null;
-        map = a.setHumidity();
+        System.out.println("finish");
+        //Aquifer a = Specification.createAquifer(c, map);
+        //assert a != null;
+        //map = a.setHumidity();
         //Soil soil = Specification.implementSoil(c,map);
         //soil.calcHumidity();
 //        Biomes b = Specification.create(c,map);

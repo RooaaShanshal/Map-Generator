@@ -10,13 +10,13 @@ import org.locationtech.jts.geom.Polygon;
 import java.util.ArrayList;
 
 public class Temperate extends BiomeGen {
-    public final double seaLevelTemp = 7.5;
+    public final double avgTemperature = 25;
     Geometry point;
     Polygon forest, woodland, grassland;
 
     public Temperate(Map m) { super(m);}
 
-    public double getSeaLevelTemp() { return seaLevelTemp; }
+    public double getAvgTemperature() { return avgTemperature; }
 
     public BiomeType makeType(Tile t, Geometry point) {
         this.point = point;

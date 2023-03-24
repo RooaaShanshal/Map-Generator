@@ -6,6 +6,6 @@ import org.locationtech.jts.geom.Geometry;
 
 public interface Biomes {
     Map makeBiomes();
-    double getSeaLevelTemp();
+    double getAvgTemperature();
     BiomeType makeType(Tile tile, Geometry point);
 }

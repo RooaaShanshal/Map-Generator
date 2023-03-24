@@ -32,15 +32,15 @@ public class Color extends ColorGen{
             //System.out.println("Printing biomes!");
             BiomeType bt = tile.getBiome();
             switch (bt) {
-                case ICE_CAP -> colorCode = 189 + "," + 222 + "," + 236 + "," + 255;
-                case TUNDRA -> colorCode = 165 + "," + 42 + "," + 42 + "," + 255;
-                case TAIGA -> colorCode = 60 + "," + 179 + "," + 113 + "," + 255;
-                case RAINFOREST -> colorCode = 50 + "," + 205 + "," + 50 + "," + 255;
-                case SAVANNA -> colorCode = 255 + "," + 165 + "," + 0 + "," + 255;
-                case DESERT -> colorCode = 218 + "," + 165 + "," + 32 + "," + 255;
-                case FOREST -> colorCode = 107 + "," + 142 + "," + 35 + "," + 255;
-                case WOODLAND -> colorCode = 139 + "," + 0 + "," + 0 + "," + 255;
-                case GRASSLAND -> colorCode = 160 + "," + 82 + "," + 45 + "," + 255;
+                case ICE_CAP -> colorCode = 240 + "," + 255 + "," + 255 + "," + 255;
+                case TUNDRA -> colorCode = 220 + "," + 42 + "," + 48 + "," + 255;
+                case TAIGA -> colorCode = 85 + "," + 107 + "," + 47 + "," + 255;
+                case RAINFOREST -> colorCode = 31 + "," + 146 + "," + 18 + "," + 255;
+                case SAVANNA -> colorCode = 128 + "," + 128 + "," + 0 + "," + 255;
+                case DESERT -> colorCode = 255 + "," + 215 + "," + 0 + "," + 255;
+                case FOREST -> colorCode = 255 + "," + 140 + "," + 0 + "," + 255;
+                case WOODLAND -> colorCode = 34 + "," + 139 + "," + 34 + "," + 255;
+                case GRASSLAND -> colorCode = 218 + "," + 165 + "," + 32 + "," + 255;
                 default -> colorCode = 154 + "," + 205 + "," + 50 + "," + 255;
             }
         }

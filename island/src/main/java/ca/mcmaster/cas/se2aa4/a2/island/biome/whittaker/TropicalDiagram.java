@@ -5,13 +5,15 @@ import org.locationtech.jts.geom.CoordinateXY;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Polygon;
 
+import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class TropicalDiagram {
     final String dataFile = "island/src/main/java/ca/mcmaster/cas/se2aa4/a2/island/biome/whittaker/TropicalData.txt";
-    Coordinate[] rainforestCoords = new Coordinate[9];
-    Coordinate[] savannaCoords = new Coordinate[9];
-    Coordinate[] desertCoords = new Coordinate[9];
+    Coordinate[] rainforestCoords;
+    Coordinate[] savannaCoords;
+    Coordinate[] desertCoords;
     Polygon rainforestArea, savannaArea, desertArea;
 
     public TropicalDiagram() {

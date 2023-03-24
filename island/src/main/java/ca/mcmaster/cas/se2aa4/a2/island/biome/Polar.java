@@ -8,7 +8,7 @@ import org.locationtech.jts.geom.*;
 import java.util.ArrayList;
 
 public class Polar extends BiomeGen {
-    public final double avgTemperature = 15; //0
+    public final double avgTemperature = 15;
     Geometry point;
     Polygon iceCap, tundra, taiga;
 

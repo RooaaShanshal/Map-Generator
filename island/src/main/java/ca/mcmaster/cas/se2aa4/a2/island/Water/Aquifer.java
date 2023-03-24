@@ -12,6 +12,7 @@ public class Aquifer implements Humidity{
 
     public Aquifer(Map m, int numOfAquifers){
         map = m;
+        aMesh = map.getM();
         makeAquifer(numOfAquifers);
     }
     public void makeAquifer(int numOfAquifers){
@@ -45,9 +46,11 @@ public class Aquifer implements Humidity{
     }
 
     @Override
-    public int setVolume(int volume) {
-        Volume = volume;
-        return Volume;
+    public void setVolume() {
+        for(int i = 0; i<map.getAquifers().size(); i++){
+            Tile t = map.getAquifers().get(i);
+            t.setVolume(Volume);
+        }
     }
 
 

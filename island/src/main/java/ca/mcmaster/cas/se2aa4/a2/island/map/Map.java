@@ -11,7 +11,7 @@ public class Map {
     double max_x;
     double max_y;
     ArrayList<Tile> oceans, lands, aquifers, sandsO, sandsL, lakes, biomes;
-    ArrayList<Structs.Vertex> rivers;
+    ArrayList<Structs.Segment> rivers;
 
 
     public Map(Structs.Mesh m){
@@ -25,6 +25,7 @@ public class Map {
         lakes = new ArrayList<>();
         biomes = new ArrayList<>();
         rivers = new ArrayList<>();
+        aquifers = new ArrayList<>();
         makeTiles();
         getMax();
     }
@@ -53,7 +54,7 @@ public class Map {
         return oceans;
     }
     public ArrayList<Tile> getLakes() { return lakes; }
-    public ArrayList<Structs.Vertex> getRivers() { return rivers; }
+    public ArrayList<Structs.Segment> getRivers() { return rivers; }
 
     public void addToOceans(Tile t){
         oceans.add(t);
@@ -64,7 +65,7 @@ public class Map {
     public void addToLakes(Tile t) {lakes.add(t); }
     public void addToAquifers(Tile t) {aquifers.add(t);}
     public void addToBiomes(Tile t) { biomes.add(t); }
-    public void addToRivers(Structs.Vertex v) { rivers.add(v); }
+    public void addToRivers(Structs.Segment s) { rivers.add(s); }
 
     public void makeTiles(){
         for(int i = 0; i < m.getPolygonsCount(); i++){

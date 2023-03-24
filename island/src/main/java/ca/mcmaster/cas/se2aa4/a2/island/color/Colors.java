@@ -4,6 +4,6 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
 public interface Colors {
-    String extractColor(Structs.Vertex v);
+    String extractColor(Structs.Segment v);
     String extractColor(Tile tile);
 }

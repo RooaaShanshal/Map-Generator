@@ -1,13 +1,9 @@
 package ca.mcmaster.cas.se2aa4.a2.island.soil;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
-import ca.mcmaster.cas.se2aa4.a2.island.configuration.Configuration;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
-
-import java.util.HashMap;
-import java.util.Objects;
 
 public class Soil {
     private final String profile;

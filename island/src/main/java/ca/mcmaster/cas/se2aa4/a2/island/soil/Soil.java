@@ -68,7 +68,7 @@ public class Soil {
     public double getDistanceRiver(Tile t){
         double d;
         double min = 0;
-        for (Structs.Vertex river : map.getRivers()) {
+        for (Structs.Segment river : map.getRivers()) {
             d = distanceRiver(t, river);
             if (min == 0 || d < min) {
                 min = d;
@@ -83,11 +83,11 @@ public class Soil {
         double y1 = t2.getY();
         return Math.sqrt(Math.pow((y1 - y), 2) + Math.pow((x1 - x), 2));
     }
-    public double distanceRiver(Tile t1, Structs.Vertex v1){
+    public double distanceRiver(Tile t1, Structs.Segment s1){
         double x = t1.getX();
         double y = t1.getY();
-        double x1 = v1.getX();
-        double y1 = v1.getY();
-        return Math.sqrt(Math.pow((y1 - y), 2) + Math.pow((x1 - x), 2));
+        //double x1 = s1.getX();
+        //double y1 = s1.getY();
+        return Math.sqrt(Math.pow((y), 2) + Math.pow((x), 2));
     }
 }

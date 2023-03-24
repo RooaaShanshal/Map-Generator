@@ -12,29 +12,28 @@ import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.Shapes;
 import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 
+import java.util.HashMap;
+
 public class Main {
 
     public static void main(String[] args) throws Exception{
         Configuration c = new Configuration(args);
-        Structs.Mesh aMesh = new MeshFactory().read(c.input());
+        HashMap<String,String> options = c.export();
+        Structs.Mesh aMesh = new MeshFactory().read(c.export(Configuration.INPUT));
         Map map = new Map(aMesh);
-        Shapes s = new Specification(map, c).createShape();
+        Shapes s = Specification.createShapes(options,map);
         map = s.makeIsland();
-        Altitude t = new Specification(map, c).createAltitude();
+        Altitude t = Specification.createAltitude(options,map);
         map = t.makeElevation();
-        try {
-            Lake l = new Specification(map, c).getLake();
-            map = l.addLakes();
-        }
-        catch (Exception e){}
+        Lake l = Specification.implementLakes(options,map);
+        map = l.addLakes();
         River r = new River(map);
         map = r.notFinished();
-        Aquifer a = Specification.createAquifer(c, map);
-        assert a != null;
+        Aquifer a = Specification.createAquifer(options, map);
         map = a.setHumidity();
-        //Soil soil = Specification.implementSoil(c,map);
+        //Soil soil = Specification.implementSoil(options,map);
         //soil.calcHumidity();
-//        Biomes b = Specification.create(c,map);
+//        Biomes b = Specification.create(options,map);
 //        map = b.makeBiomes();
         Structs.Mesh constructed = new Construct().process(map, aMesh);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));

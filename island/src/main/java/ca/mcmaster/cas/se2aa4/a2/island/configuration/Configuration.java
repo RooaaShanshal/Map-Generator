@@ -42,33 +42,6 @@ public class Configuration {
         return new DefaultParser();
     }
 
-    public String input() {
-        return this.cli.getOptionValue(INPUT);
-    }
-    public String shape() {
-        return this.cli.getOptionValue(SHAPE);
-    }
-    public String altitude() {
-        return this.cli.getOptionValue(ALTITUDE);
-    }
-    public String lake(){
-        return this.cli.getOptionValue(LAKE);
-    }
-
-    public int river(){ return Integer.parseInt(this.cli.getOptionValue(RIVER));}
-
-    public int aquifer(){
-        try {
-            return Integer.parseInt(this.cli.getOptionValue(AQUIFER));
-        }catch (Exception e){
-            return 0;
-        }
-    }
-
-    public String output() {
-        return this.cli.getOptionValue(OUTPUT, "output.mesh");
-    }
-
 
     private Options options() {
         Options options = new Options();

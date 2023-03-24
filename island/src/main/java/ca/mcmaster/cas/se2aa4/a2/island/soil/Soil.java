@@ -30,16 +30,16 @@ public class Soil {
     }
     public double setCoefficient() {
         if (profile.equals("dry"))
-            return 0.25;
+            return 0.025;
         else if (profile.equals("wet"))
-            return 0.75;
+            return 0.075;
         else
-            return 0.5;
+            return 0.05;
     }
     public double calcSoilAbsorption(double distance, double volume) {
         if (distance == 0)
-            return 1 + 1/(volume*coefficient);
-        return 1+ 1/(distance + volume*coefficient);
+            return volume*coefficient;
+        return (distance + volume)*coefficient;
     }
     public double getAbsorptionLake(Tile t){
         if (map.getLakes().isEmpty())

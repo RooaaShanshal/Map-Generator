@@ -21,12 +21,15 @@ public class Tropical extends BiomeGen {
         this.point = point;
         generateWhittaker();
         if (inDesert()) {
+            System.out.println("DESERT");
             return BiomeType.DESERT;
         }
         else if (inSavanna()) {
+            System.out.println("SAVANNA");
             return BiomeType.SAVANNA;
         }
         else if (inRainforest()) {
+            System.out.println("RAINFOREST");
             return BiomeType.RAINFOREST;
         }
         else {

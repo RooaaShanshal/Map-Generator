@@ -29,12 +29,13 @@ public class Main {
         catch (Exception e){}
         River r = new River(map);
         map = r.notFinished();
-        //Aquifer a = Specification.createAquifer(c, map);
-        //map = a.setHumidity();
+        Aquifer a = Specification.createAquifer(c, map);
+        assert a != null;
+        map = a.setHumidity();
         //Soil soil = Specification.implementSoil(c,map);
         //soil.calcHumidity();
-        Biomes b = Specification.create(c,map);
-        map = b.makeBiomes();
+//        Biomes b = Specification.create(c,map);
+//        map = b.makeBiomes();
         Structs.Mesh constructed = new Construct().process(map, aMesh);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
 

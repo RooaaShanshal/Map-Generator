@@ -25,6 +25,7 @@ public class Map {
         lakes = new ArrayList<>();
         biomes = new ArrayList<>();
         rivers = new ArrayList<>();
+        aquifers = new ArrayList<>();
         makeTiles();
         getMax();
     }

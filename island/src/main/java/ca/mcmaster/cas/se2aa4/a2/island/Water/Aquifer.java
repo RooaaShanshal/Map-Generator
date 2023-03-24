@@ -8,6 +8,7 @@ public class Aquifer implements Humidity{
     Tile aquifer;
     Map map;
     Structs.Mesh aMesh;
+    int Volume;
 
     public Aquifer(Map m, int numOfAquifers){
         map = m;
@@ -19,6 +20,7 @@ public class Aquifer implements Humidity{
         }
         setHumidity();
     }
+
 
     public int getRandomNumber(int min, int max) {
         return (int) ((Math.random() * (max - min)) + min);
@@ -40,6 +42,12 @@ public class Aquifer implements Humidity{
             t.setHumidity(100);
         }
         return map;
+    }
+
+    @Override
+    public int setVolume(int volume) {
+        Volume = volume;
+        return Volume;
     }
 
 

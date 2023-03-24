@@ -16,6 +16,7 @@ public class Tile {
     double elevation;
     double volume;
     Random rd = new Random();
+    double volume = rd.nextDouble(0, 100);
     double humidity = rd.nextDouble(0,255);
     BiomeType biome;
 
@@ -42,6 +43,8 @@ public class Tile {
     public void setVolume(double v) { volume = v; }
     public double getHumidity() { return humidity; }
     public void setHumidity(double h) { humidity = h; }
+    public double getVolume() { return volume;}
+    public void setVolume(double v) { volume = v;}
     public BiomeType getBiome() { return  biome; }
     public void setBiome(BiomeType b) { biome = b; }
     public Structs.Polygon getPolygon(){

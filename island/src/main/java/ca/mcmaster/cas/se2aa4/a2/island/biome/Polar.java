@@ -22,13 +22,14 @@ public class Polar extends BiomeGen {
         if (inPolarCap()) {
             return BiomeType.ICE_CAP;
         }
-        else if (inTaiga()) {
-            return BiomeType.TAIGA;
-        }
         else if (inTundra()) {
             return BiomeType.TUNDRA;
         }
+        else if (inTaiga()) {
+            return BiomeType.TAIGA;
+        }
         else {
+            System.out.println("Out of bounds!");
             return BiomeType.FIELD;
         }
     }

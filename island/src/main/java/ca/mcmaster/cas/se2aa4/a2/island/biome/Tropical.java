@@ -20,17 +20,14 @@ public class Tropical extends BiomeGen {
     public BiomeType makeType(Tile t, Geometry point) {
         this.point = point;
         generateWhittaker();
-        if (inRainforest()) {
-            System.out.println("Rainforest!");
-            return BiomeType.RAINFOREST;
+        if (inDesert()) {
+            return BiomeType.DESERT;
         }
         else if (inSavanna()) {
-            System.out.println("Savanna!");
             return BiomeType.SAVANNA;
         }
-        else if (inDesert()) {
-            System.out.println("Desert!");
-            return BiomeType.DESERT;
+        else if (inRainforest()) {
+            return BiomeType.RAINFOREST;
         }
         else {
             System.out.println("Out of bounds!");

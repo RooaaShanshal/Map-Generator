@@ -8,7 +8,7 @@ public class Aquifer implements Humidity{
     Tile aquifer;
     Map map;
     Structs.Mesh aMesh;
-    int Volume;
+    double Volume;
 
     public Aquifer(Map m, int numOfAquifers){
         map = m;

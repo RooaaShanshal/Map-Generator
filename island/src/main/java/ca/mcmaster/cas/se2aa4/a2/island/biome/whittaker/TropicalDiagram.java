@@ -11,9 +11,9 @@ import java.util.Random;
 
 public class TropicalDiagram {
     final String dataFile = "island/src/main/java/ca/mcmaster/cas/se2aa4/a2/island/biome/whittaker/TropicalData.txt";
-    Coordinate[] rainforestCoords;
-    Coordinate[] savannaCoords;
-    Coordinate[] desertCoords;
+    Coordinate[] rainforestCoords = new Coordinate[11];
+    Coordinate[] savannaCoords = new Coordinate[11];
+    Coordinate[] desertCoords = new Coordinate[11];
     Polygon rainforestArea, savannaArea, desertArea;
 
     public TropicalDiagram() {

@@ -8,6 +8,7 @@ import java.util.*;
 
 public class Lakes implements Lake {
     int lake;
+    final double volume = 150;
     Map map;
     public Lakes(Map m, int lake) {
         map = m;
@@ -22,6 +23,7 @@ public class Lakes implements Lake {
             Boolean b = r.nextBoolean() && i<2;
             if(noOceanNeighbor(t)){
                 t.setType(Type.LAKE);
+                t.setVolume(volume);
                 map.addToLakes(t);
                 map.getLands().remove(t);
                 makeNeighborLake(t);
@@ -32,6 +34,7 @@ public class Lakes implements Lake {
         }
         return map;
     }
+
 
     public void makeNeighborLake(Tile t){
         Queue<Tile> q = new LinkedList<>();

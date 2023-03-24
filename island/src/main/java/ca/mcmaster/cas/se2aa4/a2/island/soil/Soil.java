@@ -18,9 +18,16 @@ public class Soil {
 
     public void calcHumidity() {
         for (Tile land: map.getLands()) {
-            double distanceLake = getDistanceLake(land);
-            double distanceRiver = getDistanceRiver(land);
-            double absorption = calcSoilAbsorption(distanceLake)+calcSoilAbsorption(distanceRiver)+calcSoilAbsorptionAquifers(land);
+            double absorption = 0;
+            for (Tile lake: map.getLakes()) {
+                double distance = getDistanceLake(land);
+                absorption += calcSoilAbsorption(distance,lake.getVolume());
+            }
+            //double distanceRiver = getDistanceRiver(land);
+            for (Tile aquifer: map.getAquifers()) {
+                double distance = getDistanceAquifer(land);
+                absorption += calcSoilAbsorption(distance,aquifer.getVolume());
+            }
             land.setHumidity(absorption);
         }
     }
@@ -32,16 +39,10 @@ public class Soil {
         else
             return 0.5;
     }
-    public double calcSoilAbsorption(double distance) {
-        return distance*coefficient;
-    }
-    public double calcSoilAbsorptionAquifers(Tile t) {
-        if (t.getType().equals(Type.AQUIFER))
-            return t.getHumidity()*coefficient;
-        else {
-            double distance = getDistanceAquifer(t);
-            return calcSoilAbsorption(distance);
-        }
+    public double calcSoilAbsorption(double distance, double volume) {
+        if (distance == 0)
+            return volume*coefficient;
+        return 1/distance + volume*coefficient;
     }
     public double getDistanceLake(Tile t){
         double d;

@@ -5,21 +5,22 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 
-public class Aquifer implements Humidity{
+public class Aquifer {
     Tile aquifer;
     Map map;
     Structs.Mesh aMesh;
-    double Volume = 100;
+    double volume = 100;
 
     public Aquifer(Map m, int numOfAquifers){
         map = m;
         aMesh = map.getM();
         makeAquifer(numOfAquifers);
-        setAquiferType();
     }
     public void makeAquifer(int numOfAquifers){
         for(int i = 0; i<numOfAquifers; i++){
-            setAquifer();
+            int num = getRandomNumber(0, map.getLands().size());
+            Tile t = map.getLands().get(num);
+            setAquifer(t);
         }
        // setHumidity();
     }
@@ -33,25 +34,27 @@ public class Aquifer implements Humidity{
         return aMesh.getPolygons(i);
     }
 
-    public void setAquifer(){
-        aquifer = new Tile(aMesh, randomPoly());
-        map.addToAquifers(aquifer);
+    public void setAquifer(Tile t){
+        int i = 0;
+        do{
+            aquifer = t;
+            if(aquifer.getType() != Type.AQUIFER && aquifer.getType() != Type.OCEAN){
+                map.addToAquifers(aquifer);
+                aquifer.setType(Type.AQUIFER);
+                i += 1;
+            }
+        } while (i != 1);
     }
 
     public Map setAquiferVolumes(){
         for(int i = 0; i<map.getAquifers().size(); i++){
             Tile t = map.getAquifers().get(i);
-            setVolume(t);
+            t.setVolume(volume);
         }
         return map;
     }
 
-    public void setAquiferType(){
-        for(int i = 0; i<map.getAquifers().size(); i++){
-            Tile t = map.getAquifers().get(i);
-            t.setType(Type.AQUIFER);
-        }
-    }
+
 
 //    @Override
 //    public Map setHumidity() {
@@ -62,10 +65,10 @@ public class Aquifer implements Humidity{
 //        return map;
 //    }
 
-    @Override
-    public void setVolume(Tile t) {
-        t.setVolume(Volume);
-    }
+//    @Override
+//    public void setVolume(Tile t) {
+//        t.setVolume(Volume);
+//    }
 
 
 }

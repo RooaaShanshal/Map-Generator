@@ -30,7 +30,7 @@ public class Main {
         River r = new River(map);
         map = r.notFinished();
         Aquifer a = Specification.createAquifer(options, map);
-        map = a.setHumidity();
+        map = a.setAquiferVolumes();
         //Soil soil = Specification.implementSoil(options,map);
         //soil.calcHumidity();
 //        Biomes b = Specification.create(options,map);

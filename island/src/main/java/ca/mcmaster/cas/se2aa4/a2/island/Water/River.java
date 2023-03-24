@@ -4,23 +4,20 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 
-import javax.swing.*;
 import java.util.*;
 
 import static ca.mcmaster.cas.se2aa4.a2.island.map.Type.*;
 
-public class River{
+public class River implements Humidity{
 
     Tile spring;
     Structs.Mesh aMesh;
 
     Structs.Polygon springPoly;
-    int Flow;
-    Boolean river;
     Tile tile;
     List<Structs.Polygon> polygons;
     Map map;
-    final int max = 10;
+    final int max = 30;
     int i, first_vertex_idx, second_vertex_idx;
     Structs.Vertex first_vertex, second_vertex;
 
@@ -46,17 +43,23 @@ public class River{
     }
 
     public Boolean getNextTile(){
+        if(tile.getType().equals(OCEAN) || tile.getType().equals(LAKE)){
+            return false;
+        }
         double min = tile.getElevation();
         Tile minT = tile;
-        Boolean b = false;
+        boolean b = false;
         for(int i = 0; i < tile.getNeighbors().size(); i++){
             Tile t = tile.getNeighbors().get(i);
             double e = t.getElevation();
             if(min >= e){
-                if(isNeighbor(t.getPolygon())) {
-                    b = true;
-                    min = e;
-                    minT = t;
+                if(isNeighbor(t.getPolygon())){
+                    shareV(t);
+                    if(!exists()) {
+                        b = true;
+                        min = e;
+                        minT = t;
+                    }
                 }
             }
         }
@@ -66,9 +69,18 @@ public class River{
             Structs.Segment s = Structs.Segment.newBuilder().setV1Idx(first_vertex_idx).setV2Idx(second_vertex_idx).build();
             map.addToRivers(s);
             tile = minT;
-            return true;
         }
-        return false;
+        return b;
+    }
+
+    public boolean exists(){
+        ArrayList<Structs.Segment> s = map.getRivers();
+        if(s.size() == 0){
+            return false;
+        }
+        Structs.Segment segment = s.get(s.size()-1);
+        Structs.Vertex v1 = map.getM().getVertices(segment.getV1Idx());
+        return equals(v1, second_vertex);
     }
 
     public Map notFinished(){
@@ -77,15 +89,13 @@ public class River{
             b = getNextTile();
             first_vertex_idx = second_vertex_idx;
             first_vertex = second_vertex;
-        }while(b);
+        }while(b && i < max);
 
         for(Structs.Segment s : map.getRivers()){
             System.out.println(s);
         }
         return map;
     }
-
-
 
     public Boolean isNeighbor(Structs.Polygon p){
         for(Structs.Vertex vertex : returnVertices(p)){
@@ -96,15 +106,11 @@ public class River{
         return false;
     }
     public Boolean equals(Structs.Vertex v1, Structs.Vertex v2){
-        if(v1.getX() == v2.getX()){
-            if(v1.getY() == v2.getY()){
-                return true;
-            }
-        }
-        return false;
+        return v1.getX() == v2.getX() && v1.getY() == v2.getY();
     }
 
     public void shareV(Tile t){
+
         Structs.Polygon p1 = t.getPolygon();
         for(int i = 0; i<p1.getSegmentIdxsCount(); i++){
             Structs.Segment s = aMesh.getSegments(p1.getSegmentIdxs(i));
@@ -149,16 +155,6 @@ public class River{
         spring = new Tile(aMesh, springPoly);
     }
 
-    public Tile checkNeighbours(Tile t){
-        List<Tile> neighbours = t.getNeighbors();
-        for(Tile tile : neighbours){
-            if(tile.getElevation()<= spring.getElevation()){
-                return tile;
-            }
-        }
-        return null;  // i.e. no tile is lower than origin tile
-    }
-
     public int checkType(Tile t){
         List<Tile> neighbours = t.getNeighbors();
         for(Tile tile : neighbours){
@@ -169,18 +165,9 @@ public class River{
         return 0;
     }
 
+    @Override
+    public void setVolume(Tile t){
+        t.setVolume(t.getVolume());
+    }
+
 }
-//    public Structs.Vertex getV(Structs.Polygon p){
-//        for(int i = 0; i<p.getSegmentIdxsCount(); i++){
-//            Structs.Segment segment = aMesh.getSegments(p.getSegmentIdxs(i));
-//            Structs.Vertex vertex1 = aMesh.getVertices(segment.getV1Idx());
-//            Structs.Vertex vertex2 = aMesh.getVertices(segment.getV2Idx());
-//            if(vertex1.equals(SpringVertex)){
-//                return vertex2;
-//            }
-//            else if(vertex2.equals(SpringVertex)){
-//                return vertex1;
-//            }
-//        }
-//        return null;
-//    }

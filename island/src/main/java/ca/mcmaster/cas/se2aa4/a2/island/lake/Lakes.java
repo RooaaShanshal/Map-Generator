@@ -35,6 +35,7 @@ public class Lakes implements Lake {
         return map;
     }
 
+
     public void makeNeighborLake(Tile t){
         Queue<Tile> q = new LinkedList<>();
         Tile t2;

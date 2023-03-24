@@ -32,6 +32,11 @@ public class Main {
         Aquifer a = Specification.createAquifer(options, map);
         map = a.setAquiferVolumes();
         //Soil soil = Specification.implementSoil(options,map);
+
+        Aquifer a = Specification.createAquifer(c, map);
+        map = a.setAquiferVolumes();
+
+        //Soil soil = Specification.implementSoil(c,map);
         //soil.calcHumidity();
 //        Biomes b = Specification.create(options,map);
 //        map = b.makeBiomes();

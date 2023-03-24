@@ -5,29 +5,27 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 
+import java.util.List;
+
 public class Soil {
     private final String profile;
     private final double coefficient;
     Map map;
+    List<Structs.Vertex> vertices;
 
     public Soil(Map m, String profile) {
         this.profile = profile;
         coefficient = setCoefficient();
         map = m;
+        vertices = m.getM().getVerticesList();
     }
 
     public void calcHumidity() {
         for (Tile land: map.getLands()) {
             double absorption = 0;
-            for (Tile lake: map.getLakes()) {
-                double distance = getDistanceLake(land);
-                absorption += calcSoilAbsorption(distance,lake.getVolume());
-            }
-            //double distanceRiver = getDistanceRiver(land);
-            for (Tile aquifer: map.getAquifers()) {
-                double distance = getDistanceAquifer(land);
-                absorption += calcSoilAbsorption(distance,aquifer.getVolume());
-            }
+            absorption += getAbsorptionLake(land);
+            absorption += getAbsorptionRiver(land);
+            absorption += getAbsorptionAquifer(land);
             land.setHumidity(absorption);
         }
     }
@@ -41,41 +39,47 @@ public class Soil {
     }
     public double calcSoilAbsorption(double distance, double volume) {
         if (distance == 0)
-            return volume*coefficient;
-        return 1/distance + volume*coefficient;
+            return 1 + 1/(volume*coefficient);
+        return 1+ 1/(distance + volume*coefficient);
     }
-    public double getDistanceLake(Tile t){
+    public double getAbsorptionLake(Tile t){
         double d;
         double min = 0;
+        double absorption = 0;
         for (Tile lake : map.getLakes()) {
             d = distance(t, lake);
             if (min == 0 || d < min) {
                 min = d;
             }
+            absorption += calcSoilAbsorption(d,t.getVolume());
         }
-        return min;
+        return absorption;
     }
-    public double getDistanceAquifer(Tile t){
+    public double getAbsorptionAquifer(Tile t){
         double d;
         double min = 0;
+        double absorption = 0;
         for (Tile aquifer : map.getAquifers()) {
             d = distance(t, aquifer);
             if (min == 0 || d < min) {
                 min = d;
             }
+            absorption += calcSoilAbsorption(d,t.getVolume());
         }
-        return min;
+        return absorption;
     }
-    public double getDistanceRiver(Tile t){
+    public double getAbsorptionRiver(Tile t){
         double d;
         double min = 0;
+        double absorption = 0;
         for (Structs.Segment river : map.getRivers()) {
             d = distanceRiver(t, river);
             if (min == 0 || d < min) {
                 min = d;
             }
+            absorption += calcSoilAbsorption(d,t.getVolume());
         }
-        return min;
+        return absorption;
     }
     public double distance(Tile t1, Tile t2){
         double x = t1.getX();
@@ -87,8 +91,12 @@ public class Soil {
     public double distanceRiver(Tile t1, Structs.Segment s1){
         double x = t1.getX();
         double y = t1.getY();
-        //double x1 = s1.getX();
-        //double y1 = s1.getY();
-        return Math.sqrt(Math.pow((y), 2) + Math.pow((x), 2));
+        double x1 = vertices.get(s1.getV1Idx()).getX();
+        double y1 = vertices.get(s1.getV1Idx()).getY();
+        double x2 = vertices.get(s1.getV2Idx()).getX();
+        double y2 = vertices.get(s1.getV2Idx()).getY();
+        double div1 = Math.abs((x2-x1)*(y1-y)-(x1-x)*(y2-y1));
+        double div2 = Math.sqrt(Math.pow((y2-y1), 2) + Math.pow((x2-x1), 2));
+        return div1/div2;
     }
 }

@@ -14,7 +14,8 @@ public class Tile {
     Structs.Polygon polygon;
     double x, y;
     double elevation;
-    double humidity;
+    Random rd = new Random();
+    double humidity = rd.nextDouble(0,255);
     BiomeType biome;
 
     public Tile(Structs.Mesh m, Structs.Polygon p){

@@ -31,8 +31,8 @@ public class Main {
         map = r.notFinished();
         //Aquifer a = Specification.createAquifer(c, map);
         //map = a.setHumidity();
-        Soil soil = Specification.implementSoil(c,map);
-        soil.calcHumidity();
+        //Soil soil = Specification.implementSoil(c,map);
+        //soil.calcHumidity();
         Biomes b = Specification.create(c,map);
         map = b.makeBiomes();
         Structs.Mesh constructed = new Construct().process(map, aMesh);

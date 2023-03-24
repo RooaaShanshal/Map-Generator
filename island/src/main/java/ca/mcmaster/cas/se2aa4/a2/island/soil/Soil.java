@@ -43,6 +43,8 @@ public class Soil {
         return 1+ 1/(distance + volume*coefficient);
     }
     public double getAbsorptionLake(Tile t){
+        if (map.getLakes().isEmpty())
+            return 0;
         double d;
         double min = 0;
         double absorption = 0;
@@ -56,6 +58,8 @@ public class Soil {
         return absorption;
     }
     public double getAbsorptionAquifer(Tile t){
+        if (map.getAquifers().isEmpty())
+            return 0;
         double d;
         double min = 0;
         double absorption = 0;
@@ -69,6 +73,8 @@ public class Soil {
         return absorption;
     }
     public double getAbsorptionRiver(Tile t){
+        if (map.getRivers().isEmpty())
+            return 0;
         double d;
         double min = 0;
         double absorption = 0;

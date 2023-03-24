@@ -3,6 +3,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.Water;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 
 public class Aquifer implements Humidity{
     Tile aquifer;
@@ -14,6 +15,7 @@ public class Aquifer implements Humidity{
         map = m;
         aMesh = map.getM();
         makeAquifer(numOfAquifers);
+        setAquiferType();
     }
     public void makeAquifer(int numOfAquifers){
         for(int i = 0; i<numOfAquifers; i++){
@@ -42,6 +44,13 @@ public class Aquifer implements Humidity{
             setVolume(t);
         }
         return map;
+    }
+
+    public void setAquiferType(){
+        for(int i = 0; i<map.getAquifers().size(); i++){
+            Tile t = map.getAquifers().get(i);
+            t.setType(Type.AQUIFER);
+        }
     }
 
 //    @Override

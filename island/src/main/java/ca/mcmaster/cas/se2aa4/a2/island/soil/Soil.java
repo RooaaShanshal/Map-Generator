@@ -16,14 +16,14 @@ public class Soil {
         map = m;
     }
 
-    public void calcHumidity() {
-        for (Tile land: map.getLands()) {
-            double distanceLake = getDistanceLake(land);
-            double distanceRiver = getDistanceRiver(land);
-            double absorption = calcSoilAbsorption(distanceLake)+calcSoilAbsorption(distanceRiver)+calcSoilAbsorptionAquifers(land);
-            land.setHumidity(absorption);
-        }
-    }
+//    public void calcHumidity() {
+//        for (Tile land: map.getLands()) {
+//            double distanceLake = getDistanceLake(land);
+//            double distanceRiver = getDistanceRiver(land);
+//            double absorption = calcSoilAbsorption(distanceLake)+calcSoilAbsorption(distanceRiver)+calcSoilAbsorptionAquifers(land);
+//            land.setHumidity(absorption);
+//        }
+//    }
     public double setCoefficient() {
         if (profile.equals("dry"))
             return 0.25;
@@ -65,17 +65,17 @@ public class Soil {
         }
         return min;
     }
-    public double getDistanceRiver(Tile t){
-        double d;
-        double min = 0;
-        for (Structs.Vertex river : map.getRivers()) {
-            d = distanceRiver(t, river);
-            if (min == 0 || d < min) {
-                min = d;
-            }
-        }
-        return min;
-    }
+//    public double getDistanceRiver(Tile t){
+//        double d;
+//        double min = 0;
+//        for (Structs.Vertex river : map.getRivers()) {
+//            d = distanceRiver(t, river);
+//            if (min == 0 || d < min) {
+//                min = d;
+//            }
+//        }
+//        return min;
+//    }
     public double distance(Tile t1, Tile t2){
         double x = t1.getX();
         double y = t1.getY();

@@ -17,7 +17,7 @@ public class River implements Humidity{
     Tile tile;
     List<Structs.Polygon> polygons;
     Map map;
-    final int max = 30;
+    final int max = 10;
     int i, first_vertex_idx, second_vertex_idx;
     Structs.Vertex first_vertex, second_vertex;
 
@@ -53,12 +53,11 @@ public class River implements Humidity{
             Tile t = tile.getNeighbors().get(i);
             double e = t.getElevation();
             if(min >= e){
-                if(isNeighbor(t.getPolygon())){
-                    if(!exists(sharedV(t))) {
-                        b = true;
-                        min = e;
-                        minT = t;
-                    }
+                if(isNeighbor(t.getPolygon()) && !exists(sharedV(t))){
+                    System.out.println("went through");
+                    b = true;
+                    min = e;
+                    minT = t;
                 }
             }
         }
@@ -72,28 +71,28 @@ public class River implements Humidity{
         return b;
     }
 
-    public Structs.Vertex sharedV(Tile t){
+    public int sharedV(Tile t){
         Structs.Polygon p1 = t.getPolygon();
         for(int i = 0; i<p1.getSegmentIdxsCount(); i++){
             Structs.Segment s = aMesh.getSegments(p1.getSegmentIdxs(i));
             int v1 = s.getV1Idx();
             int v2 = s.getV2Idx();
             if(equals(first_vertex, aMesh.getVertices(v1))){
-                return aMesh.getVertices(v2);
+                return v2;
             }
 
             if(equals(first_vertex, aMesh.getVertices(v2))){
-                return aMesh.getVertices(v1);
+                return v2;
             }
         }
-        return aMesh.getVertices(0);
+        return 0;
     }
 
-    public boolean exists(Structs.Vertex v){
+    public boolean exists(int v){
         for(Structs.Segment s : map.getRivers()){
             Structs.Vertex v1 = map.getM().getVertices(s.getV1Idx());
             Structs.Vertex v2 = map.getM().getVertices(s.getV2Idx());
-            if(equals(v1, v) || equals(v2, v)) {
+            if(s.getV1Idx() == v || s.getV2Idx() == v) {
                 return true;
             }
         }
@@ -123,7 +122,6 @@ public class River implements Humidity{
         }
         return map;
     }
-
     public Boolean isNeighbor(Structs.Polygon p){
         for(Structs.Vertex vertex : returnVertices(p)){
             if(equals(vertex, first_vertex)){

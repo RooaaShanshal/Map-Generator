@@ -57,11 +57,11 @@ public class Configuration {
 
     public int river(){ return Integer.parseInt(this.cli.getOptionValue(RIVER));}
 
-    public int aquifer(){
+    public String aquifer(){
         try {
-            return Integer.parseInt(this.cli.getOptionValue(AQUIFER));
+            return this.cli.getOptionValue(AQUIFER);
         }catch (Exception e){
-            return 0;
+            return "no aquifers";
         }
     }
 

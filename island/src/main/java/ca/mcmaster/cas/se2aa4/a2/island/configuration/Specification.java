@@ -79,10 +79,8 @@ public class Specification {
     }
 
     public static Aquifer createAquifer(Configuration configuration, Map map){
-        if(configuration.aquifer() != 0){
-            return new Aquifer(map, configuration.aquifer());
-        }
-        return null;
+        int i = Integer.parseInt(configuration.aquifer());
+        return new Aquifer(map, i);
     }
 
 //    public static Soil implementSoil(Configuration configuration, Map map) {

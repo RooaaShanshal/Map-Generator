@@ -15,11 +15,12 @@ public class Aquifer implements Humidity{
         map = m;
         aMesh = map.getM();
         makeAquifer(numOfAquifers);
-        setAquiferType();
     }
     public void makeAquifer(int numOfAquifers){
         for(int i = 0; i<numOfAquifers; i++){
-            setAquifer();
+            int num = getRandomNumber(0, map.getLands().size());
+            Tile t = map.getLands().get(num);
+            setAquifer(t);
         }
        // setHumidity();
     }
@@ -33,9 +34,16 @@ public class Aquifer implements Humidity{
         return aMesh.getPolygons(i);
     }
 
-    public void setAquifer(){
-        aquifer = new Tile(aMesh, randomPoly());
-        map.addToAquifers(aquifer);
+    public void setAquifer(Tile t){
+        int i = 0;
+        do{
+            aquifer = t;
+            if(aquifer.getType() != Type.AQUIFER && aquifer.getType() != Type.OCEAN){
+                map.addToAquifers(aquifer);
+                aquifer.setType(Type.AQUIFER);
+                i += 1;
+            }
+        } while (i != 1);
     }
 
     public Map setAquiferVolumes(){
@@ -46,12 +54,7 @@ public class Aquifer implements Humidity{
         return map;
     }
 
-    public void setAquiferType(){
-        for(int i = 0; i<map.getAquifers().size(); i++){
-            Tile t = map.getAquifers().get(i);
-            t.setType(Type.AQUIFER);
-        }
-    }
+
 
 //    @Override
 //    public Map setHumidity() {

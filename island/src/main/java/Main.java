@@ -33,9 +33,7 @@ public class Main {
         map = r.notFinished();
 
         Aquifer a = Specification.createAquifer(c, map);
-        if (a != null) {
-            map = a.setAquiferVolumes();
-        }
+        map = a.setAquiferVolumes();
 
         //Soil soil = Specification.implementSoil(c,map);
         //soil.calcHumidity();

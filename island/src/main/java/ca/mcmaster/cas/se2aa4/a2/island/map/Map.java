@@ -47,12 +47,8 @@ public class Map {
     public ArrayList<Tile> getAquifers(){
         return aquifers;
     }
-    public ArrayList<Tile> getSandsO(){
-        return sandsO;
-    }
-    public ArrayList<Tile> getSandsL(){
-        return sandsL;
-    }
+    public ArrayList<Tile> getSandsO(){ return sandsO; }
+    public ArrayList<Tile> getSandsL(){ return sandsL; }
     public ArrayList<Tile> getOceans(){
         return oceans;
     }

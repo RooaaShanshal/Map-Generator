@@ -8,13 +8,13 @@ import org.locationtech.jts.geom.*;
 import java.util.ArrayList;
 
 public class Polar extends BiomeGen {
-    public final double seaLevelTemp = 20; //0
+    public final double avgTemperature = 15;
     Geometry point;
     Polygon iceCap, tundra, taiga;
 
     public Polar(Map m) { super(m);}
 
-    public double getSeaLevelTemp() { return seaLevelTemp; }
+    public double getAvgTemperature() { return avgTemperature; }
 
     public BiomeType makeType(Tile t, Geometry point) {
         this.point = point;
@@ -22,13 +22,14 @@ public class Polar extends BiomeGen {
         if (inPolarCap()) {
             return BiomeType.ICE_CAP;
         }
-        else if (inTaiga()) {
-            return BiomeType.TAIGA;
-        }
         else if (inTundra()) {
             return BiomeType.TUNDRA;
         }
+        else if (inTaiga()) {
+            return BiomeType.TAIGA;
+        }
         else {
+            System.out.println("Out of bounds!");
             return BiomeType.FIELD;
         }
     }

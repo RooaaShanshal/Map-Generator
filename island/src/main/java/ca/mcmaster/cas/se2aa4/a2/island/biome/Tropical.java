@@ -9,28 +9,25 @@ import org.locationtech.jts.geom.Polygon;
 import java.util.ArrayList;
 
 public class Tropical extends BiomeGen {
-    public final double seaLevelTemp = 18;
+    public final double avgTemperature = 35;
     Geometry point;
     Polygon rainforest, savanna, desert;
 
     public Tropical(Map m) { super(m);}
 
-    public double getSeaLevelTemp() { return seaLevelTemp; }
+    public double getAvgTemperature() { return avgTemperature; }
 
     public BiomeType makeType(Tile t, Geometry point) {
         this.point = point;
         generateWhittaker();
-        if (inRainforest()) {
-            System.out.println("Rainforest!");
-            return BiomeType.RAINFOREST;
+        if (inDesert()) {
+            return BiomeType.DESERT;
         }
         else if (inSavanna()) {
-            System.out.println("Savanna!");
             return BiomeType.SAVANNA;
         }
-        else if (inDesert()) {
-            System.out.println("Desert!");
-            return BiomeType.DESERT;
+        else if (inRainforest()) {
+            return BiomeType.RAINFOREST;
         }
         else {
             System.out.println("Out of bounds!");

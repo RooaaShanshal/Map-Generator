@@ -29,13 +29,14 @@ public class Main {
             map = l.addLakes();
         }
         catch (Exception e){}
-        System.out.println("Start");
         River r = new River(map);
         map = r.notFinished();
-        System.out.println("finish");
-        //Aquifer a = Specification.createAquifer(c, map);
-        //assert a != null;
-        //map = a.setHumidity();
+
+        Aquifer a = Specification.createAquifer(c, map);
+        if (a != null) {
+            map = a.setAquiferVolumes();
+        }
+
         //Soil soil = Specification.implementSoil(c,map);
         //soil.calcHumidity();
 //        Biomes b = Specification.create(c,map);

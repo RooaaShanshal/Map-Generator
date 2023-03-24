@@ -8,7 +8,7 @@ public class Aquifer implements Humidity{
     Tile aquifer;
     Map map;
     Structs.Mesh aMesh;
-    int Volume;
+    double Volume = 100;
 
     public Aquifer(Map m, int numOfAquifers){
         map = m;
@@ -19,7 +19,7 @@ public class Aquifer implements Humidity{
         for(int i = 0; i<numOfAquifers; i++){
             setAquifer();
         }
-        setHumidity();
+       // setHumidity();
     }
 
 
@@ -36,21 +36,26 @@ public class Aquifer implements Humidity{
         map.addToAquifers(aquifer);
     }
 
-    @Override
-    public Map setHumidity() {
-        for(int i = 0; i < map.getAquifers().size(); i++){
+    public Map setAquiferVolumes(){
+        for(int i = 0; i<map.getAquifers().size(); i++){
             Tile t = map.getAquifers().get(i);
-            t.setHumidity(100);
+            setVolume(t);
         }
         return map;
     }
 
+//    @Override
+//    public Map setHumidity() {
+//        for(int i = 0; i < map.getAquifers().size(); i++){
+//            Tile t = map.getAquifers().get(i);
+//            t.setVolume(t.getVolume());
+//        }
+//        return map;
+//    }
+
     @Override
-    public void setVolume() {
-        for(int i = 0; i<map.getAquifers().size(); i++){
-            Tile t = map.getAquifers().get(i);
-            t.setVolume(Volume);
-        }
+    public void setVolume(Tile t) {
+        t.setVolume(Volume);
     }
 
 

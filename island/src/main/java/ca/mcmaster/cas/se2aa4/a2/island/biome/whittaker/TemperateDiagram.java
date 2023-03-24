@@ -8,9 +8,10 @@ import org.locationtech.jts.geom.Polygon;
 import java.util.ArrayList;
 
 public class TemperateDiagram {
-    Coordinate[] forestCoords = new Coordinate[9];
-    Coordinate[] woodlandCoords = new Coordinate[9];
-    Coordinate[] grasslandCoords = new Coordinate[9];
+    final String dataFile = "island/src/main/java/ca/mcmaster/cas/se2aa4/a2/island/biome/whittaker/TemperateData.txt";
+    Coordinate[] forestCoords = new Coordinate[12];
+    Coordinate[] woodlandCoords = new Coordinate[12];
+    Coordinate[] grasslandCoords = new Coordinate[12];
     Polygon forestArea, woodlandArea, grasslandArea;
 
     public TemperateDiagram() {
@@ -22,31 +23,25 @@ public class TemperateDiagram {
     }
 
     public void setCoords() {
-        double[][] yCoords = {{20,75,115,150,185,210},{130,137.5,155,95,45,5},{10,15,45,60,75,85}};
-        double[] xCoords = {0,10,20,30,40,50}; //{-20,-10,0,10,20,30
-        Coordinate origin = new CoordinateXY(0,0);
-        Coordinate ending = new CoordinateXY(50,0);
-        forestCoords[0] = origin;
-        woodlandCoords[0] = origin;
-        grasslandCoords[0] = origin;
-        int i = 0;
-        for (double x: xCoords) {
-            Coordinate fCoord = new CoordinateXY(x,yCoords[0][i]);
-            Coordinate wCoord = new CoordinateXY(x,yCoords[1][i]);
-            Coordinate gCoord = new CoordinateXY(x,yCoords[2][i]);
+        try {
+            Read r = new Read(dataFile);
+            double[] xCoords = r.readData(0);
+            double[] fCoords = r.readData(1);
+            double[] wCoords = r.readData(2);
+            double[] gCoords = r.readData(3);
+            int i = 0;
+            for (double x: xCoords) {
+                Coordinate fCoord = new CoordinateXY(x,fCoords[i]);
+                Coordinate wCoord = new CoordinateXY(x,wCoords[i]);
+                Coordinate gCoord = new CoordinateXY(x,gCoords[i]);
 
-            forestCoords[i+1] = fCoord;
-            woodlandCoords[i+1] = wCoord;
-            grasslandCoords[i+1] = gCoord;
+                forestCoords[i] = fCoord;
+                woodlandCoords[i] = wCoord;
+                grasslandCoords[i] = gCoord;
 
-            i++;
-        }
-        forestCoords[7] = ending;
-        woodlandCoords[7] = ending;
-        grasslandCoords[7] = ending;
-        forestCoords[8] = origin;
-        woodlandCoords[8] = origin;
-        grasslandCoords[8] = origin;
+                i++;
+            }
+        } catch (Exception e) {}
     }
 
     public ArrayList<Polygon> getAreas() {

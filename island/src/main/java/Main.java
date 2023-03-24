@@ -10,6 +10,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Configuration;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.Shapes;
+import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 
 public class Main {
 
@@ -21,8 +22,6 @@ public class Main {
         map = s.makeIsland();
         Altitude t = new Specification(map, c).createAltitude();
         map = t.makeElevation();
-        Biomes b = Specification.create(c,map);
-        map = b.makeBiomes();
         try {
             Lake l = new Specification(map, c).getLake();
             map = l.addLakes();
@@ -32,6 +31,10 @@ public class Main {
         map = r.notFinished();
         //Aquifer a = Specification.createAquifer(c, map);
         //map = a.setHumidity();
+        //Soil soil = Specification.implementSoil(c,map);
+        //soil.calcHumidity();
+        Biomes b = Specification.create(c,map);
+        map = b.makeBiomes();
         Structs.Mesh constructed = new Construct().process(map, aMesh);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
 

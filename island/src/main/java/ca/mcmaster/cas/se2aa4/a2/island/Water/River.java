@@ -8,11 +8,10 @@ import java.util.*;
 
 import static ca.mcmaster.cas.se2aa4.a2.island.map.Type.*;
 
-public class River implements Humidity{
+public class River {
 
     Tile spring;
     Structs.Mesh aMesh;
-
     Structs.Polygon springPoly;
     Tile tile;
     List<Structs.Polygon> polygons;
@@ -192,9 +191,9 @@ public class River implements Humidity{
         return 0;
     }
 
-    @Override
-    public void setVolume(Tile t){
-        t.setVolume(t.getVolume());
-    }
+//    @Override
+//    public void setVolume(Tile t){
+//        t.setVolume(t.getVolume());
+//    }
 
 }

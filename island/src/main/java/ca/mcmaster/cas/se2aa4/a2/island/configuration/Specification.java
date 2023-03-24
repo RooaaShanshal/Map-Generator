@@ -13,7 +13,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.biome.Temperate;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Tropical;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.*;
-//import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
+import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 
 import java.util.HashMap;
 
@@ -27,34 +27,9 @@ public class Specification {
         configuration = c;
     }
 
-    public Lake getLake(){
-        int i = Integer.parseInt(configuration.lake());
-        return new Lakes(map, i);
-    }
-
-    public Shapes createShape() {
-        if(configuration.shape().equals("circle")){
-            return new Circle(map);
-        }
-        if(configuration.shape().equals("rectangle")) {
-            return new Rectangle(map);
-        }
-        if(configuration.shape().equals("triangle")){
-            return new Triangle(map);
-        }
-        if(configuration.shape().equals("plus")){
-            return new Plus(map);
-        }
-        return new Mvp(map);
-    }
-
-    public Altitude createAltitude() {
-        if(configuration.altitude().equals("volcano")){
-            return new Volcano(map);
-        }
-        else {
-            return new Arctic(map);
-        }
+    public static Lake implementLakes(HashMap<String,String> options, Map map) {
+        int i = Integer.parseInt(options.getOrDefault(Configuration.LAKE,"0"));
+        return new Lakes(map,i);
     }
 
     private static final HashMap<String,Class> bindings = new HashMap<>();
@@ -62,10 +37,15 @@ public class Specification {
         bindings.put("polar", Polar.class);
         bindings.put("temperate", Temperate.class);
         bindings.put("tropical", Tropical.class);
+        bindings.put("circle", Circle.class);
+        bindings.put("rectangle", Rectangle.class);
+        bindings.put("triangle", Triangle.class);
+        bindings.put("plus", Plus.class);
+        bindings.put("volcano", Volcano.class);
+        bindings.put("arctic", Aquifer.class);
     }
 
-    public static Biomes create(Configuration configuration, Map map) {
-        HashMap<String,String> options = configuration.export();
+    public static Biomes createBiomes(HashMap<String,String> options, Map map) {
         try {
             Class klass = bindings.get(options.get(Configuration.BIOMES));
             return (Biomes) klass.getDeclaredConstructor(Map.class).newInstance(map);
@@ -74,18 +54,37 @@ public class Specification {
         }
     }
 
+    public static Shapes createShapes(HashMap<String,String> options, Map map) {
+        try {
+            Class klass = bindings.get(options.get(Configuration.SHAPE));
+            return (Shapes) klass.getDeclaredConstructor(Map.class).newInstance(map);
+        } catch (Exception e) {
+            return new Circle(map);
+        }
+    }
+
+    public static Altitude createAltitude(HashMap<String,String> options, Map map) {
+        try {
+            Class klass = bindings.get(options.get(Configuration.ALTITUDE));
+            return (Altitude) klass.getDeclaredConstructor(Map.class).newInstance(map);
+        } catch (Exception e) {
+            return new Arctic(map);
+        }
+    }
+
     public static void createRiver(Configuration configuration, Map map){
 
     }
 
-    public static Aquifer createAquifer(Configuration configuration, Map map){
-        int i = Integer.parseInt(configuration.aquifer());
-        return new Aquifer(map, i);
+    public static Aquifer createAquifer(HashMap<String,String> options, Map map) {
+        String num = options.getOrDefault(Configuration.AQUIFER,"0");
+        System.out.println("Num: "+num);
+        int i = Integer.parseInt(num);
+        return new Aquifer(map,i);
     }
 
-//    public static Soil implementSoil(Configuration configuration, Map map) {
-//        HashMap<String,String> options = configuration.export();
-//        String profile = options.getOrDefault(Configuration.SOIL,"mild");
-//        return new Soil(map,profile);
-//    }
+    public static Soil implementSoil(HashMap<String,String> options, Map map) {
+        String profile = options.getOrDefault(Configuration.SOIL,"mild");
+        return new Soil(map,profile);
+    }
 }

@@ -1,8 +1,7 @@
 package ca.mcmaster.cas.se2aa4.a2.island.export;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
-import ca.mcmaster.cas.se2aa4.a2.island.color.Color;
-import ca.mcmaster.cas.se2aa4.a2.island.color.Debug;
+import ca.mcmaster.cas.se2aa4.a2.island.color.*;
 import ca.mcmaster.cas.se2aa4.a2.island.color.Elevation;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 
@@ -20,14 +19,14 @@ public class Construct {
             pc.addProperties(p);
             clone.addPolygons(pc);
         }
-//        for(int i = 0; i < aMap.getRivers().size(); i++) {
-//            Structs.Vertex v = aMap.getRivers().get(i);
-//            Structs.Vertex.Builder pc = Structs.Vertex.newBuilder(v);
-//            String color = new Color().extractColor(v);
-//            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
-//            pc.addProperties(p);
-//            clone.addVertices(pc);
-//        }
+        for(int i = 0; i < aMap.getRivers().size(); i++) {
+            Structs.Segment s = aMap.getRivers().get(i);
+            Structs.Segment.Builder pc = Structs.Segment.newBuilder(s);
+            String color = new Debug().extractColor(s);
+            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
+            pc.addProperties(p);
+            clone.addSegments(pc);
+        }
         return clone.build();
     }
 }

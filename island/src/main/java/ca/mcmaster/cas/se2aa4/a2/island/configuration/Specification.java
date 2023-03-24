@@ -77,10 +77,10 @@ public class Specification {
 
     }
 
-    public static Aquifer createAquifer(Configuration configuration, Map map){
-        if(configuration.aquifer() != 0){
-            return new Aquifer(map, configuration.aquifer());
-        }
-        return null;
-    }
+//    public static Aquifer createAquifer(Configuration configuration, Map map){
+//        if(configuration.aquifer() != 0){
+//            return new Aquifer(map, configuration.aquifer());
+//        }
+//        return null;
+//    }
 }

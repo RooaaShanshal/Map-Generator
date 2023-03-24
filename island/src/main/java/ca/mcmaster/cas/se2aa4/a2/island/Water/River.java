@@ -54,8 +54,7 @@ public class River implements Humidity{
             double e = t.getElevation();
             if(min >= e){
                 if(isNeighbor(t.getPolygon())){
-                    shareV(t);
-                    if(!exists()) {
+                    if(!exists(sharedV(t))) {
                         b = true;
                         min = e;
                         minT = t;
@@ -71,6 +70,34 @@ public class River implements Humidity{
             tile = minT;
         }
         return b;
+    }
+
+    public Structs.Vertex sharedV(Tile t){
+        Structs.Polygon p1 = t.getPolygon();
+        for(int i = 0; i<p1.getSegmentIdxsCount(); i++){
+            Structs.Segment s = aMesh.getSegments(p1.getSegmentIdxs(i));
+            int v1 = s.getV1Idx();
+            int v2 = s.getV2Idx();
+            if(equals(first_vertex, aMesh.getVertices(v1))){
+                return aMesh.getVertices(v2);
+            }
+
+            if(equals(first_vertex, aMesh.getVertices(v2))){
+                return aMesh.getVertices(v1);
+            }
+        }
+        return aMesh.getVertices(0);
+    }
+
+    public boolean exists(Structs.Vertex v){
+        for(Structs.Segment s : map.getRivers()){
+            Structs.Vertex v1 = map.getM().getVertices(s.getV1Idx());
+            Structs.Vertex v2 = map.getM().getVertices(s.getV2Idx());
+            if(equals(v1, v) || equals(v2, v)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean exists(){

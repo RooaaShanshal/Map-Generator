@@ -13,7 +13,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.biome.Temperate;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Tropical;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.*;
-import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
+//import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 
 import java.util.HashMap;
 
@@ -85,9 +85,9 @@ public class Specification {
         return null;
     }
 
-    public static Soil implementSoil(Configuration configuration, Map map) {
-        HashMap<String,String> options = configuration.export();
-        String profile = options.getOrDefault(Configuration.SOIL,"mild");
-        return new Soil(map,profile);
-    }
+//    public static Soil implementSoil(Configuration configuration, Map map) {
+//        HashMap<String,String> options = configuration.export();
+//        String profile = options.getOrDefault(Configuration.SOIL,"mild");
+//        return new Soil(map,profile);
+//    }
 }

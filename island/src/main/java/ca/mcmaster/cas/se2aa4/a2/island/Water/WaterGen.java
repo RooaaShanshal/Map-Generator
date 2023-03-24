@@ -2,38 +2,39 @@ package ca.mcmaster.cas.se2aa4.a2.island.Water;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.CoordinateXY;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.GeometryFactory;
 
+import java.util.ArrayList;
 import java.util.List;
 
 abstract public class WaterGen implements Humidity{
     Map map;
-    Structs.Mesh aMesh;
+    ArrayList<Tile> land;
+    GeometryFactory geometryFactory = new GeometryFactory();
 
     public WaterGen(Map m){
         map = m;
-    }
-    public Map setHumidity(){
-        return map;
+        land = map.getLands();
     }
 
-    public int getRandomNumber(int min, int max) {
-        return (int) ((Math.random() * (max - min)) + min);
-    }
-
-    public Structs.Polygon getRandomPoly(){
-        int i = getRandomNumber(0, aMesh.getPolygonsCount());
-        return aMesh.getPolygons(i);
-    }
-
-    public List<Structs.Vertex> returnVertices(Structs.Polygon poly){
-        List<Integer> polySegsIdx = poly.getSegmentIdxsList();
-        List<Structs.Vertex> polyVertices = null;
-        for(int i = polySegsIdx.get(0); i<polySegsIdx.size(); i++){
-            polyVertices.add(aMesh.getVertices(i));
-        }
-
-        return polyVertices;
-
-    }
+//    public Map makeWater(){
+//        for(Tile t : land){
+//            double humidity = t.getHumidity();
+//            double elevation = t.getElevation();
+//            Geometry point = setPoint(humidity,temperature);
+//
+//        }
+//    }
+//    public Geometry setPoint(double humidity) {
+//        Coordinate coord = new CoordinateXY(humidity);
+//        return geometryFactory.createPoint(coord);
+//    }
+//    public Map setHumidity(){
+//        return map;
+//    }
 
 }

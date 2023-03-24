@@ -13,6 +13,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.biome.Temperate;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Tropical;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.*;
+import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 
 import java.util.HashMap;
 
@@ -77,10 +78,16 @@ public class Specification {
 
     }
 
-//    public static Aquifer createAquifer(Configuration configuration, Map map){
-//        if(configuration.aquifer() != 0){
-//            return new Aquifer(map, configuration.aquifer());
-//        }
-//        return null;
-//    }
+    public static Aquifer createAquifer(Configuration configuration, Map map){
+        if(configuration.aquifer() != 0){
+            return new Aquifer(map, configuration.aquifer());
+        }
+        return null;
+    }
+
+    public static Soil implementSoil(Configuration configuration, Map map) {
+        HashMap<String,String> options = configuration.export();
+        String profile = options.getOrDefault(Configuration.SOIL,"mild");
+        return new Soil(map,profile);
+    }
 }

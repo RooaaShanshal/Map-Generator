@@ -20,19 +20,15 @@ public class Polar extends BiomeGen {
         this.point = point;
         generateWhittaker();
         if (inPolarCap()) {
-            //System.out.println("Polar caps!");
             return BiomeType.ICE_CAP;
         }
         else if (inTaiga()) {
-            //System.out.println("Taiga!");
             return BiomeType.TAIGA;
         }
         else if (inTundra()) {
-            //System.out.println("Tundra!");
             return BiomeType.TUNDRA;
         }
         else {
-            //System.out.println("Out of bounds!");
             return BiomeType.FIELD;
         }
     }

@@ -17,6 +17,7 @@ public class Configuration {
     public static final String SOIL = "h";
     public static final String RIVER = "r";
     public static final String AQUIFER = "aq";
+    public static final String SEED = "seed";
 
 
     private CommandLine cli;
@@ -75,6 +76,7 @@ public class Configuration {
         options.addOption(new Option(LAKE, true, "Maximum number of lakes"));
         options.addOption(new Option(RIVER, true, "Number of rivers"));
         options.addOption(new Option(AQUIFER, true, "number of aquifers"));
+        options.addOption(new Option(SEED,true,"Seed to regenerate island"));
         return options;
     }
 

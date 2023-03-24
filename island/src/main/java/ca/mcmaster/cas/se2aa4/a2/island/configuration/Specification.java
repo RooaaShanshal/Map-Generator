@@ -78,7 +78,7 @@ public class Specification {
 
     public static Aquifer createAquifer(HashMap<String,String> options, Map map) {
         String num = options.getOrDefault(Configuration.AQUIFER,"0");
-        System.out.println("Num: "+num);
+        //System.out.println("Num: "+num);
         int i = Integer.parseInt(num);
         return new Aquifer(map,i);
     }

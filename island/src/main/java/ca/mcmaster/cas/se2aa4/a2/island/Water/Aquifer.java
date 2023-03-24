@@ -19,7 +19,8 @@ public class Aquifer implements Humidity{
         for(int i = 0; i<numOfAquifers; i++){
             setAquifer();
         }
-        setHumidity();
+        setAquiferVolumes();
+       // setHumidity();
     }
 
 
@@ -36,18 +37,25 @@ public class Aquifer implements Humidity{
         map.addToAquifers(aquifer);
     }
 
-    @Override
-    public Map setHumidity() {
-        for(int i = 0; i < map.getAquifers().size(); i++){
+    public void setAquiferVolumes(){
+        for(int i = 0; i<map.getAquifers().size(); i++){
             Tile t = map.getAquifers().get(i);
-            t.setVolume(100);
+            setVolume(t);
         }
-        return map;
     }
+
+//    @Override
+//    public Map setHumidity() {
+//        for(int i = 0; i < map.getAquifers().size(); i++){
+//            Tile t = map.getAquifers().get(i);
+//            t.setVolume(t.getVolume());
+//        }
+//        return map;
+//    }
 
     @Override
     public void setVolume(Tile t) {
-        t.setVolume(Volume);
+        t.setVolume(t.getVolume());
     }
 
 

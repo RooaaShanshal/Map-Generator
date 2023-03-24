@@ -9,7 +9,7 @@ import java.util.*;
 
 import static ca.mcmaster.cas.se2aa4.a2.island.map.Type.*;
 
-public class River{
+public class River implements Humidity{
 
     Tile spring;
     Structs.Mesh aMesh;
@@ -167,6 +167,11 @@ public class River{
             }
         }
         return 0;
+    }
+
+    @Override
+    public void setVolume(Tile t){
+        t.setVolume(t.getVolume());
     }
 
 }

@@ -13,6 +13,8 @@ public class Map {
     ArrayList<Tile> oceans, lands, aquifers, sandsO, sandsL, lakes, biomes;
     ArrayList<Structs.Segment> rivers;
 
+    ArrayList<Segment> islandRivers;
+
 
     public Map(Structs.Mesh m){
         this.m = m;
@@ -56,6 +58,11 @@ public class Map {
     public ArrayList<Tile> getLakes() { return lakes; }
     public ArrayList<Structs.Segment> getRivers() { return rivers; }
 
+    public ArrayList<Segment> getSegRivers() {
+        islandRivers = getIslandSegments(rivers);
+        return islandRivers;
+    }
+
     public void addToOceans(Tile t){
         oceans.add(t);
     }
@@ -98,6 +105,15 @@ public class Map {
                 t.setNeighbor(tn);
             }
         }
+    }
+
+    public ArrayList<Segment> getIslandSegments(ArrayList<Structs.Segment> segList){
+        ArrayList<Segment> islandSeg = new ArrayList<>();
+        for(Structs.Segment seg : segList){
+            Segment segment = new Segment(seg);
+            islandSeg.add(segment);
+        }
+        return islandSeg;
     }
 
 }

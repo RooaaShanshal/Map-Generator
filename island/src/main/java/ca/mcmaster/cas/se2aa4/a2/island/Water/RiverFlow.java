@@ -3,10 +3,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.Water;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Segment;
-import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
-
 import java.util.ArrayList;
-import java.util.List;
 
 public class RiverFlow {
     Structs.Mesh aMesh;
@@ -36,10 +33,6 @@ public class RiverFlow {
         }
         return r1;
     }
-
-//    public Segment makeSeg(Structs.Segment segment){
-//        return new Segment(segment);
-//    }
 
     public void mergeVolume(Segment r1, Segment r2){
         if(checkMergeRivers(r1, r2)){

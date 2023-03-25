@@ -8,21 +8,40 @@ import java.util.List;
 public class Segment {
 
     Tile tile;
-    Type t;
-    Boolean b;
-    Structs.Segment segment;
-    List<Integer> tileSegmentsIdx = new ArrayList<>();
-
-    public void getTileSegmentsIdx(){
-        tileSegmentsIdx.addAll(tile.polygon.getSegmentIdxsList());
+    Type type;
+    int V1Idx;
+    int V2Idx;
+    double volume;
+    Boolean river;
+    public Segment(Structs.Segment segment){
+        V1Idx = segment.getV1Idx();
+        V2Idx = segment.getV2Idx();
+        volume = 100;
+        river = false;
     }
 
-    public void setBoolean(Segment seg){
-        b = true;
+    public void setVolume(double v){volume = v;}
+    public double getVolume() {return volume;}
+
+    public Boolean isRiver(Segment seg){
+        return river;
     }
 
-    public Segment(boolean river){
+    public int getV1Idx(){
+        return V1Idx;
+    }
+
+    public int getV2Idx(){
+        return V2Idx;
+    }
+
+    public void setType(Type type){
+        this.type = type;
         river = true;
+    }
+
+    public Type getType(){
+        return type;
     }
 
 

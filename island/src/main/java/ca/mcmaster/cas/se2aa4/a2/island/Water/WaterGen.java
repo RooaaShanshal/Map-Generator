@@ -21,20 +21,5 @@ abstract public class WaterGen {
         land = map.getLands();
     }
 
-//    public Map makeWater(){
-//        for(Tile t : land){
-//            double humidity = t.getHumidity();
-//            double elevation = t.getElevation();
-//            Geometry point = setPoint(humidity,temperature);
-//
-//        }
-//    }
-//    public Geometry setPoint(double humidity) {
-//        Coordinate coord = new CoordinateXY(humidity);
-//        return geometryFactory.createPoint(coord);
-//    }
-//    public Map setHumidity(){
-//        return map;
-//    }
 
 }

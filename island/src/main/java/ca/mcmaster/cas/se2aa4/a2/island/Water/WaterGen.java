@@ -11,7 +11,7 @@ import org.locationtech.jts.geom.GeometryFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-abstract public class WaterGen implements Humidity{
+abstract public class WaterGen {
     Map map;
     ArrayList<Tile> land;
     GeometryFactory geometryFactory = new GeometryFactory();

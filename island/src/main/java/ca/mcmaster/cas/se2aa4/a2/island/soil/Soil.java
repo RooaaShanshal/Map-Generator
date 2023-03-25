@@ -4,7 +4,6 @@ import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class Soil {
@@ -80,13 +79,11 @@ public class Soil {
         double d;
         double min = 0;
         double absorption = 0;
-        for (ArrayList<Structs.Segment> rivers : map.getRivers()) {
-            for(Structs.Segment river : rivers) {
-                d = distanceRiver(t, river);
-                if (min == 0 || d < min) {
-                    min = d;
-                    absorption += calcSoilAbsorption(d, t.getVolume());
-                }
+        for (Structs.Segment river : map.getRivers()) {
+            d = distanceRiver(t, river);
+            if (min == 0 || d < min) {
+                min = d;
+                absorption += calcSoilAbsorption(d, t.getVolume());
             }
         }
         return absorption;

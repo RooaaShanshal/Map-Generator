@@ -32,7 +32,9 @@ public class RiverGen {
         do{
             b = getNextTile();
         }while(b && length < max);
-        map.addToRivers(river_seg);
+        for(Structs.Segment s : river_seg) {
+            map.addToRivers(s);
+        }
         return map;
     }
     public void printInformation(Tile t){
@@ -127,13 +129,11 @@ public class RiverGen {
         boolean b1 = false, b2 = false;
         Structs.Vertex v = aMesh.getVertices(idx);
         Structs.Vertex first = aMesh.getVertices(first_vertex_idx);
-        for(ArrayList<Structs.Segment> segments : map.getRivers()){
-            for(Structs.Segment s : segments) {
-                Structs.Vertex v1 = aMesh.getVertices(s.getV1Idx());
-                Structs.Vertex v2 = aMesh.getVertices(s.getV2Idx());
-                if(equals(v1, v) || equals(v2, v)) b1 = true;
-                if(equals(v1, first) || equals(v2, first)) b2 = true;
-            }
+        for(Structs.Segment s : map.getRivers()){
+            Structs.Vertex v1 = aMesh.getVertices(s.getV1Idx());
+            Structs.Vertex v2 = aMesh.getVertices(s.getV2Idx());
+            if(equals(v1, v) || equals(v2, v)) b1 = true;
+            if(equals(v1, first) || equals(v2, first)) b2 = true;
         }
         return b1 && b2;
     }

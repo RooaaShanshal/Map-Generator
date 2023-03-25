@@ -2,6 +2,8 @@ package ca.mcmaster.cas.se2aa4.a2.island.configuration;
 
 
 import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
+import ca.mcmaster.cas.se2aa4.a2.island.Water.River;
+import ca.mcmaster.cas.se2aa4.a2.island.Water.RiverGen;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;
@@ -25,11 +27,6 @@ public class Specification {
     public Specification(Map m, Configuration c){
         map = m;
         configuration = c;
-    }
-
-    public static Lake implementLakes(HashMap<String,String> options, Map map) {
-        int i = Integer.parseInt(options.getOrDefault(Configuration.LAKE,"0"));
-        return new Lakes(map,i);
     }
 
     private static final HashMap<String,Class> bindings = new HashMap<>();
@@ -72,14 +69,18 @@ public class Specification {
         }
     }
 
-    public static void createRiver(Configuration configuration, Map map){
+    public static Lake createLakes(HashMap<String,String> options, Map map) {
+        int i = Integer.parseInt(options.getOrDefault(Configuration.LAKE,"0"));
+        return new Lakes(map,i);
+    }
 
+    public static River createRiver(HashMap<String,String> options, Map map){
+        int i = Integer.parseInt(options.getOrDefault(Configuration.RIVER,"0"));
+        return new River(i);
     }
 
     public static Aquifer createAquifer(HashMap<String,String> options, Map map) {
-        String num = options.getOrDefault(Configuration.AQUIFER,"0");
-        //System.out.println("Num: "+num);
-        int i = Integer.parseInt(num);
+        int i = Integer.parseInt(options.getOrDefault(Configuration.AQUIFER,"0"));
         return new Aquifer(map,i);
     }
 

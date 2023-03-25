@@ -28,7 +28,7 @@ public class Color extends ColorGen{
                 default -> colorCode = l;
             }
         }
-        /*if (t.equals(Type.LAND)) {
+        if (t.equals(Type.LAND)) {
             //System.out.println("Printing biomes!");
             BiomeType bt = tile.getBiome();
             switch (bt) {
@@ -43,7 +43,7 @@ public class Color extends ColorGen{
                 case GRASSLAND -> colorCode = 218 + "," + 165 + "," + 32 + "," + 255;
                 default -> colorCode = 154 + "," + 205 + "," + 50 + "," + 255;
             }
-        }*/
+        }
         return colorCode;
     }
 }

@@ -1,6 +1,7 @@
 import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.Water.River;
+import ca.mcmaster.cas.se2aa4.a2.island.Water.RiverGen;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Biomes;
 import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
@@ -25,16 +26,16 @@ public class Main {
         map = s.makeIsland();
         Altitude t = Specification.createAltitude(options,map);
         map = t.makeElevation();
-        Lake l = Specification.implementLakes(options,map);
+        Lake l = Specification.createLakes(options,map);
         map = l.addLakes();
-        River r = new River(map);
-        map = r.notFinished();
+        River r = Specification.createRiver(options,map);
+        map = r.createRivers(map);
         Aquifer a = Specification.createAquifer(options, map);
         map = a.setAquiferVolumes();
-        //Soil soil = Specification.implementSoil(options,map);
-        //soil.calcHumidity();
-//        Biomes b = Specification.create(options,map);
-//        map = b.makeBiomes();
+        Soil soil = Specification.implementSoil(options,map);
+        soil.calcHumidity();
+        Biomes b = Specification.createBiomes(options,map);
+        map = b.makeBiomes();
         Structs.Mesh constructed = new Construct().process(map, aMesh);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
 

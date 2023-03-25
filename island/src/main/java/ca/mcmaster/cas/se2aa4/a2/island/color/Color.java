@@ -21,10 +21,9 @@ public class Color extends ColorGen{
         if (t.equals(Type.LAND)) {
             BiomeType bt = tile.getBiome();
             switch (bt) {
-                //case ICE_CAP -> colorCode = 240 + "," + 255 + "," + 255 + "," + 255;
-                case ICE_CAP -> colorCode = elevation + "," + (100+elevation) + "," + 255 + "," + 255;
-                case TUNDRA -> colorCode = 220 + "," + 42 + "," + 48 + "," + 255;
-                case TAIGA -> colorCode = 85 + "," + 107 + "," + 47 + "," + 255;
+                case ICE_CAP -> colorCode = Math.abs(255-5*elevation) + "," + 255 + "," + 255 + "," + 255;
+                case TUNDRA -> colorCode = 255 + "," + Math.abs(255-5*elevation) + "," + Math.abs(255-5*elevation) + "," + 255;
+                case TAIGA -> colorCode = 145 + "," + Math.abs(255-5*elevation) + "," + (int)Math.abs(255-8.75*elevation) + "," + 255;
                 case RAINFOREST -> colorCode = 31 + "," + 146 + "," + 18 + "," + 255;
                 case SAVANNA -> colorCode = 128 + "," + 128 + "," + 0 + "," + 255;
                 case DESERT -> colorCode = 255 + "," + 215 + "," + 0 + "," + 255;

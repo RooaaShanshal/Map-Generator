@@ -15,7 +15,7 @@ public class Color extends ColorGen{
         switch (t) {
             case LAKE -> colorCode = 153 + "," + 204 + "," + 255 + "," + 255;
             case SAND -> colorCode = 255 + "," + 255 + "," + 204 + "," + 255;
-            case OCEAN -> colorCode = 0 + "," + 0 + "," + 100 + "," + 255;
+            case OCEAN -> colorCode = 0 + "," + 84 + "," + 119 + "," + 255;
             default -> colorCode = l;
         }
         if (t.equals(Type.LAND)) {

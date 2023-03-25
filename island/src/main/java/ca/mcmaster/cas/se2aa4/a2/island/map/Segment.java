@@ -13,13 +13,16 @@ public class Segment {
     Structs.Segment segment;
     List<Integer> tileSegmentsIdx = new ArrayList<>();
 
+    double volume;
+
     public void getTileSegmentsIdx(){
         tileSegmentsIdx.addAll(tile.polygon.getSegmentIdxsList());
     }
 
-    public void setBoolean(Segment seg){
-        b = true;
-    }
+    public void setVolume(double v){ volume = v;}
+    public double getVolume() { return volume;}
+
+
 
     public Segment(boolean river){
         river = true;

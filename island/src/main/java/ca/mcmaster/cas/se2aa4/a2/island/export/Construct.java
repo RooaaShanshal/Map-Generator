@@ -21,12 +21,14 @@ public class Construct {
             clone.addPolygons(pc);
         }
         for(int i = 0; i < aMap.getRivers().size(); i++) {
-            Structs.Segment s = aMap.getRivers().get(i);
-            Structs.Segment.Builder pc = Structs.Segment.newBuilder(s);
-            String color = c.extractColor(s);
-            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
-            pc.addProperties(p);
-            clone.addSegments(pc);
+            for(int j = 0; j<aMap.getRivers().get(i).size(); j++) {
+                Structs.Segment s = aMap.getRivers().get(i).get(j);
+                Structs.Segment.Builder pc = Structs.Segment.newBuilder(s);
+                String color = c.extractColor(s);
+                Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
+                pc.addProperties(p);
+                clone.addSegments(pc);
+            }
         }
         return clone.build();
     }

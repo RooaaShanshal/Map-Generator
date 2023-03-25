@@ -1,7 +1,6 @@
 package ca.mcmaster.cas.se2aa4.a2.island.Water;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
-import ca.mcmaster.cas.se2aa4.a2.island.lake.Lake;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 
@@ -13,6 +12,7 @@ public class RiverGen {
     Structs.Mesh aMesh;
     Tile tile;
     List<Structs.Polygon> polygons;
+    ArrayList<Structs.Segment> river_seg;
     Map map;
     final int max = 30;
     int length, first_vertex_idx, second_vertex_idx;
@@ -25,16 +25,16 @@ public class RiverGen {
         int i = r.nextInt(map.getLands().size());
         tile = map.getLands().get(i);
         first_vertex_idx = aMesh.getSegments(tile.getPolygon().getSegmentIdxs(0)).getV1Idx();
+        river_seg = new ArrayList<>();
     }
     public Map createRiver(){
         boolean b;
         do{
             b = getNextTile();
         }while(b && length < max);
-
+        map.addToRivers(river_seg);
         return map;
     }
-
     public void printInformation(Tile t){
         System.out.println("-------------------Tile Information -------------------");
         System.out.println("Elevation: " + t.getElevation());
@@ -43,16 +43,12 @@ public class RiverGen {
             Structs.Segment segment = aMesh.getSegments(s);
             System.out.println(segment);
         }
-
     }
     public Boolean getNextTile(){
-        System.out.println("First index : " + first_vertex_idx);
-        //printInformation(tile);
         double min = tile.getElevation();
         Tile minT = tile;
         boolean b = false;
         for(Tile t : tile.getNeighbors()){
-            //printInformation(t);
             double e = t.getElevation();
             if(min >= e){
                 for(int i : getNeighbor(t.getPolygon())){
@@ -86,7 +82,7 @@ public class RiverGen {
         length++;
         Structs.Segment s = Structs.Segment.newBuilder().setV1Idx(first_vertex_idx).setV2Idx(second_vertex_idx).build();
         first_vertex_idx = second_vertex_idx;
-        map.addToRivers(s);
+        river_seg.add(s);
         tile = t;
     }
 
@@ -116,15 +112,38 @@ public class RiverGen {
     }
 
     public boolean exists(int idx){
-        Structs.Vertex second_vertex = aMesh.getVertices(idx);
-        for(Structs.Segment s : map.getRivers()){
+        Structs.Vertex v = aMesh.getVertices(idx);
+        for(Structs.Segment s : river_seg){
             Structs.Vertex v1 = aMesh.getVertices(s.getV1Idx());
             Structs.Vertex v2 = aMesh.getVertices(s.getV2Idx());
-            if(equals(v1, second_vertex) || equals(v2, second_vertex)){
+            if(equals(v1, v) || equals(v2, v)){
                 return true;
             }
         }
-        return false;
+        return existsSegment(idx);
+    }
+
+    public boolean existsSegment(int idx){
+        boolean b1 = false, b2 = false;
+        Structs.Vertex v = aMesh.getVertices(idx);
+        Structs.Vertex first = aMesh.getVertices(first_vertex_idx);
+        for(ArrayList<Structs.Segment> segments : map.getRivers()){
+            for(Structs.Segment s : segments) {
+                Structs.Vertex v1 = aMesh.getVertices(s.getV1Idx());
+                Structs.Vertex v2 = aMesh.getVertices(s.getV2Idx());
+                if(equals(v1, v) || equals(v2, v)) b1 = true;
+                if(equals(v1, first) || equals(v2, first)) b2 = true;
+            }
+        }
+        return b1 && b2;
+    }
+
+    public boolean equals(Structs.Segment s1, Structs.Segment s2){
+        Structs.Vertex v1_1 = aMesh.getVertices(s1.getV1Idx());
+        Structs.Vertex v1_2 = aMesh.getVertices(s1.getV2Idx());
+        Structs.Vertex v2_1 = aMesh.getVertices(s2.getV1Idx());
+        Structs.Vertex v2_2 = aMesh.getVertices(s2.getV2Idx());
+        return (equals(v1_1, v2_1) && equals(v1_2, v2_2)) || (equals(v1_1, v2_2) && equals(v1_2, v2_1));
     }
     public ArrayList<Integer> getNeighbor(Structs.Polygon p){
         ArrayList<Integer> vertex_idx = new ArrayList<>();

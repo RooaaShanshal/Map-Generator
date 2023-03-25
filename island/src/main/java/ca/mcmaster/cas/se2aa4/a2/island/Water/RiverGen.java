@@ -3,6 +3,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.Water;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 
 import java.util.*;
 
@@ -15,12 +16,14 @@ public class RiverGen {
     Map map;
     final int max = 30;
     int length, first_vertex_idx, second_vertex_idx;
-    public RiverGen(Map m){
+    Randomness rd;
+    public RiverGen(Map m, Randomness rd){
         length = 0;
         map = m;
         aMesh = map.getM();
         polygons = aMesh.getPolygonsList();
-        int i = getRandomNumber(0, map.getLands().size()-1);
+        this.rd = rd;
+        int i = rd.randomInt(0, map.getLands().size() - 1);
         tile = map.getLands().get(i);
         first_vertex_idx = aMesh.getSegments(tile.getPolygon().getSegmentIdxs(0)).getV1Idx();
     }

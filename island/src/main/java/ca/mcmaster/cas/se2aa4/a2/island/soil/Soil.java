@@ -39,7 +39,7 @@ public class Soil {
     public double calcSoilAbsorption(double distance, double volume) {
         if (distance == 0)
             return volume*coefficient;
-        return (distance + volume)*coefficient;
+        return (distance/volume)*coefficient;
     }
     public double getAbsorptionLake(Tile t){
         if (map.getLakes().isEmpty())
@@ -51,8 +51,8 @@ public class Soil {
             d = distance(t, lake);
             if (min == 0 || d < min) {
                 min = d;
+                absorption += calcSoilAbsorption(d,t.getVolume());
             }
-            absorption += calcSoilAbsorption(d,t.getVolume());
         }
         return absorption;
     }
@@ -66,8 +66,8 @@ public class Soil {
             d = distance(t, aquifer);
             if (min == 0 || d < min) {
                 min = d;
+                absorption += calcSoilAbsorption(d,t.getVolume());
             }
-            absorption += calcSoilAbsorption(d,t.getVolume());
         }
         return absorption;
     }
@@ -81,8 +81,8 @@ public class Soil {
             d = distanceRiver(t, river);
             if (min == 0 || d < min) {
                 min = d;
+                absorption += calcSoilAbsorption(d,t.getVolume());
             }
-            absorption += calcSoilAbsorption(d,t.getVolume());
         }
         return absorption;
     }

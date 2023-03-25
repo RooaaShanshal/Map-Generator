@@ -10,13 +10,16 @@ public class RiverFlow {
     Map map;
     ArrayList<Segment> rivers;
 
-    public RiverFlow(Structs.Mesh m, Map map, Segment r1, Segment r2){
-        this.map = map;
-        aMesh = map.getM();
-        rivers = map.getSegRivers();
-        mergeVolume(r1, r2);
+//    public RiverFlow(Structs.Mesh m, Map map, Segment r1, Segment r2){
+//        this.map = map;
+//        aMesh = map.getM();
+//        rivers = map.getSegRivers();
+//        mergeVolume(r1, r2);
+//
+//    }
 
-    }
+    //rivers = map.getSegRivers(); to get arraylist of island segments of river
+    //mergeVolume(r1, r2)
 
     public Boolean checkMergeRivers(Segment r1, Segment r2){
         Structs.Vertex r1_v2 = aMesh.getVertices(r1.getV2Idx());

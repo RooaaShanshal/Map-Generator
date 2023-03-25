@@ -13,6 +13,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.biome.Polar;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Temperate;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Tropical;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.*;
 import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 
@@ -59,23 +60,23 @@ public class Specification {
         }
     }
 
-    public static Altitude createAltitude(HashMap<String,String> options, Map map) {
+    public static Altitude createAltitude(HashMap<String,String> options, Map map, Randomness rd) {
         try {
             Class klass = bindings.get(options.get(Configuration.ALTITUDE));
-            return (Altitude) klass.getDeclaredConstructor(Map.class).newInstance(map);
+            return (Altitude) klass.getDeclaredConstructor(Map.class,Randomness.class).newInstance(map,rd);
         } catch (Exception e) {
             return new Arctic(map);
         }
     }
 
-    public static Lake createLakes(HashMap<String,String> options, Map map) {
+    public static Lake createLakes(HashMap<String,String> options, Map map, Randomness rd) {
         int i = Integer.parseInt(options.getOrDefault(Configuration.LAKE,"0"));
-        return new Lakes(map,i);
+        return new Lakes(map,i,rd);
     }
 
-    public static River createRiver(HashMap<String,String> options, Map map){
+    public static River createRiver(HashMap<String,String> options, Map map, Randomness rd){
         int i = Integer.parseInt(options.getOrDefault(Configuration.RIVER,"0"));
-        return new River(i);
+        return new River(map,i,rd);
     }
 
     public static Aquifer createAquifer(HashMap<String,String> options, Map map) {
@@ -86,5 +87,10 @@ public class Specification {
     public static Soil implementSoil(HashMap<String,String> options, Map map) {
         String profile = options.getOrDefault(Configuration.SOIL,"mild");
         return new Soil(map,profile);
+    }
+
+    public static Randomness getRandom(HashMap<String,String> options) {
+        String seed = options.getOrDefault(Configuration.SEED,"");
+        return new Randomness(seed);
     }
 }

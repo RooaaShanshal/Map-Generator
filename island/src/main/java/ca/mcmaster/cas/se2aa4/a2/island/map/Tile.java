@@ -2,6 +2,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.map;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.BiomeType;
+import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,12 +20,14 @@ public class Tile {
     BiomeType biome;
     int max = 25;
     int min = 15;
-    public Tile(Structs.Mesh m, Structs.Polygon p){
+    Randomness rd;
+    public Tile(Structs.Mesh m, Structs.Polygon p, Randomness rd){
         centroid = m.getVertices(p.getCentroidIdx());
         x = centroid.getX();
         y = centroid.getY();
         elevation = 20;
         polygon = p;
+        this.rd = rd;
     }
 
     public List<Tile> getNeighbors(){

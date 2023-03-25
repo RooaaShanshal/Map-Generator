@@ -79,7 +79,6 @@ public class RiverGen {
                 }
             }
         }
-        b = sharesWithWater(second_vertex_idx, tile);
         return b;
     }
 

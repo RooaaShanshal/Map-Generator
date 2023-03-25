@@ -17,12 +17,13 @@ public class Tile {
     double volume;
     double humidity;
     BiomeType biome;
-
+    int max = 25;
+    int min = 15;
     public Tile(Structs.Mesh m, Structs.Polygon p){
         centroid = m.getVertices(p.getCentroidIdx());
         x = centroid.getX();
         y = centroid.getY();
-        elevation = 0;
+        elevation = 1;
         polygon = p;
     }
 
@@ -61,6 +62,12 @@ public class Tile {
 
     public void setType(Type t){
         type = t;
+        if(t.equals(Type.OCEAN)){
+            setElevation(0);
+        }
+        if(t.equals(Type.LAND)){
+            setElevation(Math.floor(Math.random() *(max - min + 1) + min));
+        }
     }
 
     public Type getType(){

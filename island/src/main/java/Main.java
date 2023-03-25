@@ -1,6 +1,7 @@
 import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.Water.River;
+import ca.mcmaster.cas.se2aa4.a2.island.Water.RiverGen;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Biomes;
 import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
@@ -28,7 +29,7 @@ public class Main {
         Lake l = Specification.createLakes(options,map);
         map = l.addLakes();
         River r = Specification.createRiver(options,map);
-        map = r.create();
+        map = r.createRivers(map);
         Aquifer a = Specification.createAquifer(options, map);
         map = a.setAquiferVolumes();
         Soil soil = Specification.implementSoil(options,map);

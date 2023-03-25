@@ -3,6 +3,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.configuration;
 
 import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.Water.River;
+import ca.mcmaster.cas.se2aa4.a2.island.Water.RiverGen;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;
@@ -75,7 +76,7 @@ public class Specification {
 
     public static River createRiver(HashMap<String,String> options, Map map){
         int i = Integer.parseInt(options.getOrDefault(Configuration.RIVER,"0"));
-        return new River(map,i);
+        return new River(i);
     }
 
     public static Aquifer createAquifer(HashMap<String,String> options, Map map) {

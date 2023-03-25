@@ -3,12 +3,11 @@ package ca.mcmaster.cas.se2aa4.a2.island.configuration;
 
 import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.Water.River;
-import ca.mcmaster.cas.se2aa4.a2.island.Water.RiverGen;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;
 import ca.mcmaster.cas.se2aa4.a2.island.lake.Lake;
-import ca.mcmaster.cas.se2aa4.a2.island.lake.Lakes;
+import ca.mcmaster.cas.se2aa4.a2.island.lake.LakeGen;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Biomes;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Polar;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Temperate;
@@ -71,7 +70,7 @@ public class Specification {
 
     public static Lake createLakes(HashMap<String,String> options, Map map) {
         int i = Integer.parseInt(options.getOrDefault(Configuration.LAKE,"0"));
-        return new Lakes(map,i);
+        return new LakeGen(map,i);
     }
 
     public static River createRiver(HashMap<String,String> options, Map map){

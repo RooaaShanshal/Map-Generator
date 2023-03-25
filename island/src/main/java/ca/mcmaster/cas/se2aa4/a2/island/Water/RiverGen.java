@@ -1,6 +1,7 @@
 package ca.mcmaster.cas.se2aa4.a2.island.Water;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.island.lake.Lake;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 
@@ -20,7 +21,8 @@ public class RiverGen {
         map = m;
         aMesh = map.getM();
         polygons = aMesh.getPolygonsList();
-        int i = getRandomNumber(0, map.getLands().size()-1);
+        Random r = new Random();
+        int i = r.nextInt(map.getLands().size());
         tile = map.getLands().get(i);
         first_vertex_idx = aMesh.getSegments(tile.getPolygon().getSegmentIdxs(0)).getV1Idx();
     }
@@ -30,9 +32,6 @@ public class RiverGen {
             b = getNextTile();
         }while(b && length < max);
 
-        for(Structs.Segment s : map.getRivers()){
-            System.out.println(s);
-        }
         return map;
     }
 
@@ -48,12 +47,12 @@ public class RiverGen {
     }
     public Boolean getNextTile(){
         System.out.println("First index : " + first_vertex_idx);
-        printInformation(tile);
+        //printInformation(tile);
         double min = tile.getElevation();
         Tile minT = tile;
         boolean b = false;
         for(Tile t : tile.getNeighbors()){
-            printInformation(t);
+            //printInformation(t);
             double e = t.getElevation();
             if(min >= e){
                 for(int i : getNeighbor(t.getPolygon())){
@@ -67,30 +66,54 @@ public class RiverGen {
                 }
             }
         }
-        if(minT.getType().equals(LAKE) || minT.getType().equals(OCEAN)){
-            return false;
-        }
         if(b){
-            length++;
-            Structs.Segment s = Structs.Segment.newBuilder().setV1Idx(first_vertex_idx).setV2Idx(second_vertex_idx).build();
-            first_vertex_idx = second_vertex_idx;
-            map.addToRivers(s);
-            tile = minT;
+            addRiver(minT);
         }
         else{
             for(int idx : getNeighbor(tile.getPolygon())){
                 if(!exists(idx)) {
                     b = true;
                     second_vertex_idx = idx;
-                    length++;
-                    Structs.Segment s = Structs.Segment.newBuilder().setV1Idx(first_vertex_idx).setV2Idx(second_vertex_idx).build();
-                    first_vertex_idx = second_vertex_idx;
-                    map.addToRivers(s);
+                    addRiver(tile);
                     break;
                 }
             }
         }
+        b = sharesWithWater(second_vertex_idx, tile);
         return b;
+    }
+
+    public void addRiver(Tile t){
+        length++;
+        Structs.Segment s = Structs.Segment.newBuilder().setV1Idx(first_vertex_idx).setV2Idx(second_vertex_idx).build();
+        first_vertex_idx = second_vertex_idx;
+        map.addToRivers(s);
+        tile = t;
+    }
+
+    public boolean sharesWithWater(int vertex_idx, Tile t){
+        for(Tile tile : t.getNeighbors()){
+            if(tile.getType().equals(OCEAN) || tile.getType().equals(LAKE)){
+                if(shareVertex(tile.getPolygon(), vertex_idx)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean shareVertex(Structs.Polygon p, int vertex_idx){
+        Structs.Vertex v = aMesh.getVertices(vertex_idx);
+        for(int seg_idx : p.getSegmentIdxsList()){
+            int v1_idx = aMesh.getSegments(seg_idx).getV1Idx();
+            int v2_idx = aMesh.getSegments(seg_idx).getV2Idx();
+            Structs.Vertex v1 = aMesh.getVertices(v1_idx);
+            Structs.Vertex v2 = aMesh.getVertices(v2_idx);
+            if(equals(v1, v) || equals(v2, v)){
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean exists(int idx){
@@ -124,8 +147,5 @@ public class RiverGen {
     }
     public Boolean equals(Structs.Vertex v1, Structs.Vertex v2){
         return v1.getX() == v2.getX() && v1.getY() == v2.getY();
-    }
-    public int getRandomNumber(int min, int max) {
-        return (int) ((Math.random() * (max - min)) + min);
     }
 }

@@ -1,7 +1,6 @@
 import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.Water.River;
-import ca.mcmaster.cas.se2aa4.a2.island.biome.Biomes;
 import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
 import ca.mcmaster.cas.se2aa4.a2.island.export.Construct;
@@ -10,7 +9,6 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Configuration;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.Shapes;
-import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 
 import java.util.HashMap;
 
@@ -28,7 +26,7 @@ public class Main {
         Lake l = Specification.implementLakes(options,map);
         map = l.addLakes();
         River r = new River(map);
-        map = r.notFinished();
+        map = r.create();
         Aquifer a = Specification.createAquifer(options, map);
         map = a.setAquiferVolumes();
         //Soil soil = Specification.implementSoil(options,map);

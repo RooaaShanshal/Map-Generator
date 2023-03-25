@@ -42,7 +42,7 @@ public class Lakes implements Lake {
         q.add(t);
         Random r = new Random();
         Boolean b = r.nextBoolean();
-        while(b){
+        while(!q.isEmpty() && b){
             t2 = q.remove();
             b = r.nextBoolean();
             for(int i = 0; i<t2.getNeighbors().size() && b; i++){

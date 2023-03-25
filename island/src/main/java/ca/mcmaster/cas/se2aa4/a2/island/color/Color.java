@@ -9,15 +9,15 @@ public class Color extends ColorGen{
     String colorCode;
 
     public String extractColor(Tile tile) {
-        String l = 255 + "," + 255 + "," + 255 + "," + 255;
+        int elevation = (int) tile.getElevation();
+        String l = 0 + "," + (int)(255-0.93*elevation) + "," + 0 + "," + 255;
         Type t = tile.getType();
         switch (t) {
-            case LAKE -> colorCode = 0 + "," + 0 + "," + 255 + "," + 255;
-            case SAND -> colorCode = 255 + "," + 255 + "," + 0 + "," + 255;
+            case LAKE -> colorCode = 153 + "," + 204 + "," + 255 + "," + 255;
+            case SAND -> colorCode = 255 + "," + 255 + "," + 204 + "," + 255;
             case OCEAN -> colorCode = 0 + "," + 0 + "," + 100 + "," + 255;
             default -> colorCode = l;
         }
-        int elevation = (int) tile.getElevation();
         if (t.equals(Type.LAND)) {
             BiomeType bt = tile.getBiome();
             switch (bt) {
@@ -30,7 +30,7 @@ public class Color extends ColorGen{
                 case FOREST -> colorCode = (int)(255-0.6*elevation) + "," + (int)(145-0.4*elevation) + "," + 0 + "," + 255;
                 case WOODLAND -> colorCode = 34 + "," + (int)(255-0.93*elevation) + "," + 34 + "," + 255;
                 case GRASSLAND -> colorCode = (int)(160+0.26*elevation) + "," + 215 + "," + (int)(0.76*elevation) + "," + 255;
-                default -> colorCode = 0 + "," + (int)(255-0.93*elevation) + "," + 0 + "," + 255;
+                default -> colorCode = l;
             }
         }
         return colorCode;

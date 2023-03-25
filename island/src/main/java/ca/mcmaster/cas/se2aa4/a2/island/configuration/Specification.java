@@ -1,8 +1,8 @@
 package ca.mcmaster.cas.se2aa4.a2.island.configuration;
 
 
-import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
-import ca.mcmaster.cas.se2aa4.a2.island.Water.River;
+import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
+import ca.mcmaster.cas.se2aa4.a2.island.water.River;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;

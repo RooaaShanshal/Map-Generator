@@ -1,4 +1,4 @@
-package ca.mcmaster.cas.se2aa4.a2.island.Water;
+package ca.mcmaster.cas.se2aa4.a2.island.water;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
@@ -6,8 +6,6 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 
 import java.util.*;
-
-import static ca.mcmaster.cas.se2aa4.a2.island.map.Type.*;
 
 public class RiverGen {
     Structs.Mesh aMesh;

@@ -23,7 +23,7 @@ public class Tile {
         centroid = m.getVertices(p.getCentroidIdx());
         x = centroid.getX();
         y = centroid.getY();
-        elevation = 1;
+        elevation = 20;
         polygon = p;
     }
 
@@ -64,9 +64,6 @@ public class Tile {
         type = t;
         if(t.equals(Type.OCEAN)){
             setElevation(0);
-        }
-        if(t.equals(Type.LAND)){
-            setElevation(Math.floor(Math.random() *(max - min + 1) + min));
         }
     }
 

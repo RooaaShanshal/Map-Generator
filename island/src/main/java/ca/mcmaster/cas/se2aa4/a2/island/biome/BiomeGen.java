@@ -29,7 +29,7 @@ abstract public class BiomeGen implements Biomes {
         return map;
     }
     public double calcTemperature(double elevation, double avgTemperature){
-        return avgTemperature - (9*(elevation/50));
+        return avgTemperature - (3*(elevation/50));
     }
     public Geometry setPoint(double temperature, double humidity) {
         Coordinate coord = new CoordinateXY(temperature,humidity);

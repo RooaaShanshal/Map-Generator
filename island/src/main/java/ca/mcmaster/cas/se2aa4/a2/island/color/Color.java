@@ -15,9 +15,9 @@ public class Color extends ColorGen{
             case LAKE -> colorCode = 0 + "," + 0 + "," + 255 + "," + 255;
             case SAND -> colorCode = 255 + "," + 255 + "," + 0 + "," + 255;
             case OCEAN -> colorCode = 0 + "," + 0 + "," + 100 + "," + 255;
+            default -> colorCode = l;
         }
         int elevation = (int) tile.getElevation();
-        colorCode = elevation + "," + 0 + "," + 0 + "," + 255;
         if (t.equals(Type.LAND)) {
             BiomeType bt = tile.getBiome();
             switch (bt) {

@@ -41,7 +41,7 @@ public class Soil {
         System.out.println("Volume: "+volume);
         if (distance == 0)
             return volume*coefficient;
-        return (distance+volume)*coefficient;
+        return Math.abs((distance-volume)*coefficient);
     }
     public double getAbsorptionLake(Tile t){
         if (map.getLakes().isEmpty())

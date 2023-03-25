@@ -8,8 +8,10 @@ public class Randomness {
     public Randomness(String seed) {
         if (seed.equals(""))
             rd = new Random();
-        long s = Long.parseLong(seed);
-        rd = new Random(s);
+        else {
+            long s = Long.parseLong(seed);
+            rd = new Random(s);
+        }
     }
 
     public double randomDoubleMath() {

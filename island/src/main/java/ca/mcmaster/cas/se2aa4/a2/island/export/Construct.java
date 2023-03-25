@@ -2,7 +2,6 @@ package ca.mcmaster.cas.se2aa4.a2.island.export;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.color.*;
-import ca.mcmaster.cas.se2aa4.a2.island.color.Elevation;
 import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 
 public class Construct {
@@ -21,14 +20,12 @@ public class Construct {
             clone.addPolygons(pc);
         }
         for(int i = 0; i < aMap.getRivers().size(); i++) {
-            for(int j = 0; j<aMap.getRivers().get(i).size(); j++) {
-                Structs.Segment s = aMap.getRivers().get(i).get(j);
-                Structs.Segment.Builder pc = Structs.Segment.newBuilder(s);
-                String color = c.extractColor(s);
-                Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
-                pc.addProperties(p);
-                clone.addSegments(pc);
-            }
+            Structs.Segment s = aMap.getRivers().get(i);
+            Structs.Segment.Builder pc = Structs.Segment.newBuilder(s);
+            String color = c.extractColor(s);
+            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
+            pc.addProperties(p);
+            clone.addSegments(pc);
         }
         return clone.build();
     }

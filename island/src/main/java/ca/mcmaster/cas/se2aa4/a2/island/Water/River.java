@@ -13,12 +13,14 @@ public class River {
     List<Structs.Polygon> polygons;
     Map map;
     final int max = 30;
+    int numOfRivers;
     int length, first_vertex_idx, second_vertex_idx;
-    public River(Map m){
+    public River(Map m, int num){
         length = 0;
         map = m;
         aMesh = map.getM();
         polygons = aMesh.getPolygonsList();
+        numOfRivers = num;
         int i = getRandomNumber(0, map.getLands().size()-1);
         tile = map.getLands().get(i);
         first_vertex_idx = aMesh.getSegments(tile.getPolygon().getSegmentIdxs(0)).getV1Idx();

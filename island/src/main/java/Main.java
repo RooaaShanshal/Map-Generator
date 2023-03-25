@@ -25,9 +25,9 @@ public class Main {
         map = s.makeIsland();
         Altitude t = Specification.createAltitude(options,map);
         map = t.makeElevation();
-        Lake l = Specification.implementLakes(options,map);
+        Lake l = Specification.createLakes(options,map);
         map = l.addLakes();
-        River r = new River(map);
+        River r = Specification.createRiver(options,map);
         map = r.create();
         Aquifer a = Specification.createAquifer(options, map);
         map = a.setAquiferVolumes();

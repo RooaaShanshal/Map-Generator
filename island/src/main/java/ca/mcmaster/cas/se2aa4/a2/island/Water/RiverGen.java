@@ -37,15 +37,6 @@ public class RiverGen {
         }
         return map;
     }
-    public void printInformation(Tile t){
-        System.out.println("-------------------Tile Information -------------------");
-        System.out.println("Elevation: " + t.getElevation());
-        System.out.println("Vertices: ");
-        for(int s : t.getPolygon().getSegmentIdxsList()){
-            Structs.Segment segment = aMesh.getSegments(s);
-            System.out.println(segment);
-        }
-    }
     public Boolean getNextTile(){
         double min = tile.getElevation();
         Tile minT = tile;
@@ -54,7 +45,7 @@ public class RiverGen {
             double e = t.getElevation();
             if(min >= e){
                 for(int i : getNeighbor(t.getPolygon())){
-                    if(!exists(i)) {
+                    if(!exists(i) && is_neighbor(t, i)) {
                         b = true;
                         min = e;
                         minT = t;
@@ -67,17 +58,22 @@ public class RiverGen {
         if(b){
             addRiver(minT);
         }
-        else{
-            for(int idx : getNeighbor(tile.getPolygon())){
-                if(!exists(idx)) {
-                    b = true;
-                    second_vertex_idx = idx;
-                    addRiver(tile);
-                    break;
+        return b;
+    }
+
+    public boolean is_neighbor(Tile t, int idx){
+        Structs.Segment s = Structs.Segment.newBuilder().setV1Idx(first_vertex_idx).setV2Idx(idx).build();
+        for(Tile neighbor : t.getNeighbors()){
+            if(neighbor.getType().equals(OCEAN) || neighbor.getType().equals(LAKE)){
+                for(int i : neighbor.getPolygon().getSegmentIdxsList()){
+                    Structs.Segment segment = aMesh.getSegments(i);
+                    if(equals(s, segment)){
+                        return false;
+                    }
                 }
             }
         }
-        return b;
+        return true;
     }
 
     public void addRiver(Tile t){
@@ -87,18 +83,6 @@ public class RiverGen {
         river_seg.add(s);
         tile = t;
     }
-
-    public boolean sharesWithWater(int vertex_idx, Tile t){
-        for(Tile tile : t.getNeighbors()){
-            if(tile.getType().equals(OCEAN) || tile.getType().equals(LAKE)){
-                if(shareVertex(tile.getPolygon(), vertex_idx)){
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
     public boolean shareVertex(Structs.Polygon p, int vertex_idx){
         Structs.Vertex v = aMesh.getVertices(vertex_idx);
         for(int seg_idx : p.getSegmentIdxsList()){
@@ -138,13 +122,7 @@ public class RiverGen {
         return b1 && b2;
     }
 
-    public boolean equals(Structs.Segment s1, Structs.Segment s2){
-        Structs.Vertex v1_1 = aMesh.getVertices(s1.getV1Idx());
-        Structs.Vertex v1_2 = aMesh.getVertices(s1.getV2Idx());
-        Structs.Vertex v2_1 = aMesh.getVertices(s2.getV1Idx());
-        Structs.Vertex v2_2 = aMesh.getVertices(s2.getV2Idx());
-        return (equals(v1_1, v2_1) && equals(v1_2, v2_2)) || (equals(v1_1, v2_2) && equals(v1_2, v2_1));
-    }
+
     public ArrayList<Integer> getNeighbor(Structs.Polygon p){
         ArrayList<Integer> vertex_idx = new ArrayList<>();
         Structs.Vertex first_vertex = aMesh.getVertices(first_vertex_idx);
@@ -162,6 +140,13 @@ public class RiverGen {
             }
         }
         return vertex_idx;
+    }
+    public boolean equals(Structs.Segment s1, Structs.Segment s2){
+        Structs.Vertex v1_1 = aMesh.getVertices(s1.getV1Idx());
+        Structs.Vertex v1_2 = aMesh.getVertices(s1.getV2Idx());
+        Structs.Vertex v2_1 = aMesh.getVertices(s2.getV1Idx());
+        Structs.Vertex v2_2 = aMesh.getVertices(s2.getV2Idx());
+        return (equals(v1_1, v2_1) && equals(v1_2, v2_2)) || (equals(v1_1, v2_2) && equals(v1_2, v2_1));
     }
     public Boolean equals(Structs.Vertex v1, Structs.Vertex v2){
         return v1.getX() == v2.getX() && v1.getY() == v2.getY();

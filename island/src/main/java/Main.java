@@ -27,8 +27,8 @@ public class Main {
         map = t.makeElevation();
         Lake l = Specification.implementLakes(options,map);
         map = l.addLakes();
-        //River r = new River(map);
-        //map = r.notFinished();
+        River r = new River(map);
+        map = r.create();
         Aquifer a = Specification.createAquifer(options, map);
         map = a.setAquiferVolumes();
         Soil soil = Specification.implementSoil(options,map);

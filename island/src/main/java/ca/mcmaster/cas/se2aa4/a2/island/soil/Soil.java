@@ -83,7 +83,7 @@ public class Soil {
             d = distanceRiver(t, river);
             if (min == 0 || d < min) {
                 min = d;
-                absorption += calcSoilAbsorption(d,t.getVolume());
+                absorption += calcSoilAbsorption(d, t.getVolume());
             }
         }
         return absorption;

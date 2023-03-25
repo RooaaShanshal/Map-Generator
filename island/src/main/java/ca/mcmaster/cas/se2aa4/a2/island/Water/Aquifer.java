@@ -86,19 +86,5 @@ public class Aquifer {
 
 
 
-//    @Override
-//    public Map setHumidity() {
-//        for(int i = 0; i < map.getAquifers().size(); i++){
-//            Tile t = map.getAquifers().get(i);
-//            t.setVolume(t.getVolume());
-//        }
-//        return map;
-//    }
-
-//    @Override
-//    public void setVolume(Tile t) {
-//        t.setVolume(Volume);
-//    }
-
 
 }

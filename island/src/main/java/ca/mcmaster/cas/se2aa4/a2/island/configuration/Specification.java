@@ -7,6 +7,11 @@ import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Hill;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;
+import ca.mcmaster.cas.se2aa4.a2.island.color.Color;
+import ca.mcmaster.cas.se2aa4.a2.island.color.Colors;
+import ca.mcmaster.cas.se2aa4.a2.island.color.Debug;
+import ca.mcmaster.cas.se2aa4.a2.island.color.Elevation;
+import ca.mcmaster.cas.se2aa4.a2.island.export.Construct;
 import ca.mcmaster.cas.se2aa4.a2.island.lake.Lake;
 import ca.mcmaster.cas.se2aa4.a2.island.lake.Lakes;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Biomes;
@@ -16,16 +21,17 @@ import ca.mcmaster.cas.se2aa4.a2.island.biome.Tropical;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.*;
+import ca.mcmaster.cas.se2aa4.a2.island.shape.Rectangle;
 import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
 import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.water.River;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Random;
 
 
 public class Specification {
-
     Map map;
     Configuration configuration;
     public Specification(Map m, Configuration c){
@@ -45,11 +51,21 @@ public class Specification {
         bindings.put("volcano", Volcano.class);
         bindings.put("arctic", Arctic.class);
         bindings.put("hill", Hill.class);
+        bindings.put("debug", Debug.class);
+        bindings.put("elevation", Elevation.class);
+        bindings.put("biomes", Biomes.class);
     }
 
-    public static Map createMap(String[] args, Map map){
+    public static Structs.Mesh createMap(String[] args){
         Configuration c = new Configuration(args);
         HashMap<String,String> options = c.export();
+        Structs.Mesh aMesh = null;
+        try {
+            aMesh = new MeshFactory().read(c.export(Configuration.INPUT));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Map map = new Map(aMesh);
         Randomness rd = Specification.getRandom(options);
         Random random = rd.getRd();
         Shapes s = Specification.createShapes(options,map);
@@ -66,7 +82,8 @@ public class Specification {
         soil.calcHumidity();
         Biomes b = Specification.createBiomes(options,map);
         map = b.makeBiomes();
-        return map;
+        Structs.Mesh constructed = new Construct().process(map, aMesh, Specification.createColor(options, map));
+        return constructed;
     }
 
     public static Biomes createBiomes(HashMap<String,String> options, Map map) {
@@ -75,6 +92,19 @@ public class Specification {
             return (Biomes) klass.getDeclaredConstructor(Map.class).newInstance(map);
         } catch (Exception e) {
             return new Polar(map);
+        }
+    }
+
+    public static Colors createColor(HashMap<String,String> options, Map map) {
+        try {
+            if (options.get(Configuration.COLOR).equals("elevation"))
+                return new Elevation();
+            else if (options.get(Configuration.COLOR).equals("debug"))
+                return new Debug();
+            else
+                return new Color();
+        } catch (Exception e) {
+            return new Color();
         }
     }
 

@@ -20,11 +20,12 @@ public class ColorProperty implements PropertyAccess<Color> {
     }
 
     public int extractThickness(List<Property> props){
-        String value = new Reader(props).get("rgb_color");
-        if(value == null){
-            return 0;
+        try {
+            String value = new Reader(props).get("rgb_color");
+            String[] raw = value.split(",");
+            return 3 * (Integer.parseInt(raw[3]));
+        }catch (Exception e){
+            return 1;
         }
-        String[] raw = value.split(",");
-        return 3*(Integer.parseInt(raw[3]));
     }
 }

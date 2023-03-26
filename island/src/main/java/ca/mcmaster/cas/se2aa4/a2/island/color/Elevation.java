@@ -16,7 +16,7 @@ public class Elevation extends ColorGen{
             case OCEAN -> colorCode = 20 + "," + 40 + "," + 140 + "," + d;
             default -> colorCode = l;
         }
-        if(tile.getElevation() > 2){
+        if(tile.getElevation() > 0){
             colorCode = (int) tile.getElevation() + "," + 0 + "," + 0 + "," + 255;
         }
         return colorCode;

@@ -54,9 +54,9 @@ java -jar island/island.jar -s circle -a volcano -l 15 -r 10 -aq 20 -h wet -b tr
 ```
 -b,  --biomes: polar, tropical, temperate
 ```
-![img_2.png](img_2.png)
+![img.png](img.png)
+
 ![img_1.png](img_1.png)
-![img_3.png](img_3.png)
 
 ### Visualizing a mesh, (regular or debug mode)
 

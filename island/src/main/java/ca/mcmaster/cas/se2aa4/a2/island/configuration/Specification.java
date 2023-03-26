@@ -56,8 +56,7 @@ public class Specification {
         bindings.put("biomes", Biomes.class);
     }
 
-    public static Structs.Mesh createMap(String[] args){
-        Configuration c = new Configuration(args);
+    public static Structs.Mesh createMap(String[] args, Configuration c){
         HashMap<String,String> options = c.export();
         Structs.Mesh aMesh = null;
         try {

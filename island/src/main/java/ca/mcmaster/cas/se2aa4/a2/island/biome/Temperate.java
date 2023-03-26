@@ -3,6 +3,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.biome;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.whittaker.PolarDiagram;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.whittaker.TemperateDiagram;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
+import ca.mcmaster.cas.se2aa4.a2.island.map.Segment;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.Polygon;
@@ -10,7 +11,7 @@ import org.locationtech.jts.geom.Polygon;
 import java.util.ArrayList;
 
 public class Temperate extends BiomeGen {
-    public final double avgTemperature = 25;
+    public final double avgTemperature = 40;
     Geometry point;
     Polygon forest, woodland, grassland;
 
@@ -22,17 +23,20 @@ public class Temperate extends BiomeGen {
         this.point = point;
         generateWhittaker();
         if (inGrassland()) {
+            System.out.println("GRASSLAND!");
             return BiomeType.GRASSLAND;
         }
         else if (inWoodland()) {
+            System.out.println("WOODLAND!");
             return BiomeType.WOODLAND;
         }
         else if (inForest()) {
+            System.out.println("FOREST!");
             return BiomeType.FOREST;
         }
         else {
             System.out.println("Out of bounds!");
-            return BiomeType.FIELD;
+            return BiomeType.FOREST;
         }
     }
     public void generateWhittaker() {

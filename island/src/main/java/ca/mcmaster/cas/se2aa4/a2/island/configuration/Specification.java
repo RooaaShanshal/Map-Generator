@@ -1,8 +1,6 @@
 package ca.mcmaster.cas.se2aa4.a2.island.configuration;
 
 
-import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
-import ca.mcmaster.cas.se2aa4.a2.island.water.River;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;
@@ -16,6 +14,8 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 import ca.mcmaster.cas.se2aa4.a2.island.shape.*;
 import ca.mcmaster.cas.se2aa4.a2.island.soil.Soil;
+import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
+import ca.mcmaster.cas.se2aa4.a2.island.water.River;
 
 import java.util.HashMap;
 
@@ -39,7 +39,7 @@ public class Specification {
         bindings.put("triangle", Triangle.class);
         bindings.put("plus", Plus.class);
         bindings.put("volcano", Volcano.class);
-        bindings.put("arctic", Aquifer.class);
+        bindings.put("arctic", Arctic.class);
     }
 
     public static Biomes createBiomes(HashMap<String,String> options, Map map) {

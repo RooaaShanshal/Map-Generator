@@ -25,10 +25,10 @@ public class Color extends ColorGen{
                 case TUNDRA -> colorCode = 255 + "," + (int)(135-0.9*elevation) + "," + (int)(135-0.9*elevation) + "," + 255;
                 case TAIGA -> colorCode = (int)(155-0.6*elevation) + "," + (int)(255-0.83*elevation) + "," + 0 + "," + 255;
                 case RAINFOREST -> colorCode = 30 + "," + (int)(255-1.03*elevation) + "," + 25 + "," + 255;
-                case SAVANNA -> colorCode = (int)(255-0.86*elevation) + "," + (int)(255-0.86*elevation) + "," + 0 + "," + 255;
+                case SAVANNA -> colorCode = (int)(255-0.86*elevation) + "," + (int)(200-0.86*elevation) + "," + 0 + "," + 255;
                 case DESERT -> colorCode = (int)(255-0.73*elevation) + "," + (int)(222-0.65*elevation) + "," + 0 + "," + 255;
-                case FOREST -> colorCode = (int)(255-0.6*elevation) + "," + (int)(145-0.4*elevation) + "," + 0 + "," + 255;
-                case WOODLAND -> colorCode = 34 + "," + (int)(255-0.93*elevation) + "," + 34 + "," + 255;
+                case FOREST -> colorCode = 34 + "," + (int)(255-0.93*elevation) + "," + 34 + "," + 255;
+                case WOODLAND -> colorCode = (int)(255-0.6*elevation) + "," + (int)(145-0.4*elevation) + "," + 0 + "," + 255;
                 case GRASSLAND -> colorCode = (int)(160+0.26*elevation) + "," + 215 + "," + (int)(0.76*elevation) + "," + 255;
                 default -> colorCode = l;
             }

@@ -18,6 +18,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.water.River;
 
 import java.util.HashMap;
+import java.util.Random;
 
 
 public class Specification {
@@ -60,23 +61,25 @@ public class Specification {
         }
     }
 
-    public static Altitude createAltitude(HashMap<String,String> options, Map map, Randomness rd) {
+    public static Altitude createAltitude(HashMap<String,String> options, Map map, Random r) {
         try {
-            Class klass = bindings.get(options.get(Configuration.ALTITUDE));
-            return (Altitude) klass.getDeclaredConstructor(Map.class,Randomness.class).newInstance(map,rd);
+            if (options.get(Configuration.ALTITUDE).equals("volcano"))
+                return new Volcano(map,r);
+            else
+                return new Arctic(map);
         } catch (Exception e) {
             return new Arctic(map);
         }
     }
 
-    public static Lake createLakes(HashMap<String,String> options, Map map, Randomness rd) {
+    public static Lake createLakes(HashMap<String,String> options, Map map, Random r) {
         int i = Integer.parseInt(options.getOrDefault(Configuration.LAKE,"0"));
-        return new Lakes(map,i,rd);
+        return new Lakes(map,i,r);
     }
 
-    public static River createRiver(HashMap<String,String> options, Map map, Randomness rd){
+    public static River createRiver(HashMap<String,String> options, Map map, Random r){
         int i = Integer.parseInt(options.getOrDefault(Configuration.RIVER,"0"));
-        return new River(map,i,rd);
+        return new River(map,i,r);
     }
 
     public static Aquifer createAquifer(HashMap<String,String> options, Map map) {

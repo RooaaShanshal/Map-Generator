@@ -1,7 +1,6 @@
 package ca.mcmaster.cas.se2aa4.a2.island.map;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
-import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -13,11 +12,9 @@ public class Map {
     ArrayList<Tile> oceans, lands, aquifers, sandsO, sandsL, lakes, biomes;
     ArrayList<Structs.Segment> rivers;
     ArrayList<Segment> islandRivers, mergedRivers;
-    Randomness rd;
 
-    public Map(Structs.Mesh m, Randomness rd){
+    public Map(Structs.Mesh m){
         this.m = m;
-        this.rd = rd;
         oceans = new ArrayList<>();
         lands = new ArrayList<>();
         sandsO = new ArrayList<>();
@@ -81,7 +78,7 @@ public class Map {
 
     public void makeTiles(){
         for(int i = 0; i < m.getPolygonsCount(); i++){
-            Tile tile = new Tile(m, m.getPolygons(i),rd);
+            Tile tile = new Tile(m, m.getPolygons(i));
             tiles.put(i, tile);
         }
         makeNeighbours();

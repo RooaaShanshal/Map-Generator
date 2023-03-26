@@ -38,8 +38,6 @@ public class Soil {
             return 0.135;
     }
     public double calcSoilAbsorption(double distance, double volume) {
-        System.out.println("Distance: "+distance);
-        System.out.println("Volume: "+volume);
         if (distance == 0)
             return volume*coefficient;
         return Math.abs((distance-volume)*coefficient);

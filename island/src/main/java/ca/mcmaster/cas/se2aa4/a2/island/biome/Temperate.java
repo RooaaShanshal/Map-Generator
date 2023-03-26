@@ -23,19 +23,15 @@ public class Temperate extends BiomeGen {
         this.point = point;
         generateWhittaker();
         if (inGrassland()) {
-            System.out.println("GRASSLAND!");
             return BiomeType.GRASSLAND;
         }
         else if (inWoodland()) {
-            System.out.println("WOODLAND!");
             return BiomeType.WOODLAND;
         }
         else if (inForest()) {
-            System.out.println("FOREST!");
             return BiomeType.FOREST;
         }
         else {
-            System.out.println("Out of bounds!");
             return BiomeType.FOREST;
         }
     }

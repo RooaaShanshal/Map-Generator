@@ -2,7 +2,6 @@ package ca.mcmaster.cas.se2aa4.a2.island.altitude;
 
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
-import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 
 import java.util.Random;
 
@@ -10,12 +9,12 @@ public class Volcano implements Altitude {
     Map map;
     Tile t1;
     double elevation = 150;
-    Randomness rd;
+    Random rd;
 
-    public Volcano(Map m, Randomness rd){
+    public Volcano(Map m, Random random){
         map = m;
+        rd = random;
         t1 = makeVolcano();
-        this.rd = rd;
     }
 
     public Map makeElevation(){
@@ -57,7 +56,7 @@ public class Volcano implements Altitude {
     }
 
     public Tile makeVolcano(){
-        int i = (int)(rd.randomDoubleMath() * map.getLands().size() );
+        int i = (int)(rd.nextDouble(0.0,1.0) * map.getLands().size() );
         Tile t = map.getLands().get(i);
         t.setElevation(elevation);
         return t;

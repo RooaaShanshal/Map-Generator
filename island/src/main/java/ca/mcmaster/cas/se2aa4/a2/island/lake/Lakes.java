@@ -11,18 +11,18 @@ public class Lakes implements Lake {
     int lake;
     final double volume = 150;
     Map map;
-    Randomness rd;
-    public Lakes(Map m, int lake, Randomness rd) {
+    Random random;
+    public Lakes(Map m, int lake, Random rd) {
         map = m;
         this.lake = lake;
-        this.rd = rd;
+        random = rd;
     }
 
     public Map addLakes(){
         while(canAddLake()){
-            int i = (int)(rd.randomDoubleMath() * map.getLands().size() );
+            int i = (int)(random.nextDouble(0.0,1.0) * map.getLands().size() );
             Tile t = map.getLands().get(i);
-            boolean b = rd.randomBoolean() && i<2;
+            boolean b = random.nextBoolean() && i<2;
             if(noOceanNeighbor(t)){
                 t.setType(Type.LAKE);
                 t.setVolume(volume);
@@ -42,11 +42,10 @@ public class Lakes implements Lake {
         Queue<Tile> q = new LinkedList<>();
         Tile t2;
         q.add(t);
-        //Random r = new Random();
-        boolean b = rd.randomBoolean();
+        boolean b = random.nextBoolean();
         while(!q.isEmpty() && b){
             t2 = q.remove();
-            b = rd.randomBoolean();
+            b = random.nextBoolean();
             for(int i = 0; i<t2.getNeighbors().size() && b; i++){
                 Tile t3 = t2.getNeighbors().get(i);
                 if(t3 == null){
@@ -60,7 +59,7 @@ public class Lakes implements Lake {
                     map.getLands().remove(t3);
                 }
             }
-            b = rd.randomBoolean();
+            b = random.nextBoolean();
         }
         lake--;
     }

@@ -22,7 +22,7 @@ public class Lakes implements Lake {
             int i = (int)(random.nextDouble(0.0,1.0) * map.getLands().size() );
             Tile t = map.getLands().get(i);
             boolean b = random.nextBoolean() && i<2;
-            if(noOceanNeighbor(t)){
+            if(canAddLake(t)){
                 t.setType(Type.LAKE);
                 t.setVolume(volume);
                 map.addToLakes(t);
@@ -35,8 +35,6 @@ public class Lakes implements Lake {
         }
         return map;
     }
-
-
     public void makeNeighborLake(Tile t){
         Queue<Tile> q = new LinkedList<>();
         Tile t2;
@@ -50,7 +48,7 @@ public class Lakes implements Lake {
                 if(t3 == null){
                     break;
                 }
-                if(noOceanNeighbor(t3) && t2.getElevation() == t3.getElevation()){
+                if(canAddLake(t3) && t2.getElevation() == t3.getElevation()){
                     q.add(t3);
                     t3.setType(Type.LAKE);
                     t3.setVolume(volume);
@@ -62,11 +60,22 @@ public class Lakes implements Lake {
         }
         lake--;
     }
-
     public boolean canAddLake(){
         return lake > 0;
     }
-
+    public boolean canAddLake(Tile t){
+        return noDiffEleNeighbor(t) && noOceanNeighbor(t);
+    }
+    public boolean noDiffEleNeighbor(Tile tile){
+        for(Tile t : tile.getNeighbors()){
+            if(t.getType().equals(Type.LAKE)){
+                if(t.getElevation() != tile.getElevation()) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
     public boolean noOceanNeighbor(Tile tile){
         for(Tile t : tile.getNeighbors()){
             if(t.getType().equals(Type.OCEAN)){

@@ -8,7 +8,7 @@ public class Main {
 
     public static void main(String[] args) throws Exception{
         Configuration c = new Configuration(args);
-        Structs.Mesh constructed = Specification.createMap(args);
+        Structs.Mesh constructed = Specification.createMap(args, c);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
     }
 }

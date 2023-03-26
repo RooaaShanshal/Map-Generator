@@ -32,7 +32,7 @@ import java.util.Random;
 
 
 public class Specification {
-    Map map;
+    static Map map;
     Configuration configuration;
     public Specification(Map m, Configuration c){
         map = m;
@@ -55,9 +55,10 @@ public class Specification {
         bindings.put("elevation", Elevation.class);
         bindings.put("biomes", Biomes.class);
     }
-
-    public static Structs.Mesh createMap(String[] args){
-        Configuration c = new Configuration(args);
+    public static Map getMap(){
+        return map;
+    }
+    public static Structs.Mesh createMap(String[] args, Configuration c){
         HashMap<String,String> options = c.export();
         Structs.Mesh aMesh = null;
         try {
@@ -65,7 +66,7 @@ public class Specification {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        Map map = new Map(aMesh);
+        map = new Map(aMesh);
         Randomness rd = Specification.getRandom(options);
         Random random = rd.getRd();
         Shapes s = Specification.createShapes(options,map);

@@ -96,6 +96,4 @@ public class RiverFlow {
             System.out.println("merged seg:" + seg.getVolume());
         }
     }
-
-
 }

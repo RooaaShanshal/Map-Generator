@@ -8,7 +8,7 @@ import org.locationtech.jts.geom.*;
 import java.util.ArrayList;
 
 public class Polar extends BiomeGen {
-    public final double avgTemperature = 15;
+    public final double avgTemperature = 30;
     Geometry point;
     Polygon iceCap, tundra, taiga;
 
@@ -30,7 +30,7 @@ public class Polar extends BiomeGen {
         }
         else {
             System.out.println("Out of bounds!");
-            return BiomeType.FIELD;
+            return BiomeType.TAIGA;
         }
     }
     public void generateWhittaker() {

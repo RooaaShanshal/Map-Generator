@@ -34,7 +34,7 @@ public class Tropical extends BiomeGen {
         }
         else {
             System.out.println("Out of bounds!");
-            return BiomeType.FIELD;
+            return BiomeType.RAINFOREST;
         }
     }
     public void generateWhittaker() {

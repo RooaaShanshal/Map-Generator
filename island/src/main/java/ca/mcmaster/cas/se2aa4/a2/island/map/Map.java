@@ -75,7 +75,7 @@ public class Map {
     public void addToBiomes(Tile t) { biomes.add(t); }
     public void addToRivers(Structs.Segment s) { rivers.add(s); }
 
-    public void addToMerged(Segment s) { mergedRivers.add(s);}
+    public void setMergedRivers(ArrayList<Segment> s) { mergedRivers = s;}
 
     public void makeTiles(){
         for(int i = 0; i < m.getPolygonsCount(); i++){

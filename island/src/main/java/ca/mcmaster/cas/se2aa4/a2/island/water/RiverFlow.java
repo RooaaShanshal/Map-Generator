@@ -14,6 +14,7 @@ public class RiverFlow {
         this.map = map;
         aMesh = map.getM();
         rivers = map.getSegRivers();
+        mergedRivers = new ArrayList<>();
     }
 
 
@@ -43,7 +44,7 @@ public class RiverFlow {
                 System.out.println("found a next segment" );
                 next.setVolume(r1.getVolume() + r2.getVolume());
                 System.out.println("next volume: " + next.getVolume());
-                map.addToMerged(next);
+                mergedRivers.add(next);
             }
         }else{
             System.out.println("don't have same second vertex");
@@ -56,20 +57,20 @@ public class RiverFlow {
         rivers = map.getSegRivers();
         System.out.println("in merging()");
         for(int i = 0; i<rivers.size()-1; i++){
-            for(int j = 0; j<rivers.size()-1; j++){
-                RiverFlow f = new RiverFlow(map);
-                f.mergeVolume(rivers.get(i), rivers.get(j));
+            for(int j = i+1; j<rivers.size()-1; j++){
+                mergeVolume(rivers.get(i), rivers.get(j));
             }
         }
         System.out.println("finished loop in merging()");
-        addingToMerged();
+        map.setMergedRivers(mergedRivers);
         checkVolume();
         return map;
     }
 
     public void checkVolume(){
+        System.out.println("river size is " + rivers.size());
         mergedRivers = map.getMergedRivers();
-        for(Segment s : rivers){
+        for(Segment s : mergedRivers){
             if(s.getVolume()>100){
                 System.out.println("Merged Successfully");
             }else{
@@ -78,22 +79,21 @@ public class RiverFlow {
         }
     }
 
-    public void addingToMerged(){
-        rivers = map.getSegRivers();
-        for(Segment s : rivers){
-            if(s.getVolume()>100){
-                System.out.println("seg >100 added had v:"+s.getVolume());
-                map.addToMerged(s);
-            }else{
-                System.out.println("Seg !>100 has v:" + s.getVolume());
-            }
-        }
-        printingMerged();
-    }
+//    public void addingToMerged(){
+//        for(Segment s : rivers){
+//            if(s.getVolume()>100){
+//                System.out.println("seg >100 added had v:"+s.getVolume());
+//                mergedRivers.add(s);
+//            }else{
+//                System.out.println("Seg !>100 has v:" + s.getVolume());
+//            }
+//        }
+//        printingMerged();
+//    }
 
-    public void printingMerged(){
-        for(Segment seg : map.getMergedRivers()){
-            System.out.println("merged seg:" + seg.getVolume());
-        }
-    }
+//    public void printingMerged(){
+//        for(Segment seg : map.getMergedRivers()){
+//            System.out.println("merged seg:" + seg.getVolume());
+//        }
+//    }
 }

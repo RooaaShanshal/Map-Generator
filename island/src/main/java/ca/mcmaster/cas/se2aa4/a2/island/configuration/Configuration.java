@@ -55,7 +55,7 @@ public class Configuration {
         options.addOption(new Option(LAKE, "lakes", true, "Maximum number of lakes"));
         options.addOption(new Option(RIVER, "rivers", true, "Number of rivers"));
         options.addOption(new Option(AQUIFER, "aquifers", true, "Number of aquifers"));
-        options.addOption(new Option(SEED, "seed", true,"Seed to regenerate island"));
+        options.addOption(new Option(SEED, true,"Seed to regenerate island"));
         return options;
     }
 

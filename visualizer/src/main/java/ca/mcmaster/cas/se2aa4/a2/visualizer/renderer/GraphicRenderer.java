@@ -70,8 +70,8 @@ public class GraphicRenderer implements Renderer {
         Optional<Color> fill = new ColorProperty().extract(s.getPropertiesList());
         int thickness = new ColorProperty().extractThickness(s.getPropertiesList());
         if(fill.isPresent()) {
-            Stroke stroke = new BasicStroke(thickness);
-            canvas.setStroke(stroke);
+//            Stroke stroke = new BasicStroke(thickness);
+//            canvas.setStroke(stroke);
             Color old = canvas.getColor();
             canvas.setColor(fill.get());
             Line2D line = new Line2D.Double(V1_x, V1_y, V2_x, V2_y);

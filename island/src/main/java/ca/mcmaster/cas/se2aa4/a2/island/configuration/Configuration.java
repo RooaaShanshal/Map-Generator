@@ -45,17 +45,17 @@ public class Configuration {
 
     private Options options() {
         Options options = new Options();
-        options.addOption(new Option(INPUT, true, "Input file (MESH)"));
-        options.addOption(new Option(OUTPUT, true, "Output file (MESH)"));
-        options.addOption(new Option(SHAPE, true, "Island shape"));
-        options.addOption(new Option(BIOMES, true,"Whittaker diagram"));
-        options.addOption(new Option(SOIL, true, "Soil composition"));
+        options.addOption(new Option(INPUT, "input", true, "Input file (MESH)"));
+        options.addOption(new Option(OUTPUT, "output", true, "Output file (MESH)"));
+        options.addOption(new Option(SHAPE, "shape", true, "Island shape"));
+        options.addOption(new Option(BIOMES, "biomes", true,"Whittaker diagram"));
+        options.addOption(new Option(SOIL, "soil", true, "Soil composition"));
         options.addOption(new Option(HELP, false, "print help message"));
-        options.addOption(new Option(ALTITUDE, true, "Elevation type island"));
-        options.addOption(new Option(LAKE, true, "Maximum number of lakes"));
-        options.addOption(new Option(RIVER, true, "Number of rivers"));
-        options.addOption(new Option(AQUIFER, true, "number of aquifers"));
-        options.addOption(new Option(SEED,true,"Seed to regenerate island"));
+        options.addOption(new Option(ALTITUDE, "altitude", true, "Elevation type"));
+        options.addOption(new Option(LAKE, "lakes", true, "Maximum number of lakes"));
+        options.addOption(new Option(RIVER, "rivers", true, "Number of rivers"));
+        options.addOption(new Option(AQUIFER, "aquifers", true, "Number of aquifers"));
+        options.addOption(new Option(SEED, "seed", true,"Seed to regenerate island"));
         return options;
     }
 

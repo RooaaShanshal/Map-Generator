@@ -3,7 +3,6 @@ import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 public class TestLake {
@@ -15,12 +14,6 @@ public class TestLake {
         Specification.createMap(args, c);
         map = Specification.getMap();
     }
-
-    @Test
-    public void why(){
-        assert false;
-    }
-
     @Test
     public void sameElevation(){
         for(Tile t : map.getLakes()){
@@ -34,7 +27,6 @@ public class TestLake {
         }
         assert true;
     }
-
     @Test
     public void noOceanNeighbors() {
         for (Tile t : map.getLakes()) {

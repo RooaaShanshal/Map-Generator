@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class AquiferTest {
     String[] args = {"-s circle -a volcano -l 10 -r 40  -aq 20 -c debug -i img/irregular.mesh -o img/island.mesh"};
     Configuration c = new Configuration(args);
-    Structs.Mesh mesh = Specification.createMap(args);
+    Structs.Mesh mesh = Specification.createMap(args, c);
     Structs.Polygon p = Structs.Polygon.newBuilder().build();
     Map map = new Map(mesh);
     int numOfAquifers = 2;
@@ -25,7 +25,6 @@ public class AquiferTest {
     public void notNull(){
         assertNotNull(aq);
     }
-
     @Test
     public void checkType(){
         for(Tile t : map.getAquifers()){
@@ -59,5 +58,4 @@ public class AquiferTest {
         aq.setAquifer(t);
         assertEquals(Type.AQUIFER, t.getType());
     }
-
 }

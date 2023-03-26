@@ -3,7 +3,6 @@ package ca.mcmaster.cas.se2aa4.a2.island.lake;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
-import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 
 import java.util.*;
 
@@ -65,10 +64,7 @@ public class Lakes implements Lake {
     }
 
     public boolean canAddLake(){
-        if(lake > 0){
-            return true;
-        }
-        return false;
+        return lake > 0;
     }
 
     public boolean noOceanNeighbor(Tile tile){

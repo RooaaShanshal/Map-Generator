@@ -6,9 +6,8 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.*;
 
 public class Construct {
 
-    public Structs.Mesh process(Map aMap, Structs.Mesh aMesh) {
+    public Structs.Mesh process(Map aMap, Structs.Mesh aMesh, Colors c) {
         Structs.Mesh.Builder clone = Structs.Mesh.newBuilder();
-        Colors c = new Elevation();
         clone.addAllVertices(aMesh.getVerticesList()).addAllSegments(aMesh.getSegmentsList());
         for(int i = 0; i < aMesh.getPolygonsCount(); i++) {
             Structs.Polygon poly = aMesh.getPolygons(i);

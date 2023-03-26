@@ -30,6 +30,7 @@ public class River {
         System.out.println("Made it after Merging()");
         return m;
     }
+
     public void Merging(){
         aMesh = m.getM();
         rivers = m.getSegRivers();

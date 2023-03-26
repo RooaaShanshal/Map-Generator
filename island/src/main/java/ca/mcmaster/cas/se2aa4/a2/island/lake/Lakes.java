@@ -22,7 +22,6 @@ public class Lakes implements Lake {
         while(canAddLake()){
             int i = (int)(rd.randomDoubleMath() * map.getLands().size() );
             Tile t = map.getLands().get(i);
-            //Random r = new Random();
             boolean b = rd.randomBoolean() && i<2;
             if(noOceanNeighbor(t)){
                 t.setType(Type.LAKE);
@@ -56,6 +55,8 @@ public class Lakes implements Lake {
                 if(noOceanNeighbor(t3) && t2.getElevation() == t3.getElevation()){
                     q.add(t3);
                     t3.setType(Type.LAKE);
+                    t3.setVolume(volume);
+                    map.addToLakes(t3);
                     map.getLands().remove(t3);
                 }
             }

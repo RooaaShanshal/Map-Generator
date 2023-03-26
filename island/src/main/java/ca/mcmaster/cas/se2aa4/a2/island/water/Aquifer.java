@@ -26,8 +26,6 @@ public class Aquifer {
     public void makeAquifer(int numOfAquifers){
         for(int i = 0; i<numOfAquifers; i++){
             Tile t = map.getLands().get(i);
-            //System.out.println(t.getType());
-            //System.out.println(t.getElevation());
             setAquifer(t);
         }
     }

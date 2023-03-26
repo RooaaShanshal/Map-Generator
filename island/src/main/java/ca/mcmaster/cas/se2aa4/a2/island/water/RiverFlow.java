@@ -78,22 +78,4 @@ public class RiverFlow {
             }
         }
     }
-
-//    public void addingToMerged(){
-//        for(Segment s : rivers){
-//            if(s.getVolume()>100){
-//                System.out.println("seg >100 added had v:"+s.getVolume());
-//                mergedRivers.add(s);
-//            }else{
-//                System.out.println("Seg !>100 has v:" + s.getVolume());
-//            }
-//        }
-//        printingMerged();
-//    }
-
-//    public void printingMerged(){
-//        for(Segment seg : map.getMergedRivers()){
-//            System.out.println("merged seg:" + seg.getVolume());
-//        }
-//    }
 }

@@ -29,7 +29,6 @@ public class Polar extends BiomeGen {
             return BiomeType.TAIGA;
         }
         else {
-            System.out.println("Out of bounds!");
             return BiomeType.TAIGA;
         }
     }

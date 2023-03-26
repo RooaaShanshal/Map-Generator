@@ -1,4 +1,4 @@
-package ca.mcmaster.cas.se2aa4.a2.island.Water;
+package ca.mcmaster.cas.se2aa4.a2.island.water;
 
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;

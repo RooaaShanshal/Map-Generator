@@ -1,9 +1,8 @@
 import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
-import ca.mcmaster.cas.se2aa4.a2.island.Water.River;
-import ca.mcmaster.cas.se2aa4.a2.island.Water.RiverGen;
+import ca.mcmaster.cas.se2aa4.a2.island.water.River;
 import ca.mcmaster.cas.se2aa4.a2.island.biome.Biomes;
-import ca.mcmaster.cas.se2aa4.a2.island.Water.Aquifer;
+import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
 import ca.mcmaster.cas.se2aa4.a2.island.export.Construct;
 import ca.mcmaster.cas.se2aa4.a2.island.lake.Lake;

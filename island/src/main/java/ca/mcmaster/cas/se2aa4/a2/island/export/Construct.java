@@ -28,7 +28,16 @@ public class Construct {
             Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(colorSeg).build();
             pc.addProperties(p);
             clone.addSegments(pc);
+        }
+        for(Segment s : aMap.getMergedRivers()){
+            Structs.Segment segment = Structs.Segment.newBuilder().setV1Idx(s.getV1Idx()).setV2Idx(s.getV2Idx()).build();
 
+            Structs.Segment.Builder pc = Structs.Segment.newBuilder(segment);
+            String colorSeg = c.extractColor(s);
+
+            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(colorSeg).build();
+            pc.addProperties(p);
+            clone.addSegments(pc);
         }
         return clone.build();
     }

@@ -60,6 +60,7 @@ public class Map {
         islandRivers = getIslandSegments(rivers);
         return islandRivers;
     }
+    public ArrayList<Segment> getIslandRivers(){ return islandRivers;}
 
     public void addToOceans(Tile t){
         oceans.add(t);
@@ -71,6 +72,7 @@ public class Map {
     public void addToAquifers(Tile t) {aquifers.add(t);}
     public void addToBiomes(Tile t) { biomes.add(t); }
     public void addToRivers(Structs.Segment s) { rivers.add(s); }
+    public void setAllRivers(ArrayList<Segment> s){ islandRivers = s;}
 
     public void setMergedRivers(ArrayList<Segment> s) { mergedRivers = s;}
 

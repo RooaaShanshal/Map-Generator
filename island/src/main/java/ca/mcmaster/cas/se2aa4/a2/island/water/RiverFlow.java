@@ -63,6 +63,7 @@ public class RiverFlow {
         }
         System.out.println("finished loop in merging()");
         map.setMergedRivers(mergedRivers);
+        map.setAllRivers(addingAllRivers());
         checkVolume();
         return map;
     }
@@ -72,10 +73,16 @@ public class RiverFlow {
         mergedRivers = map.getMergedRivers();
         for(Segment s : mergedRivers){
             if(s.getVolume()>100){
-                System.out.println("Merged Successfully");
+                System.out.println("Merged Successfully" + s.getVolume());
             }else{
-                System.out.println("Did not merge volumes");
+                System.out.println("Did not merge volumes" + s.getVolume());
             }
         }
     }
+
+    public ArrayList<Segment> addingAllRivers(){
+        rivers.addAll(mergedRivers);
+        return rivers;
+    }
+
 }

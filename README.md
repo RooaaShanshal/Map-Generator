@@ -67,4 +67,11 @@ java -jar visualizer/visualizer.jar -i img/irregular.mesh -o img/irregular.svg
 java -jar visualizer/visualizer.jar -i img/irregular.mesh -o img/irregular_debug.svg -x
 ```
 
+### Visualizing a mesh, (of an island regular or debug mode)
+
+```
+java -jar visualizer/visualizer.jar -i img/island.mesh -o img/island.svg          
+java -jar visualizer/visualizer.jar -i img/island.mesh -o img/island_debug.svg -x
+```
+
 Note: PDF versions of the SVG files were created with `rsvg-convert`.

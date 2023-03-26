@@ -8,7 +8,7 @@ public class Construct {
 
     public Structs.Mesh process(Map aMap, Structs.Mesh aMesh) {
         Structs.Mesh.Builder clone = Structs.Mesh.newBuilder();
-        Colors c = new Color();
+        Colors c = new Debug();
         clone.addAllVertices(aMesh.getVerticesList()).addAllSegments(aMesh.getSegmentsList());
         for(int i = 0; i < aMesh.getPolygonsCount(); i++) {
             Structs.Polygon poly = aMesh.getPolygons(i);

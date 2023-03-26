@@ -3,6 +3,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.lake;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
+import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
 
 import java.util.*;
 
@@ -53,6 +54,8 @@ public class Lakes implements Lake {
                 if(noOceanNeighbor(t3) && t2.getElevation() == t3.getElevation()){
                     q.add(t3);
                     t3.setType(Type.LAKE);
+                    t3.setVolume(volume);
+                    map.addToLakes(t3);
                     map.getLands().remove(t3);
                 }
             }

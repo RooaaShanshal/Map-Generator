@@ -1,0 +1,73 @@
+@startuml
+title Island-building mechanism
+participant " "
+participant "User" as U
+participant "Main" as M
+participant "Configuration" as C
+participant "Specification" as S
+participant "Random" as RA
+participant "Shapes" as SH
+participant "Altitude" as A
+participant "Lake" as L
+participant "River" as R
+participant "Aquifer" as AQ
+participant "Soil" as SO
+participant "Biome" as B
+participant "Construct" as CO
+
+" "->U: generator.mesh
+alt user inputs island features through String[] args
+    U->M: input features String[] args
+    M->C: new Configuration(args)
+    activate C
+    C->S: Specification.createMap(args)
+    deactivate C
+    activate S
+    S->RA: Specification.getRandom(options)
+    S->SH: Specification.createShapes(options,map)
+    activate SH
+    S->A: Specification.createAltitude(options,map,random)
+    activate A
+    S->L: Specification.createLakes(options,map,random)
+    activate L
+    S->R: Specification.createRiver(options,map,random)
+    activate R
+    S->AQ: Specification.createAquifer(options, map)
+    activate AQ
+    S->SO: Specification.implementSoil(options,map)
+    activate SO
+    S->B: Specification.createBiomes(options,map)
+    deactivate S
+    activate B
+
+    SH->S: add to map S.makeIsland()
+    activate S
+    A->S: add to map A.makeElevation()
+    L->S: add to map L.addLakes()
+    R->S: add to map R.createRivers()
+    AQ->S: add to map AQ.setAquiferVolumes()
+    SO->S: add to map SO.calcHumidity()
+    B->S: add to map B.makeBiomes()
+    deactivate SH
+    deactivate A
+    deactivate L
+    deactivate R
+    deactivate AQ
+    deactivate SO
+    deactivate B
+
+
+    S->CO: send map to construct for processing
+    deactivate S
+    activate CO
+    CO-> " ": send to visualizer
+    deactivate CO
+
+
+else if input is wrong
+    S->U: input is wrong
+    deactivate S
+    deactivate C
+
+
+@enduml

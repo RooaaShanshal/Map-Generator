@@ -20,11 +20,17 @@ public class Construct {
         }
         for(int i = 0; i < aMap.getRivers().size(); i++) {
             Structs.Segment s = aMap.getRivers().get(i);
+            Segment seg = aMap.getIslandRivers().get(i);
+
             Structs.Segment.Builder pc = Structs.Segment.newBuilder(s);
-            String color = c.extractColor(s);
-            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(color).build();
+
+            //String color = c.extractColor(s);
+            String colorSeg = c.extractColor(seg);
+
+            Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(colorSeg).build();
             pc.addProperties(p);
             clone.addSegments(pc);
+
         }
         return clone.build();
     }

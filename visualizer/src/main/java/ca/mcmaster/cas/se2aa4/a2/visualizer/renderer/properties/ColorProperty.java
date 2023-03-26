@@ -18,4 +18,10 @@ public class ColorProperty implements PropertyAccess<Color> {
         int blue = Integer.parseInt(raw[2]);
         return Optional.of(new Color(red, green, blue));
     }
+
+    public int extractThickness(List<Property> props){
+        String value = new Reader(props).get("rgb_color");
+        String[] raw = value.split(",");
+        return 3*(Integer.parseInt(raw[3]));
+    }
 }

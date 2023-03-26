@@ -38,51 +38,33 @@ public class RiverFlow {
 
     public void mergeVolume(Segment r1, Segment r2){
         if(checkMergeRivers(r1, r2)){
-            System.out.println("in checkMergeRivers");
             Segment next = checkNextRiverSeg(r1);
             if(!next.equals(r1)){
-                System.out.println("found a next segment" );
                 next.setVolume(r1.getVolume() + r2.getVolume());
-                System.out.println("next volume: " + next.getVolume());
                 mergedRivers.add(next);
             }
-        }else{
-            System.out.println("don't have same second vertex");
-            System.out.println(r1.getVolume());
-            System.out.println(r2.getVolume());
         }
     }
 
     public Map Merging(){
         rivers = map.getSegRivers();
-        System.out.println("in merging()");
         for(int i = 0; i<rivers.size()-1; i++){
             for(int j = i+1; j<rivers.size()-1; j++){
                 mergeVolume(rivers.get(i), rivers.get(j));
             }
         }
-        System.out.println("finished loop in merging()");
         map.setMergedRivers(mergedRivers);
-        map.setAllRivers(addingAllRivers());
-        checkVolume();
+        map.setAllRivers(rivers);
+        checkRivers();
         return map;
     }
 
-    public void checkVolume(){
-        System.out.println("river size is " + rivers.size());
-        mergedRivers = map.getMergedRivers();
-        for(Segment s : mergedRivers){
-            if(s.getVolume()>100){
-                System.out.println("Merged Successfully" + s.getVolume());
-            }else{
-                System.out.println("Did not merge volumes" + s.getVolume());
-            }
-        }
-    }
 
-    public ArrayList<Segment> addingAllRivers(){
-        rivers.addAll(mergedRivers);
-        return rivers;
+    public void checkRivers(){
+        for(Segment seg : rivers){
+            System.out.println("Volume: " + seg.getVolume());
+        }
+        System.out.println(map.getRivers().size() + ", " + map.getIslandRivers().size());
     }
 
 }

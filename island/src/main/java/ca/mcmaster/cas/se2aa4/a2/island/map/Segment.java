@@ -44,4 +44,5 @@ public class Segment {
         return type;
     }
 
+
 }

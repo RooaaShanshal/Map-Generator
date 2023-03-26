@@ -23,8 +23,6 @@ public class Construct {
             Segment seg = aMap.getIslandRivers().get(i);
 
             Structs.Segment.Builder pc = Structs.Segment.newBuilder(s);
-
-            //String color = c.extractColor(s);
             String colorSeg = c.extractColor(seg);
 
             Structs.Property p = Structs.Property.newBuilder().setKey("rgb_color").setValue(colorSeg).build();

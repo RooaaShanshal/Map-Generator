@@ -97,8 +97,12 @@ public class Specification {
 
     public static Colors createColor(HashMap<String,String> options, Map map) {
         try {
-            Class klass = bindings.get(options.get(Configuration.COLOR));
-            return (Colors) klass.getDeclaredConstructor(Map.class).newInstance(map);
+            if (options.get(Configuration.COLOR).equals("elevation"))
+                return new Elevation();
+            else if (options.get(Configuration.COLOR).equals("debug"))
+                return new Debug();
+            else
+                return new Color();
         } catch (Exception e) {
             return new Color();
         }
@@ -114,19 +118,13 @@ public class Specification {
     }
 
     public static Altitude createAltitude(HashMap<String,String> options, Map map, Random r) {
-//        try {
-//            if (options.get(Configuration.ALTITUDE).equals("volcano"))
-//                return new Volcano(map,r);
-//            else if (options.get(Configuration.ALTITUDE).equals("hill"))
-//                return new Hill(map, r);
-//            else
-//                return new Arctic(map);
-//        } catch (Exception e) {
-//            return new Arctic(map);
-//        }
         try {
-            Class klass = bindings.get(options.get(Configuration.ALTITUDE));
-            return (Altitude) klass.getDeclaredConstructor(Map.class).newInstance(map);
+            if (options.get(Configuration.ALTITUDE).equals("volcano"))
+                return new Volcano(map,r);
+            else if (options.get(Configuration.ALTITUDE).equals("hill"))
+                return new Hill(map, r);
+            else
+                return new Arctic(map);
         } catch (Exception e) {
             return new Arctic(map);
         }

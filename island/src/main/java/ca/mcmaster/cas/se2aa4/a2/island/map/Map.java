@@ -9,8 +9,7 @@ import java.util.HashMap;
 public class Map {
     public HashMap<Integer, Tile> tiles = new HashMap<>();
     Structs.Mesh m;
-    double max_x;
-    double max_y;
+    double max_x, max_y;
     ArrayList<Tile> oceans, lands, aquifers, sandsO, sandsL, lakes, biomes;
     ArrayList<Structs.Segment> rivers;
     ArrayList<Segment> islandRivers;
@@ -19,8 +18,6 @@ public class Map {
     public Map(Structs.Mesh m, Randomness rd){
         this.m = m;
         this.rd = rd;
-        max_x = 0;
-        max_y = 0;
         oceans = new ArrayList<>();
         lands = new ArrayList<>();
         sandsO = new ArrayList<>();

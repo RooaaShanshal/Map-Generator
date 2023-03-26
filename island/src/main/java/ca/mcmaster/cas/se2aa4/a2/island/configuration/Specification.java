@@ -3,6 +3,7 @@ package ca.mcmaster.cas.se2aa4.a2.island.configuration;
 
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Arctic;
+import ca.mcmaster.cas.se2aa4.a2.island.altitude.Hill;
 import ca.mcmaster.cas.se2aa4.a2.island.altitude.Volcano;
 import ca.mcmaster.cas.se2aa4.a2.island.lake.Lake;
 import ca.mcmaster.cas.se2aa4.a2.island.lake.Lakes;
@@ -65,6 +66,8 @@ public class Specification {
         try {
             if (options.get(Configuration.ALTITUDE).equals("volcano"))
                 return new Volcano(map,r);
+            else if (options.get(Configuration.ALTITUDE).equals("hill"))
+                return new Hill(map, r);
             else
                 return new Arctic(map);
         } catch (Exception e) {

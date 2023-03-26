@@ -5,10 +5,10 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 
 import java.util.Random;
 
-public class Hill {
+public class Hill implements Altitude{
     Map map;
     Random rd;
-    double min = 25, max = 15;
+    double min = 15, max = 25;
     public Hill(Map m, Random random){
         map = m;
         rd = random;

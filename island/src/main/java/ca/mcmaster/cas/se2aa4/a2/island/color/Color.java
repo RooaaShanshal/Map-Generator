@@ -18,7 +18,6 @@ public class Color extends ColorGen{
             default -> colorCode = l;
         }
         if (t.equals(Type.LAND)) {
-            System.out.println("Elevation: "+elevation);
             BiomeType bt = tile.getBiome();
             switch (bt) {
                 case ICE_CAP -> colorCode = (int)(255-1.7*elevation) + "," + 255 + "," + 255 + "," + 255;

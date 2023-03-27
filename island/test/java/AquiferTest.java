@@ -20,24 +20,25 @@ public class AquiferTest {
     int numOfAquifers = 20;
     Structs.Mesh aMesh;
     Map map;
-    Aquifer aq;
+
+    Tile aq;
+    ArrayList<Tile> aquiferList;
     Structs.Polygon poly;
 
     public AquiferTest(Map m, Structs.Mesh mesh){
         map = m;
         aMesh = mesh;
-        aq = map.getAquifers()
+        aquiferList = map.getAquifers();
         poly = aMesh.getPolygons(2);
-
+        aq = aquiferList.get(2);
     }
-
     @Test
     public void notNull(){
         assertNotNull(aq);
     }
     @Test
     public void checkType(){
-        for(Tile t : map.getAquifers()){
+        for(Tile t : aquiferList){
             if(t.getType().equals(Type.AQUIFER)){
                 assert true;
             }
@@ -48,7 +49,7 @@ public class AquiferTest {
     }
     @Test
     public void checkVolume(){
-        for(Tile t : map.getAquifers()){
+        for(Tile t : aquiferList){
             if(t.getVolume() == 100){
                 assert true;
             }else{
@@ -60,12 +61,7 @@ public class AquiferTest {
     public void checkAddToAquifers(){
         Tile t = new Tile(aMesh, poly);
         map.addToAquifers(t);
-        assertEquals(1, map.getAquifers().size());
+        assertEquals(21, map.getAquifers().size());
     }
-    @Test
-    public void checkSetAquifer(){
-        Tile t = new Tile(aMesh, poly);
-        aq.setAquifer(t);
-        assertEquals(Type.AQUIFER, t.getType());
-    }
+
 }

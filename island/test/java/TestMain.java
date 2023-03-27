@@ -9,6 +9,10 @@ public class TestMain {
         Configuration c = new Configuration(args);
         Structs.Mesh mesh = Specification.createMap(args, c);
         Map m = Specification.getMap();
-        new AquiferTest(m, mesh);
+        AquiferTest aq = new AquiferTest(m, mesh);
+        aq.checkAddToAquifers();
+        //aq.checkType();
+        aq.checkVolume();
+        aq.notNull();
     }
 }

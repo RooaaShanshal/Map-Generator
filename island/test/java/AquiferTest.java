@@ -34,12 +34,14 @@ public class AquiferTest {
     }
     @Test
     public void notNull(){
+        System.out.println("not null");
         assertNotNull(aq);
     }
     @Test
     public void checkType(){
         for(Tile t : aquiferList){
             if(t.getType().equals(Type.AQUIFER)){
+
                 assert true;
             }
             else{
@@ -51,16 +53,21 @@ public class AquiferTest {
     public void checkVolume(){
         for(Tile t : aquiferList){
             if(t.getVolume() == 100){
+                System.out.println("volume is 100");
                 assert true;
             }else{
+                System.out.println("volume is not 100 :(");
                 assert false;
             }
         }
     }
     @Test
     public void checkAddToAquifers(){
+        System.out.println("Before adding a tile: " + map.getAquifers().size());
         Tile t = new Tile(aMesh, poly);
+
         map.addToAquifers(t);
+        System.out.println("After adding a tile: " + map.getAquifers().size());
         assertEquals(21, map.getAquifers().size());
     }
 

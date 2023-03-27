@@ -17,7 +17,7 @@ public class RiverFlowTest {
 
     String[] args = {"-s circle -a volcano -l 10 -r 40  -aq 20 -c debug -i img/irregular.mesh -o img/island.mesh"};
     Configuration c = new Configuration(args);
-    Structs.Mesh mesh = Specification.createMap(args);
+    Structs.Mesh mesh = Specification.createMap(args, c);
     Structs.Polygon p = Structs.Polygon.newBuilder().build();
     Map map = new Map(mesh);
     Structs.Segment s = Structs.Segment.newBuilder().build();

@@ -16,18 +16,19 @@ import static org.mockito.Mockito.*;
 
 public class AquiferTest {
 
-
-    String[] args = {"-s circle -a volcano -l 10 -r 40  -aq 20 -c debug -i irregular.mesh -o img/island.mesh"};
-    Configuration c = new Configuration(args);
-    Structs.Mesh mesh = Specification.createMap(args, c);
-    Structs.Polygon p = Structs.Polygon.newBuilder().build();
-    Map map = new Map(mesh);
     int numOfAquifers = 2;
-    Aquifer aq = new Aquifer(map, numOfAquifers);
+    Structs.Mesh aMesh;
+    Map map;
+    Aquifer aq;
+    Structs.Polygon poly;
 
-    Structs.Mesh meshTest = mock(Structs.Mesh.class);
-    Map mapTest = mock(Map.class);
-    Aquifer aqTest = new Aquifer(mapTest, numOfAquifers);
+    public AquiferTest(Map m, Structs.Mesh mesh){
+        map = m;
+        aMesh = mesh;
+        aq = new Aquifer(map, numOfAquifers);
+        poly = aMesh.getPolygons(2);
+
+    }
 
     @Test
     public void notNull(){
@@ -35,7 +36,7 @@ public class AquiferTest {
     }
     @Test
     public void checkType(){
-        for(Tile t : mapTest.getAquifers()){
+        for(Tile t : map.getAquifers()){
             if(t.getType().equals(Type.AQUIFER)){
                 assert true;
             }
@@ -46,7 +47,7 @@ public class AquiferTest {
     }
     @Test
     public void checkVolume(){
-        for(Tile t : mapTest.getAquifers()){
+        for(Tile t : map.getAquifers()){
             if(t.getVolume() == 100){
                 assert true;
             }else{
@@ -56,13 +57,13 @@ public class AquiferTest {
     }
     @Test
     public void checkAddToAquifers(){
-        Tile t = new Tile(meshTest, p);
+        Tile t = new Tile(aMesh, poly);
         map.addToAquifers(t);
         assertEquals(1, map.getAquifers().size());
     }
     @Test
     public void checkSetAquifer(){
-        Tile t = new Tile(meshTest, p);
+        Tile t = new Tile(aMesh, poly);
         aq.setAquifer(t);
         assertEquals(Type.AQUIFER, t.getType());
     }

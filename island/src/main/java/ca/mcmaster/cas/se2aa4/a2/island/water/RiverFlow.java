@@ -55,16 +55,8 @@ public class RiverFlow {
         }
         map.setMergedRivers(mergedRivers);
         map.setAllRivers(rivers);
-        checkRivers();
         return map;
     }
 
-
-    public void checkRivers(){
-        for(Segment seg : rivers){
-            System.out.println("Volume: " + seg.getVolume());
-        }
-        System.out.println(map.getRivers().size() + ", " + map.getIslandRivers().size());
-    }
 
 }

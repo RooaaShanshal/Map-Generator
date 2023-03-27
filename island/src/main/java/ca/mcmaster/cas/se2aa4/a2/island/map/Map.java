@@ -83,7 +83,6 @@ public class Map {
         }
         makeNeighbours();
     }
-
     public void getMax(){
         for(int i = 0; i < m.getVerticesCount(); i++){
             Structs.Vertex v = m.getVertices(i);
@@ -97,7 +96,6 @@ public class Map {
             }
         }
     }
-
     public void makeNeighbours(){
         for(int i = 0; i < tiles.size(); i++){
             Tile t = tiles.get(i);
@@ -108,7 +106,6 @@ public class Map {
             }
         }
     }
-
     public ArrayList<Segment> getIslandSegments(ArrayList<Structs.Segment> segList){
         ArrayList<Segment> islandSeg = new ArrayList<>();
         for(Structs.Segment seg : segList){
@@ -117,5 +114,4 @@ public class Map {
         }
         return islandSeg;
     }
-
 }

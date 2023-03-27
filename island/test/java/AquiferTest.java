@@ -9,6 +9,7 @@ import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
 import org.junit.jupiter.api.*;
 import org.mockito.Mock;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,7 +17,7 @@ import static org.mockito.Mockito.*;
 
 public class AquiferTest {
 
-    int numOfAquifers = 2;
+    int numOfAquifers = 20;
     Structs.Mesh aMesh;
     Map map;
     Aquifer aq;
@@ -25,7 +26,7 @@ public class AquiferTest {
     public AquiferTest(Map m, Structs.Mesh mesh){
         map = m;
         aMesh = mesh;
-        aq = new Aquifer(map, numOfAquifers);
+        aq = map.getAquifers()
         poly = aMesh.getPolygons(2);
 
     }

@@ -1,0 +1,72 @@
+@startuml
+
+package island{
+    folder altitude{
+        Interface Altitude
+        Class Arctic implements Altitude
+        Class Hill implements Altitude
+        Class Volcano implements Altitude
+    }
+    folder biome{
+        folder whittaker{
+            Class PolarDiagram
+            Class Read
+            Class TemperateDiagram
+            Class TropicalDiagram
+        }
+        Abstract Class BiomeGen implements Biomes
+        Interface Biomes
+        Enum BiomeType
+        Class Polar extends BiomeGen
+        Class Temperate extends BiomeGen
+        Class Tropical extends BiomeGen
+    }
+    folder color{
+        Class Color extends ColorGen
+        Abstract Class ColorGen implements Colors
+        Interface Colors
+        Class Debug extends ColorGen
+        Class Elevation extends ColorGen
+    }
+    folder configuration{
+        Class Configuration
+        Class Specification
+    }
+    folder export{
+        Class Construct
+    }
+    folder lake{
+        Interface Lake
+        Class Lakes implements Lake
+    }
+    folder map{
+        Class Map
+        Class Segment
+        Class Tile
+        Enum Type
+    }
+    folder random{
+        Class Randomness
+    }
+    folder Shape{
+        Class Circle extends ShapeGen
+        Class Mvp extends ShapeGen
+        Class Plus extends ShapeGen
+        Class Rectangle extends ShapeGen
+        Abstract Class ShapeGen implements Shapes
+        Interface Shapes
+        Class Triangle extends ShapeGen
+    }
+    folder soil{
+        Class soil
+    }
+    folder water{
+        Class Aquifer
+        Class River
+        Class RiverFlow
+        Class RiverGen
+    }
+}
+Class Main;
+
+@enduml

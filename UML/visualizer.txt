@@ -1,0 +1,23 @@
+@startUML
+package visualizer{
+    folder configuration{
+        Class Configuration
+
+    }
+    folder renderer{
+        folder properties{
+            Class ColorProperty implements PropertyAccess
+            Interface PropertyAccess
+            Class Reader
+
+        }
+        Class DebugRenderer implements Renderer
+        Class GraphicRenderer implements Renderer
+        Class Hull implements Iterable
+        Interface Renderer
+    }
+    Class SVGCanvasProvider
+}
+Class Main
+
+@endUML

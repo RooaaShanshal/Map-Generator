@@ -1,0 +1,48 @@
+@startUML
+package generator{
+    folder adt{
+        Interface Cropable
+        Class Mesh implements Iterable
+        Class PairOfVertex
+        Class Polygon implements Iterable, Cropable
+        Class Vertex implements Cropable
+        Interface Iterable
+
+    }
+    folder configuration{
+        Class Configuration
+    }
+    folder export{
+        folder enricher{
+            Interface Enricher
+            Class MvpEnricher implements Enricher
+            Class RandomEnricher implements Enricher
+        }
+        Class Exporter
+    }
+    folder geomfilters{
+        Class BoundingBox implements GeometryFilter
+        Class ExtractCentroids implements GeometryFilter
+        Class ExtractTriangles implements GeometryFilter
+        Class ToPolygons implements GeometryFilter
+    }
+    folder neighbourhood{
+        Class DelaunayNeighbourhood extends Neighbourhood
+        Class GridNeighborhood extends Neighbourhood
+        Abstract Class Neighborhood
+    }
+    folder shapes{
+        Class Circle
+    }
+    folder specification{
+        Interface Buildable
+        Class GridSpecification implements Buildable
+        Class IrregularSpecification implements Buildable
+        Class SpecificationFactory implements Buildable
+    }
+    Class PrecisionModel{
+    }
+}
+
+Class Main_Generator
+@endUML

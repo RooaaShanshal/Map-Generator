@@ -10,5 +10,6 @@ public class Main {
         Configuration c = new Configuration(args);
         Structs.Mesh constructed = Specification.createMap(args, c);
         new MeshFactory().write(constructed, c.export(Configuration.OUTPUT));
+
     }
 }

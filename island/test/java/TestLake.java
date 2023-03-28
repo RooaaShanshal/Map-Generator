@@ -1,3 +1,4 @@
+import ca.mcmaster.cas.se2aa4.a2.io.Structs;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Configuration;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
@@ -7,12 +8,14 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 public class TestLake {
-    Map map;
-    String[] args = new String[1];
-    public TestLake(){
-        args[0] = "-i img/irregular.mesh -o lagoon1.mesh -s plus -a volcano -l 20 -r 20";
+    static Map map;
+    static Structs.Mesh aMesh;
+
+    @BeforeAll
+    public static void testing(){
+        String[] args = {"-i", "../island/test/java/irregular.mesh", "-o", "lagoon1.mesh", "-s", "plus", "-a", "volcano", "-l", "20", "-r", "20"};
         Configuration c = new Configuration(args);
-        Specification.createMap(args, c);
+        aMesh = Specification.createMap(args, c);
         map = Specification.getMap();
     }
 

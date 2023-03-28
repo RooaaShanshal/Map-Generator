@@ -8,7 +8,7 @@ import org.locationtech.jts.geom.Polygon;
 import java.util.ArrayList;
 
 public class TemperateDiagram {
-    final String dataFile = "island/src/main/java/ca/mcmaster/cas/se2aa4/a2/island/biome/whittaker/TemperateData.txt";
+    final String dataFile = "../island/src/main/java/ca/mcmaster/cas/se2aa4/a2/island/biome/whittaker/TemperateData.txt";
     Coordinate[] forestCoords = new Coordinate[12];
     Coordinate[] woodlandCoords = new Coordinate[12];
     Coordinate[] grasslandCoords = new Coordinate[12];

@@ -24,7 +24,7 @@ public class AquiferTest {
 
     @BeforeAll
     public static void testing(){
-        String[] args = {"-s", "circle",  "-a",  "volcano",  "-l", "15", "-r", "10", "-aq", "20", "-h", "wet", "-b", "tropical", "-seed", "35", "-i", "img/irregular.mesh", "-o", "img/island.mesh"};
+        String[] args = {"-s", "circle",  "-a",  "volcano",  "-l", "15", "-r", "10", "-aq", "20", "-h", "wet", "-b", "tropical", "-seed", "35", "-i", "../island/test/java/irregular.mesh", "-o", "img/island.mesh"};
         Configuration c = new Configuration(args);
         aMesh = Specification.createMap(args, c);
         map = Specification.getMap();
@@ -65,7 +65,6 @@ public class AquiferTest {
     public void checkAddToAquifers(){
         System.out.println("Before adding a tile: " + aquiferList.size());
         Tile t = new Tile(aMesh, poly);
-
         map.addToAquifers(t);
         System.out.println("After adding a tile: " + aquiferList.size());
         assertEquals(21, map.getAquifers().size());

@@ -13,7 +13,7 @@ public class TestLake {
 
     @BeforeAll
     public static void testing(){
-        String[] args = {"-i", "../island/test/java/irregular.mesh", "-o", "lagoon1.mesh", "-s", "plus", "-a", "volcano", "-l", "20", "-r", "20"};
+        String[] args = {"-i", "../island/test/java/irregular.mesh", "-o", "lagoon1.mesh", "-s", "plus", "-a", "volcano", "-l", "20", "-r", "20", "-t"};
         Configuration c = new Configuration(args);
         aMesh = Specification.createMap(args, c);
         map = Specification.getMap();

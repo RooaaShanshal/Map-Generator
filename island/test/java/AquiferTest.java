@@ -6,7 +6,6 @@ import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
 import org.junit.jupiter.api.*;
-import org.junit.jupiter.params.ParameterizedTest;
 
 import java.util.ArrayList;
 
@@ -24,7 +23,7 @@ public class AquiferTest {
 
     @BeforeAll
     public static void testing(){
-        String[] args = {"-s", "circle",  "-a",  "volcano",  "-l", "15", "-r", "10", "-aq", "20", "-h", "wet", "-b", "tropical", "-seed", "35", "-i", "../island/test/java/irregular.mesh", "-o", "img/island.mesh"};
+        String[] args = {"-s", "circle",  "-a",  "volcano",  "-l", "15", "-r", "10", "-aq", "20", "-h", "wet", "-b", "tropical", "-seed", "35", "-i", "../island/test/java/irregular.mesh", "-o", "img/island.mesh", "-t"};
         Configuration c = new Configuration(args);
         aMesh = Specification.createMap(args, c);
         map = Specification.getMap();

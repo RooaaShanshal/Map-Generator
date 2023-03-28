@@ -20,7 +20,7 @@ public class TestRiver {
 
     @BeforeAll
     public static void testing(){
-        String[] args = {"-i", "../island/test/java/irregular.mesh", "-o", "lagoon1.mesh", "-s", "plus", "-a", "volcano", "-l", "3", "-r", "20"};
+        String[] args = {"-i", "../island/test/java/irregular.mesh", "-o", "lagoon1.mesh", "-s", "plus", "-a", "volcano", "-l", "3", "-r", "20", "-t"};
         Configuration c = new Configuration(args);
         aMesh = Specification.createMap(args, c);
         map = Specification.getMap();
@@ -46,6 +46,30 @@ public class TestRiver {
         }
         assert (num<20);
 
+    }
+
+    @Test
+    public void noWaterNeighbor(){
+        Structs.Mesh aMesh = map.getM();
+        for(Structs.Segment river : map.getRivers()){
+            for(Tile ocean : map.getOceans()){
+                for(int oceanSegIdx : ocean.getPolygon().getSegmentIdxsList()){
+                    Structs.Segment oceanSeg = aMesh.getSegments(oceanSegIdx);
+                    if(oceanSeg.equals(river)){
+                        assert false;
+                    }
+                }
+            }
+            for(Tile lake : map.getLakes()){
+                for(int lakeSegIdx : lake.getPolygon().getSegmentIdxsList()){
+                    Structs.Segment lakeSeg = aMesh.getSegments(lakeSegIdx);
+                    if(lakeSeg.equals(river)){
+                        assert false;
+                    }
+                }
+            }
+        }
+        assert true;
     }
 
 }

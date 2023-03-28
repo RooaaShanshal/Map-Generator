@@ -43,10 +43,7 @@ public class AquiferTest {
             if(t.getType().equals(Type.AQUIFER)){
 
                 assert true;
-            }
-            else{
-                assert false;
-            }
+            }else assert false;
         }
     }
     @Test
@@ -65,6 +62,8 @@ public class AquiferTest {
     public void checkAddToAquifers(){
         System.out.println("Before adding a tile: " + aquiferList.size());
         Tile t = new Tile(aMesh, poly);
+        t.setType(Type.AQUIFER);
+        t.setVolume(100);
         map.addToAquifers(t);
         System.out.println("After adding a tile: " + aquiferList.size());
         assertEquals(21, map.getAquifers().size());

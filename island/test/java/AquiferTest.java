@@ -5,32 +5,32 @@ import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
-import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
 import org.junit.jupiter.api.*;
-import org.mockito.Mock;
+import org.junit.jupiter.params.ParameterizedTest;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 public class AquiferTest {
 
     int numOfAquifers = 20;
-    Structs.Mesh aMesh;
-    Map map;
+    static Structs.Mesh aMesh;
+    static Map map;
 
-    Tile aq;
-    ArrayList<Tile> aquiferList;
-    Structs.Polygon poly;
+    static Tile aq;
+    static ArrayList<Tile> aquiferList;
+    static Structs.Polygon poly;
 
-    public AquiferTest(Map m, Structs.Mesh mesh){
-        map = m;
-        aMesh = mesh;
+    @BeforeAll
+    public static void testing(){
+        String[] args = {"-s", "circle",  "-a",  "volcano",  "-l", "15", "-r", "10", "-aq", "20", "-h", "wet", "-b", "tropical", "-seed", "35", "-i", "img/irregular.mesh", "-o", "img/island.mesh"};
+        Configuration c = new Configuration(args);
+        aMesh = Specification.createMap(args, c);
+        map = Specification.getMap();
         aquiferList = map.getAquifers();
-        poly = aMesh.getPolygons(2);
         aq = aquiferList.get(2);
+        poly = aMesh.getPolygons(2);
     }
     @Test
     public void notNull(){
@@ -63,11 +63,11 @@ public class AquiferTest {
     }
     @Test
     public void checkAddToAquifers(){
-        System.out.println("Before adding a tile: " + map.getAquifers().size());
+        System.out.println("Before adding a tile: " + aquiferList.size());
         Tile t = new Tile(aMesh, poly);
 
         map.addToAquifers(t);
-        System.out.println("After adding a tile: " + map.getAquifers().size());
+        System.out.println("After adding a tile: " + aquiferList.size());
         assertEquals(21, map.getAquifers().size());
     }
 

@@ -4,6 +4,8 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class Read {
+    //How we implemented reading files
+    //https://www.youtube.com/watch?v=Ek6HFMNi3fs
     String path;
     public Read(String path) {
         this.path = path;

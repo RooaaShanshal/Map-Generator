@@ -24,7 +24,7 @@ public class Volcano implements Altitude {
             Tile t = map.tiles.get(i);
             d = getDistance(t1, t);
             if(d < min){
-                double e = elevation - elevation* d/min;
+                double e = elevation - (elevation - 20)* d/min;
                 t.setElevation(e);
             }
         }
@@ -51,23 +51,10 @@ public class Volcano implements Altitude {
         return Math.sqrt(Math.pow((y1 - y), 2) + Math.pow((x1 - x), 2));
     }
 
-    public double getDistance(double x1, double y1, double x2, double y2){
-        return Math.sqrt(Math.pow((y1 - y2), 2) + Math.pow((x1 - x2), 2));
-    }
-
     public Tile makeVolcano(){
         int i = (int)(rd.nextDouble(0.0,1.0) * map.getLands().size() );
         Tile t = map.getLands().get(i);
         t.setElevation(elevation);
         return t;
-//        double d = 1000000000;
-//        Tile result = map.tiles.get(0);
-//        for(int i = 0; i < map.tiles.size(); i++){
-//            Tile t = map.tiles.get(i);
-//            if (d > getDistance(map.getMax_x(), map.getMax_y(), t.getX(), t.getY())){
-//                result = t;
-//            }
-//        }
-//        return result;
     }
 }

@@ -33,10 +33,7 @@ public class AquiferTest {
     public static void testing(){
         String[] args = {"-s", "circle",  "-a",  "volcano", "-aq", "20", "-h", "wet", "-seed", "35", "-i", "../island/test/java/irregular.mesh", "-o", "img/island.mesh"};
         Configuration c = new Configuration(args);
-
-
         HashMap<String,String> options = c.export();
-        //aMesh = Specification.createMap(args, c);
         try {
             aMesh = new MeshFactory().read(c.export(Configuration.INPUT));
         } catch (IOException e) {
@@ -51,15 +48,12 @@ public class AquiferTest {
         map = t.makeElevation();
         Aquifer a = Specification.createAquifer(options, map);
         map = a.setAquiferVolumes();
-        //map = Specification.getMap();
-
         aquiferList = map.getAquifers();
         aq = aquiferList.get(2);
         poly = aMesh.getPolygons(2);
     }
     @Test
     public void notNull(){
-        System.out.println("not null");
         assertNotNull(aq);
     }
     @Test
@@ -75,22 +69,18 @@ public class AquiferTest {
     public void checkVolume(){
         for(Tile t : aquiferList){
             if(t.getVolume() == 100){
-                System.out.println("volume is 100");
                 assert true;
             }else{
-                System.out.println("volume is not 100 :(");
                 assert false;
             }
         }
     }
     @Test
     public void checkAddToAquifers(){
-        System.out.println("Before adding a tile: " + aquiferList.size());
         Tile t = new Tile(aMesh, poly);
         t.setType(Type.AQUIFER);
         t.setVolume(100);
         map.addToAquifers(t);
-        System.out.println("After adding a tile: " + aquiferList.size());
         assertEquals(21, map.getAquifers().size());
     }
 

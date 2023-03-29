@@ -19,7 +19,6 @@ public class Configuration {
     public static final String AQUIFER = "aq";
     public static final String SEED = "seed";
     public static final String COLOR = "c";
-    public static final String TEST = "t";
 
 
     private CommandLine cli;
@@ -30,7 +29,7 @@ public class Configuration {
                 help();
             }
         } catch (ParseException pe) {
-            throw new IllegalArgumentException(pe);
+            help();
         }
     }
 
@@ -59,7 +58,6 @@ public class Configuration {
         options.addOption(new Option(AQUIFER, "aquifers", true, "Number of aquifers"));
         options.addOption(new Option(SEED, true,"Seed to regenerate island"));
         options.addOption(new Option(COLOR, "color", true,"choose what to visualize"));
-        options.addOption(new Option(TEST, "test", false,"testing it"));
         return options;
     }
 

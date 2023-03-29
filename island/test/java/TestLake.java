@@ -22,11 +22,9 @@ public class TestLake {
 
     @BeforeAll
     public static void testing(){
-        String[] args = {"-i", "../island/test/java/irregular.mesh", "-o", "lagoon1.mesh", "-s", "plus", "-a", "volcano", "-l", "20"};
+        String[] args = {"-i", "../island/test/java/irregular.mesh", "-o", "irregular.mesh", "-s", "plus", "-a", "volcano", "-l", "20"};
         Configuration c = new Configuration(args);
-//        aMesh = Specification.createMap(args, c);
         HashMap<String,String> options = c.export();
-        //aMesh = Specification.createMap(args, c);
         try {
             aMesh = new MeshFactory().read(c.export(Configuration.INPUT));
         } catch (IOException e) {
@@ -41,8 +39,6 @@ public class TestLake {
         map = t.makeElevation();
         Lake l = Specification.createLakes(options,map,random);
         map = l.addLakes();
-
-        //map = Specification.getMap();
 
     }
 

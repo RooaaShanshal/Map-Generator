@@ -8,7 +8,7 @@ import org.locationtech.jts.geom.Polygon;
 import java.util.ArrayList;
 
 public class PolarDiagram {
-    final String dataFile = "../island/src/main/java/ca/mcmaster/cas/se2aa4/a2/island/biome/whittaker/PolarData.txt";
+    final String dataFile = "island/src/main/java/ca/mcmaster/cas/se2aa4/a2/island/biome/whittaker/PolarData.txt";
     Coordinate[] iceCapCoords = new Coordinate[10];
     Coordinate[] tundraCoords = new Coordinate[10];
     Coordinate[] taigaCoords = new Coordinate[10];

@@ -1,13 +1,21 @@
 
+import ca.mcmaster.cas.se2aa4.a2.io.MeshFactory;
 import ca.mcmaster.cas.se2aa4.a2.io.Structs;
+import ca.mcmaster.cas.se2aa4.a2.island.altitude.Altitude;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Configuration;
 import ca.mcmaster.cas.se2aa4.a2.island.configuration.Specification;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Map;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Tile;
 import ca.mcmaster.cas.se2aa4.a2.island.map.Type;
+import ca.mcmaster.cas.se2aa4.a2.island.random.Randomness;
+import ca.mcmaster.cas.se2aa4.a2.island.shape.Shapes;
+import ca.mcmaster.cas.se2aa4.a2.island.water.Aquifer;
 import org.junit.jupiter.api.*;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,10 +31,28 @@ public class AquiferTest {
 
     @BeforeAll
     public static void testing(){
-        String[] args = {"-s", "circle",  "-a",  "volcano",  "-l", "15", "-r", "10", "-aq", "20", "-h", "wet", "-b", "tropical", "-seed", "35", "-i", "../island/test/java/irregular.mesh", "-o", "img/island.mesh", "-t"};
+        String[] args = {"-s", "circle",  "-a",  "volcano", "-aq", "20", "-h", "wet", "-seed", "35", "-i", "../island/test/java/irregular.mesh", "-o", "img/island.mesh"};
         Configuration c = new Configuration(args);
-        aMesh = Specification.createMap(args, c);
-        map = Specification.getMap();
+
+
+        HashMap<String,String> options = c.export();
+        //aMesh = Specification.createMap(args, c);
+        try {
+            aMesh = new MeshFactory().read(c.export(Configuration.INPUT));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        map = new Map(aMesh);
+        Randomness rd = Specification.getRandom(options);
+        Random random = rd.getRd();
+        Shapes s = Specification.createShapes(options,map);
+        map = s.makeIsland();
+        Altitude t = Specification.createAltitude(options,map,random);
+        map = t.makeElevation();
+        Aquifer a = Specification.createAquifer(options, map);
+        map = a.setAquiferVolumes();
+        //map = Specification.getMap();
+
         aquiferList = map.getAquifers();
         aq = aquiferList.get(2);
         poly = aMesh.getPolygons(2);

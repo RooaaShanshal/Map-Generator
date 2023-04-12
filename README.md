@@ -1,6 +1,6 @@
 # Mesh Generator (Assignment #2 Walkthrough)
 
-  - Authors: Graziela Cardoso Braga, Ghena Hatoum, Rooaa Shanshal
+  - Authors: Ghena Hatoum
 
 ## How to install?
 
@@ -12,7 +12,8 @@ It creates three jars:
 
   1. `generator/generator.jar` to generate meshes
   2. `island/island.jar` to generate island meshes
-  3. `visualizer/visualizer.jar` to visualize such meshes as SVG files
+  3. `pathfinder/pathfinder.jar` to get the shortest path
+  4. `visualizer/visualizer.jar` to visualize such meshes as SVG files
 
 ## Examples of execution
 
@@ -28,7 +29,13 @@ One can run the generator with `-help` as option to see the different command li
 ### Generating an island mesh
 
 ```
-java -jar island/island.jar -s circle -a volcano -l 15 -r 10 -aq 20 -h wet -b tropical -seed 35 -i img/irregular.mesh -o img/island.mesh
+java -jar island/island.jar -c 12 -s circle -a volcano -l 15 -r 10 -aq 20 -h wet -b tropical -seed 35 -i img/irregular.mesh -o img/island.mesh
+```
+
+#### City:
+
+```
+-c, --city: number of cities
 ```
 
 #### Shapes:
@@ -54,6 +61,7 @@ java -jar island/island.jar -s circle -a volcano -l 15 -r 10 -aq 20 -h wet -b tr
 ```
 -b,  --biomes: polar, tropical, temperate
 ```
+
 ![img.png](img.png)
 ![img_2.png](img_2.png)
 ![img_1.png](img_1.png)
@@ -75,6 +83,9 @@ java -jar visualizer/visualizer.jar -i img/island.mesh -o img/island_debug.svg -
 ```
 
 Note: PDF versions of the SVG files were created with `rsvg-convert`.
+
+###Pathfinder
+
 
 ## Backlog
 
@@ -123,3 +134,18 @@ SOLID principles and utilizes GRASP and GoF patterns.
 |  F35  |       Tropical zone assigns biomes to tiles       |    D    |
 |  F36  |       User is able to assign a seed to a generated island     |     D    |
 |  F37  |       Choosing seed allows user to recall previous islands        |     D      |
+|  F38  |       Allowing user to input the number of cities        |     D      |
+|  F39  |       Having nodes in a graph        |     D      |
+|  F40  |       Having edges in a graph        |     D      |
+|  F41  |       Having weights for each edge based on distance        |     D      |
+|  F42  |       Having weights for each edge based on elevation and distance        |     D      |
+|  F43  |       Having weights for each edge based on distance        |     D      |
+|  F44  |       Get the shortest path given a starting node        |     D      |
+|  F45  |       Having a name for each city        |     D      |
+|  F46  |       Having a node for each city        |     D      |
+|  F47  |       Having a size for each city        |     D      |
+|  F48  |       Allowing user to get the shortest path to connect all the nodes        |     D      |
+|  F49  |       Showing the cities using red dots        |     D      |
+|  F50  |       Showing the size of the cities using red dots        |     D      |
+|  F51  |       Printing the names of the cities        |     X      |
+|  F52  |       Printing the shortest path        |      D     |

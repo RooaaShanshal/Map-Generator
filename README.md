@@ -84,8 +84,13 @@ java -jar visualizer/visualizer.jar -i img/island.mesh -o img/island_debug.svg -
 
 Note: PDF versions of the SVG files were created with `rsvg-convert`.
 
-###Pathfinder
-
+### Pathfinder
+Pathfinder is a function that has two responsibilities:
+  - Building a graph
+  - Finding the shortest path
+  The program uses Dijkstra algorithm to find the shortest path.
+Dijkstra's algorithm is used to find the shortest path between two nodes in a graph. It works by calculating the distance from the starting node to all other nodes and selecting the node with the smallest distance in each iteration. The algorithm continues until the destination node is reached or all nodes have been visited. However, it only works for graphs with non-negative edge weights.
+  We add it into it's own category since it is a common problem so it can be implemented using different classes.
 
 ## Backlog
 
